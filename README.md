@@ -6,14 +6,26 @@
 
 ## Chạy trên máy mới
 
-**Cần nhận dữ liệu riêng từ nhóm.** Git chứa mã nguồn, cấu hình mẫu, thông tin bài giảng và nhãn đã chốt. Video, PDF, mô hình, dữ liệu trung gian và chỉ mục nằm ngoài Git. Chỉ tải mã nguồn về sẽ chưa tìm kiếm được.
+**[Tải CS232-pilot4-data.zip (1,25 GB)](https://github.com/nbazo06/CS232-Multimedia-Video-Retrieval/releases/download/v1.0-pilot/CS232-pilot4-data.zip)** từ [GitHub Releases](https://github.com/nbazo06/CS232-Multimedia-Video-Retrieval/releases/tag/v1.0-pilot). Hai gói “Source code” do GitHub tạo chỉ chứa mã nguồn và các tệp Git theo dõi.
+
+Giải nén vào thư mục gốc của bản clone mới, cùng cấp với README này. Gói đã có 4 video, 4 PDF, toàn bộ `processed/` và hai chỉ mục pilot4. Nếu đã có dữ liệu riêng, hãy giải nén vào thư mục khác trước để tránh ghi đè. Có thể kiểm tra gói tải về bằng PowerShell nếu trình duyệt lưu vào Downloads.
+
+```powershell
+$archive = Join-Path $env:USERPROFILE 'Downloads\CS232-pilot4-data.zip'
+if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne 'a4e3f70765f370879dc66c98c2111d884d114cc947d8cbc21646172b62d5cf22') {
+    throw 'File ZIP không khớp. Hãy tải lại trước khi giải nén.'
+}
+Expand-Archive -LiteralPath $archive -DestinationPath .
+```
+
+Sau khi giải nén, cài môi trường và tải mô hình ở mục 1. Bỏ qua mục 2. Nếu mô hình E5 ở đúng `D:/CodexModels/CS232-lecture-search/e5-small`, có thể sang thẳng mục 4. Nếu đường dẫn khác, tạo riêng chỉ mục E5 theo mục 3.
 
 ### 1. Chuẩn bị dữ liệu và môi trường
 
 Mở PowerShell tại thư mục chứa README này. Dự án đã chạy trên Windows với Python 3.11, CPU và FFmpeg. Đảm bảo `ffmpeg` và `ffprobe` có trong PATH.
 
-- Chép bốn video gốc `v01.mp4` đến `v04.mp4` vào `data/pilots/videos/`.
-- Chép bốn PDF vào `data/pilots/pdfs/`. Dùng đúng tên trong [metadata.csv](data/pilots/metadata.csv), kể cả tên dài của PDF v01. Bước ghép đoạn kiểm tra cả đường dẫn PDF.
+- Kiểm tra bốn video gốc `v01.mp4` đến `v04.mp4` trong `data/pilots/videos/`.
+- Kiểm tra bốn PDF trong `data/pilots/pdfs/`. Dùng đúng tên trong [metadata.csv](data/pilots/metadata.csv), kể cả tên dài của PDF v01. Bước ghép đoạn kiểm tra cả đường dẫn PDF.
 - Dùng cùng bản video với nhóm để các mốc đã gán nhãn còn khớp. [Thông tin nguồn](data/pilots/additional_sources.json) ghi nguồn tham khảo của v02–v04.
 
 ```powershell
@@ -67,6 +79,12 @@ Rename-Item -LiteralPath config/ocr_timeline_v01.json.baseline -NewName ocr_time
 ```
 
 ### 3. Lập hai chỉ mục trên máy hiện tại
+
+**Nếu đã giải nén gói pilot và đường dẫn mô hình E5 khác máy gốc**, giữ chỉ mục TF-IDF và chạy riêng lệnh sau. Sau đó đổi giá trị `indexes.e5` trong `config/app_pilot.json` thành `index/embeddings/E5-pilot4-local` trên máy của bạn rồi sang mục 4.
+
+```powershell
+& $python -X utf8 src/semantic_retriever.py build --video-ids v01 v02 v03 v04 --index-dir index/embeddings/E5-pilot4-local
+```
 
 Chạy khi chưa có hai thư mục chỉ mục bên dưới. E5 lưu đường dẫn mô hình trên máy tạo chỉ mục. Khi chuyển máy, nên tạo lại chỉ mục từ cùng bộ đoạn. Nếu đã có bản cũ cần giữ, chọn tên phiên bản mới và cập nhật cả hai đường dẫn trong [app_pilot.json](config/app_pilot.json).
 
