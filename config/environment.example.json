@@ -1,0 +1,11 @@
+{
+  "device": "cpu",
+  "cpu_threads": 4,
+  "model_cache_root": "C:/CodexModels/CS232-lecture-search",
+  "asr_model": "small",
+  "asr_revision": "536b0662742c02347bc0e980a01041f333bce120",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "ocr_detection_model": "PP-OCRv5_mobile_det",
+  "ocr_recognition_model": "latin_PP-OCRv5_mobile_rec"
+}

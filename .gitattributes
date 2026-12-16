@@ -1,0 +1,5 @@
+# Preserve the bytes used by corpus, index and annotation checksums.
+/data/pilots/*.csv -text
+/data/pilots/*.json -text
+/config/*.json -text
+/src/*.py -text

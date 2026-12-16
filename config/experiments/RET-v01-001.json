@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "experiment_id": "RET-v01-001",
+  "event_date": "2026-12-07",
+  "retrospective": false,
+  "status": "completed",
+  "title": "Diagnose the multimedia speech-only lexical miss after user demo feedback",
+  "problem": "User confirmed typing multimedia as one token: TF-IDF speech returned no results, slide/both were judged correct, and E5 was judged fairly correct in all three modes.",
+  "change": "Read-only diagnostic on both existing indexes. Compare multimedia and multi media across two methods and three modes; audit analyzer output, in-vocabulary query features and document frequencies. No ASR/OCR/corpus/index/model/UI changes or tuning.",
+  "evaluation_scope": {
+    "video_id": "v01",
+    "corpus_id": "5abc6d283bba54df66f4235b33dbea69bd38090a494b5503c86172ad066639e4",
+    "documents": 50,
+    "queries": ["multimedia", "multi media"],
+    "query_mode_method_runs": 12,
+    "methods": ["TFIDF-v01-001", "E5-v01-001"],
+    "modes": ["speech", "slide", "both"],
+    "top_k": 5,
+    "reference_labels": null,
+    "user_judgement": "Overall subjective assessment for the confirmed one-token query; no per-result ranks, intervals or playback/listening confirmation.",
+    "metric_definition": "Returned-result counts and lexical feature audit, not relevance accuracy. Existing settings preserved; no before/after improvement claim."
+  },
+  "configuration": {
+    "tfidf": "Unchanged NFC/whitespace, lowercase, accent-preserving Unicode word unigram/bigram and L2 TF-IDF; see snapshotted config.",
+    "e5": "Unchanged pinned intfloat/multilingual-e5-small, query/passsage prefixes, masked mean pooling and L2; authoritative full spelling/config and model hashes are in config/e5_pilot.json and E5 metadata.",
+    "retrieval": "Unchanged 0.5 speech + 0.5 slide; existing overlap/shared-slide suppression.",
+    "data_changes": false,
+    "configuration_changes": false
+  },
+  "metrics": {
+    "multimedia_returned_counts": {"tfidf": {"speech": 0, "slide": 5, "both": 5}, "e5": {"speech": 5, "slide": 5, "both": 5}},
+    "multi_media_returned_counts": {"tfidf": {"speech": 5, "slide": 2, "both": 5}, "e5": {"speech": 5, "slide": 5, "both": 5}},
+    "speech_multimedia_query_vector_nnz": 0,
+    "speech_multi_media_query_vector_nnz": 1,
+    "speech_multi_media_in_vocabulary_features": ["media"],
+    "indexed_document_frequencies": {"speech": {"multimedia": 0, "multi": 0, "media": 15, "multi media": 0, "beauty media": 15}, "slide": {"multimedia": 30, "multi": 0, "media": 16, "multi media": 0, "beauty media": 0}},
+    "relevance_metrics": null,
+    "timing_measured": false,
+    "evidence": "results/diagnostics/RET-v01-001/diagnostic.json"
+  },
+  "decision": "Keep baselines unchanged. Explain the one-token lexical miss through ASR vocabulary absence and OCR compensation. Preserve user feedback separately. Prioritize the already planned general ASR development trial on the same five reference clips, not single-query hand corrections; that ASR trial has not run. Rebuild the shared corpus and both indexes if a new ASR output is accepted.",
+  "limitations": [
+    "Only two spellings of one topic; no overall relevance or robustness conclusion.",
+    "E5 returning five results is not five correct results; user feedback is subjective and not item-level ground truth.",
+    "No new audio listening, ASR WER, exact timestamp error or direct-browser playback check.",
+    "No ASR improvement was run. Transcript examples are model outputs, not replacements or new reference transcripts.",
+    "The spaced spelling was a diagnostic control, not the user's confirmed original query or an automatic query rewrite."
+  ],
+  "snapshot_files": [
+    "results/diagnostics/RET-v01-001/diagnostic.json",
+    "results/diagnostics/RET-v01-001/user_feedback.json",
+    "config/tfidf_pilot.json", "config/e5_pilot.json", "config/retrieval_pilot.json", "config/environment.local.json",
+    "index/tfidf/TFIDF-v01-001/metadata.json", "index/tfidf/TFIDF-v01-001/config.json",
+    "index/embeddings/E5-v01-001/metadata.json", "index/embeddings/E5-v01-001/config.json",
+    "src/tfidf_retriever.py", "src/semantic_retriever.py", "src/e5_backend.py", "src/retrieval_common.py", "src/segment_data.py",
+    "processed/segments/v01.json", "processed/transcripts/v01.json", "processed/ocr/v01.json",
+    "data/pilots/metadata.csv", "processed/frames/v01/manifest.json", "config/ocr_timeline_v01.json",
+    "NHAT_KY_CAI_TIEN.md", "TIEN_DO_DO_AN.md", "requirements-pilot.txt"
+  ],
+  "reference_files": ["data/pilots/videos/v01.mp4"]
+}

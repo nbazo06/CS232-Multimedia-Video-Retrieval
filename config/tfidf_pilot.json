@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "normalization": "NFC_whitespace",
+  "vectorizer": {
+    "analyzer": "word",
+    "ngram_range": [1, 2],
+    "lowercase": true,
+    "strip_accents": null,
+    "token_pattern": "(?u)\\b\\w+\\b",
+    "stop_words": null,
+    "min_df": 1,
+    "max_df": 1.0,
+    "max_features": null,
+    "sublinear_tf": false,
+    "use_idf": true,
+    "smooth_idf": true,
+    "norm": "l2"
+  }
+}

@@ -1,0 +1,5 @@
+video_id,title,video_path,pdf_path,duration_seconds
+v01,"TỔNG QUAN VỀ MULTIMEDIA VÀ ỨNG DỤNG - KHÁI NIỆM, PHÂN LOẠI VÀ ỨNG DỤNG",data/pilots/videos/v01.mp4,data/pilots/pdfs/[1]Multimedia_Lecture-Tổng quan về MM_1.pdf,1009.255
+v02,Tự học Machine Learning | 1.1. Các khái niệm cơ bản | Thân Quang Khoát,data/pilots/videos/v02.mp4,data/pilots/pdfs/v02.pdf,1352.539
+v03,Tự học Machine Learning | 2.1. Tiền xử lý dữ liệu | Thân Quang Khoát,data/pilots/videos/v03.mp4,data/pilots/pdfs/v03.pdf,982.320
+v04,Tự học Machine Learning | 3.1. Hồi quy tuyến tính | Thân Quang Khoát,data/pilots/videos/v04.mp4,data/pilots/pdfs/v04.pdf,1225.665

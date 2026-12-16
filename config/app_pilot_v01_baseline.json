@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "metadata_path": "data/pilots/metadata.csv",
+  "top_k": 5,
+  "pre_roll_seconds": 2,
+  "indexes": {
+    "tfidf": "index/tfidf/TFIDF-v01-001",
+    "e5": "index/embeddings/E5-v01-001"
+  }
+}

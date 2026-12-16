@@ -1,0 +1,39 @@
+{
+  "crop_normalized": [
+    0.045,
+    0.025,
+    0.985,
+    0.975
+  ],
+  "crop_reason": "Keep slide title/body/footer while removing left decorative buttons and outer borders; checked on video frames.",
+  "selected_input": "full",
+  "nonlecture_state_ids": [
+    "v01_slide_0000",
+    "v01_slide_0001",
+    "v01_slide_0002",
+    "v01_slide_0020",
+    "v01_slide_0021"
+  ],
+  "selection_reason": "Ten-frame comparison: full frame preserves diagram-edge labels; crop did not resolve Vietnamese diacritic loss. Keep all original title/body pixels.",
+  "comparison_ignore_regions": [
+    {
+      "start_seconds": 29,
+      "end_seconds": 60,
+      "rect_normalized": [
+        0.82,
+        0.74,
+        1.0,
+        1.0
+      ],
+      "reason": "Presenter webcam overlay; mask only for frame comparison, never for OCR"
+    }
+  ],
+  "detection_max_side": 1920,
+  "min_confidence": 0.5,
+  "comparison_width": 640,
+  "pixel_difference_threshold": 35,
+  "changed_fraction_threshold": 0.006,
+  "stable_frames_required": 2,
+  "note": "Pilot visual thresholds; state intervals are approximate at 1 Hz, not exact slide-transition timestamps.",
+  "engine": "paddle_tesseract_hybrid"
+}

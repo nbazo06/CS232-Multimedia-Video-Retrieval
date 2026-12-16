@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "experiment_id": "APP-v01-001",
+  "event_date": "2026-12-06",
+  "retrospective": false,
+  "status": "baseline",
+  "video_id": "v01",
+  "title": "First local Streamlit lecture search and source playback demo",
+  "problem": "Search existed through CLI and fixed-query HTML. Add query input, two-method and three-source choice, evidence and video playback while preserving the retrieval baselines.",
+  "change": "Create app.py and demo_backend.py. Read titles and video paths from metadata, display top five and ASR/OCR/thumbnail, pass max(0,start-2) to st.video, and cache/lock retriever resources. Missing data, invalid indexes and unsupported long queries produce user-facing messages. Direct-browser playback remains unverified.",
+  "evaluation_scope": {
+    "corpus_id": "5abc6d283bba54df66f4235b33dbea69bd38090a494b5503c86172ad066639e4",
+    "corpus_path": "processed/segments/v01.json",
+    "indexed_documents": 50,
+    "indexes": {"tfidf": "TFIDF-v01-001", "e5": "E5-v01-001"},
+    "modes": ["speech", "slide", "both"],
+    "app_integration": "Both actual retrievers and all three modes using Streamlit AppTest; frontend simulated.",
+    "server_cases": 6,
+    "server_case_split": {"tfidf": 5, "e5": 1},
+    "server_modes": ["both"],
+    "reference": "Frozen prediction payloads and source video bytes/decoded frames, not independent relevance labels.",
+    "human_relevance_labels": null,
+    "human_listening_performed": false,
+    "actual_browser_playback_verified": false,
+    "metric_definition": "Integration, evidence equality, player parameters, HTTP delivery and FFmpeg frame equality. Not retrieval accuracy or a browser playback test."
+  },
+  "configuration": {
+    "demo_config": "config/app_pilot.json",
+    "streamlit_version": "1.68.0",
+    "host": "127.0.0.1",
+    "port": 8501,
+    "top_k": 5,
+    "pre_roll_seconds": 2,
+    "model_and_ranking_changes": null,
+    "cache": "st.cache_resource with file-stat signatures; full retriever hash validation on resource load; lock for each retriever; video cache bounded to two entries.",
+    "player": "max(0,floor(start-2)); current segment starts are integers. New keyed container on selection/replay. Automatic first-result selection does not autoplay.",
+    "model_configuration": "Pinned models, runtime versions, hashes and policies are preserved in both archived index metadata/config files; requirements-pilot.txt preserves the environment."
+  },
+  "metrics": {
+    "unit_tests": {"status": "passed", "tests_run": 35, "previous_pipeline_and_retrieval": 26, "demo_adapter": 6, "demo_apptest_integration": 3, "command_wall_seconds": 16.234211},
+    "server": {"status": "passed", "health_status": 200, "query_runs": 6, "http_range_checks_passed": 6, "source_frame_equal_checks_passed": 6, "whole_video_hash_comparisons_passed": 1, "asr_ocr_equal_checks_passed": 6},
+    "baseline_preservation": {"status": "passed", "manifest_entries_checked": 161, "asr_ocr_corpus_indexes_and_previous_predictions_unchanged": true},
+    "browser_verification": "pending_browser_access_host_unavailable",
+    "retrieval_quality_metrics": null,
+    "full_evidence": ["results/demo/APP-v01-001/test_checks.json", "results/demo/APP-v01-001/server_checks_complete.json", "results/demo/APP-v01-001/baseline_checks.json", "results/demo/APP-v01-001/media_info.json", "results/demo/APP-v01-001/trial_notes.json"]
+  },
+  "iterations": {
+    "reference": "results/demo/APP-v01-001/trial_notes.json",
+    "test_fixture_failure": "A missing-metadata mock stopped the form; the subsequent test input ran before restoring the page. Fixed by a normal AppTest rerun. Failed and final logs retained.",
+    "probe_cli_failure": "Report generation succeeded, but a relative output path failed during summary printing. Resolve output before validation/writing/printing. Older report retained.",
+    "probe_evidence_refinement": "Older probes did not compare E5 raw evidence. Their false flag means not checked, not mismatch. Final server_checks_complete.json explicitly compares evidence against the matching E5 baseline and passes all six cases.",
+    "browser_attempt": "Browser host unavailable and Chrome window state could not be captured; no real UI or audio claim."
+  },
+  "decision": "Retain APP-v01-001 as the first local demo with implementation and automated server checks complete. Keep browser viewing/listening unchecked until independently confirmed, then expand data and labelled queries. Preserve all prior retrieval baselines.",
+  "limitations": [
+    "No real browser layout, autoplay, seeking/replay, image rendering or audio listening confirmation; browser tools were unavailable.",
+    "AppTest simulates the frontend; container nonce and protobuf checks do not prove browser remounting/seeking.",
+    "HTTP bytes and FFmpeg frame equality verify serving/decoding, not browser playback or relevance.",
+    "Only v01 is searchable. ASR errors and existing E5 ranking failures remain. No new relevant-interval labels or quality metrics.",
+    "Playback starts at a search window with two seconds of lead-in, not an exact spoken-answer alignment.",
+    "Cache invalidation uses size/mtime before full hash checks at resource load; not adversarial same-stat change detection.",
+    "No multi-user load benchmark or Internet deployment performed.",
+    "Video/images and external model weights are retained separately. Hashes cannot restore lost assets. Existing ASR/OCR and retrieval archives retain additional source evidence."
+  ],
+  "primary_sources": [
+    "https://docs.streamlit.io/develop/api-reference/media/st.video",
+    "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_resource",
+    "https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest"
+  ],
+  "snapshot_files": [
+    "src/app.py", "src/demo_backend.py", "src/check_demo_server.py", "tests/test_demo.py",
+    "config/app_pilot.json", ".streamlit/config.toml", "config/environment.local.json",
+    "config/tfidf_pilot.json", "config/e5_pilot.json", "config/retrieval_pilot.json",
+    "src/tfidf_retriever.py", "src/semantic_retriever.py", "src/e5_backend.py", "src/retrieval_common.py", "src/segment_data.py", "src/record_experiment.py",
+    "processed/segments/v01.json", "data/pilots/metadata.csv", "processed/transcripts/v01.json", "processed/ocr/v01.json", "processed/frames/v01/manifest.json", "config/ocr_timeline_v01.json",
+    "data/pilots/queries_smoke.json", "results/tfidf/TFIDF-v01-001/predictions.json", "results/embeddings/E5-v01-001/predictions.json",
+    "index/tfidf/TFIDF-v01-001/metadata.json", "index/tfidf/TFIDF-v01-001/config.json", "index/tfidf/TFIDF-v01-001/segments.json", "index/tfidf/TFIDF-v01-001/vectorizers.joblib", "index/tfidf/TFIDF-v01-001/speech_matrix.npz", "index/tfidf/TFIDF-v01-001/slide_matrix.npz",
+    "index/embeddings/E5-v01-001/metadata.json", "index/embeddings/E5-v01-001/config.json", "index/embeddings/E5-v01-001/segments.json", "index/embeddings/E5-v01-001/token_audit.json", "index/embeddings/E5-v01-001/speech_vectors.npy", "index/embeddings/E5-v01-001/slide_vectors.npy",
+    "results/demo/APP-v01-001/test_checks.json", "results/demo/APP-v01-001/unittest.log", "results/demo/APP-v01-001/unittest_final.log",
+    "results/demo/APP-v01-001/server_checks.json", "results/demo/APP-v01-001/server_checks_final.json", "results/demo/APP-v01-001/server_checks_verified.json", "results/demo/APP-v01-001/server_checks_complete.json",
+    "results/demo/APP-v01-001/baseline_checks.json", "results/demo/APP-v01-001/trial_notes.json", "results/demo/APP-v01-001/media_info.json", "results/demo/APP-v01-001/server_process.json",
+    "HUONG_DAN_DEMO.md", "TIEN_DO_DO_AN.md", "NHAT_KY_CAI_TIEN.md", "AGENTS.md", "requirements-pilot.txt"
+  ],
+  "reference_files": ["data/pilots/videos/v01.mp4"]
+}

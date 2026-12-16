@@ -1,0 +1,9 @@
+{
+  "window_seconds": 30,
+  "stride_seconds": 20,
+  "asr_selection": "word_overlap",
+  "ocr_content_types": ["slide"],
+  "normalization": "NFC_whitespace",
+  "ocr_deduplication": "casefold_exact_line_within_segment",
+  "thumbnail_selection": "frame_in_window_and_dominant_slide"
+}

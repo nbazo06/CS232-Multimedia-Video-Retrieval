@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "video_id": "v01",
+  "event_date": "2026-12-03",
+  "retrospective": true,
+  "capture_note": "Backfilled from existing artifacts on the capture date. Exact historical execution time and original source-code revision were not recorded. Captured code files are the versions present at archive time.",
+  "experiment_id": "SEG-v01-001",
+  "title": "Exclude delayed outro OCR during segment assembly",
+  "status": "completed",
+  "problem": "Raw state0019 extended Spotify to second1002, while a segment thumbnail at1001 showed an outro logo. Stability confirmation was delayed through animation.",
+  "change": "Apply a separate reviewed usable interval [891,997) for state0019, bound to the raw OCR hash and frames996/997. Preserve original bounds/text and record effective bounds separately.",
+  "evaluation_scope": {
+    "visual_boundary_samples_seconds": [
+      990,
+      1005
+    ],
+    "sampling_resolution_seconds": 1,
+    "segment_window_seconds": 30,
+    "segment_stride_seconds": 20,
+    "metric_definition": "Temporal/content-assembly verification and sampled image review, not frame-exact timing or retrieval accuracy."
+  },
+  "metrics": {
+    "raw_spotify_end_seconds": 1002,
+    "reviewed_usable_end_seconds": 997,
+    "corpus_id": "5abc6d283bba54df66f4235b33dbea69bd38090a494b5503c86172ad066639e4",
+    "segment_count": 51,
+    "searchable_segment_count": 50,
+    "empty_outro_segment_count": 1,
+    "covered_source_words": 3024,
+    "covered_lecture_states": 17,
+    "removed_repeated_ocr_line_occurrences": 87,
+    "structural_validation": "passed"
+  },
+  "decision": "Keep the reviewed timing overlay for this pilot. Omit the final empty document from both retrieval methods.",
+  "limitations": [
+    "This is a pilot-specific visual timing correction, not a general detector repair.",
+    "The previous pre-overlay corpus was not saved separately; raw OCR bounds and original recognition remain preserved.",
+    "OCR/ASR text accuracy is not established by successful assembly checks."
+  ],
+  "snapshot_files": [
+    "config/ocr_timeline_v01.json",
+    "config/segments_pilot.json",
+    "processed/segments/v01.json",
+    "processed/ocr/v01.json",
+    "processed/frames/v01/slide_states.json",
+    "processed/frames/v01/manifest.json",
+    "data/pilots/metadata.csv",
+    "results/segments/v01/validation.json",
+    "results/segments/v01/assembly_review.json",
+    "results/segments/v01/shared_input_checks.json",
+    "results/segments/v01/user_review.json",
+    "results/segments/v01/end_boundary_contact.jpg",
+    "src/build_segments.py",
+    "src/segment_data.py",
+    "src/review_segments.py",
+    "tests/test_segments.py"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "processed/frames/v01/frame_00996.jpg",
+    "processed/frames/v01/frame_00997.jpg",
+    "results/segments/v01/review.html"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Unlabelled development smoke queries shared by TF-IDF and future E5 runs; not the human-labelled 20-query evaluation set.",
+  "author": "assistant",
+  "video_ids": ["v01"],
+  "relevance_labels": null,
+  "queries": [
+    {"query_id": "smoke_01", "query_type": "keyword", "query": "multimedia"},
+    {"query_id": "smoke_02", "query_type": "keyword", "query": "Capture devices"},
+    {"query_id": "smoke_03", "query_type": "keyword", "query": "Data Acquisition Layer"},
+    {"query_id": "smoke_04", "query_type": "keyword", "query": "Spotify"},
+    {"query_id": "smoke_05", "query_type": "keyword", "query": "MPEG-DASH"},
+    {"query_id": "smoke_06", "query_type": "keyword", "query": "HTML5 JavaScript"},
+    {"query_id": "smoke_07", "query_type": "paraphrase", "query": "Hệ thống đa phương tiện gồm những dạng dữ liệu nào?"},
+    {"query_id": "smoke_08", "query_type": "paraphrase", "query": "Thiết bị nào thu thập dữ liệu từ thế giới thực?"},
+    {"query_id": "smoke_09", "query_type": "paraphrase", "query": "Vì sao cần cơ sở dữ liệu để lưu video và âm thanh?"},
+    {"query_id": "smoke_10", "query_type": "paraphrase", "query": "Làm thế nào đưa nội dung đa phương tiện qua mạng?"},
+    {"query_id": "smoke_11", "query_type": "paraphrase", "query": "Người dùng tương tác với nội dung trên web và thiết bị di động như thế nào?"},
+    {"query_id": "smoke_12", "query_type": "paraphrase", "query": "Nền tảng nghe nhạc trực tuyến xử lý và lưu trữ âm thanh ra sao?"}
+  ]
+}

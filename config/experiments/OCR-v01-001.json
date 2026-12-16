@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "video_id": "v01",
+  "event_date": "2026-12-03",
+  "retrospective": true,
+  "capture_note": "Backfilled from existing artifacts on the capture date. Exact historical execution time and original source-code revision were not recorded. Captured code files are the versions present at archive time.",
+  "experiment_id": "OCR-v01-001",
+  "title": "Full-frame versus cropped-frame OCR",
+  "status": "completed",
+  "problem": "Choose a slide image region without losing titles or diagram-edge labels; Vietnamese diacritics were still poor.",
+  "change": "Run Paddle on the same ten timestamps with full-frame and cropped inputs.",
+  "evaluation_scope": {
+    "sample_image_count": 10,
+    "recognition_runs": 20,
+    "timestamps_seconds": [
+      30.0,
+      50.0,
+      100.0,
+      175.0,
+      220.0,
+      260.0,
+      390.0,
+      510.0,
+      750.0,
+      940.0
+    ],
+    "metric_definition": "Raw recognized line count is diagnostic, not text accuracy."
+  },
+  "metrics": {
+    "full_frame_raw_lines": 222,
+    "cropped_raw_lines": 215,
+    "elapsed_seconds_first_comparison": 188.291,
+    "diacritics_fixed_by_crop": false
+  },
+  "decision": "Choose full-frame input to preserve edge labels. Cropping did not resolve Vietnamese diacritics.",
+  "limitations": [
+    "No CER/WER or full-slide accuracy was measured.",
+    "More recognized lines alone does not imply better accuracy."
+  ],
+  "snapshot_files": [
+    "results/ocr/v01/sample_comparison.json",
+    "results/ocr/v01/sample_frames.json",
+    "config/ocr_v01.paddle.json"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "results/ocr/v01/sample_comparison.html",
+    "processed/frames/v01/frame_00030.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00030_crop.jpg",
+    "processed/frames/v01/frame_00050.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00050_crop.jpg",
+    "processed/frames/v01/frame_00100.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00100_crop.jpg",
+    "processed/frames/v01/frame_00175.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00175_crop.jpg",
+    "processed/frames/v01/frame_00220.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00220_crop.jpg",
+    "processed/frames/v01/frame_00260.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00260_crop.jpg",
+    "processed/frames/v01/frame_00390.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00390_crop.jpg",
+    "processed/frames/v01/frame_00510.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00510_crop.jpg",
+    "processed/frames/v01/frame_00750.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00750_crop.jpg",
+    "processed/frames/v01/frame_00940.jpg",
+    "results/ocr/v01/sample_inputs/v01_frame_00940_crop.jpg"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "experiment_id": "QDEV-pilot4-001",
+  "event_date": "2026-12-12",
+  "retrospective": false,
+  "status": "completed",
+  "title": "Freeze the student-confirmed twenty-query development annotations after step 8",
+  "problem": "Active CSV was the unlabelled seed, while students completed all twenty answers and cross-review declarations in the saved annotation workspace.",
+  "change": "Validate saved human work, export CSV and separate review JSON exactly as the UI does, preserve prior active CSV and source working bytes, freeze label provenance and advisory long-interval analysis. No changes to answers, ASR/OCR, corpus, indexes, retrieval configuration or models.",
+  "evaluation_scope": {
+    "video_ids": [
+      "v01",
+      "v02",
+      "v03",
+      "v04"
+    ],
+    "reference_labels": "data/pilots/queries_dev.csv",
+    "human_confirmations": "data/pilots/queries_dev_reviews.json",
+    "queries": 20,
+    "answer_intervals": 20,
+    "split": "development",
+    "question_provenance": "All twenty assistant-seeded wordings retained; students entered answer intervals and evidence plus author/source/cross-review declarations. Not independently human-authored queries or a held-out test.",
+    "factual_relevance_recheck": "not_run; human declarations preserved, schema and file-integrity checks only"
+  },
+  "configuration": {
+    "exporter": "src/finalize_dev_labels.py",
+    "validator": "src/query_annotations.py",
+    "csv_columns": [
+      "query_id",
+      "query",
+      "video_id",
+      "start_seconds",
+      "end_seconds",
+      "query_type",
+      "evidence_source"
+    ],
+    "csv_encoding": "utf-8-sig",
+    "models_and_indexes": "Unchanged TFIDF-pilot4-001 and E5-pilot4-001, same four-video corpus and ranking policy; configs and metadata snapshotted.",
+    "advisory_interval_length_seconds": 300,
+    "advisory_is_correctness_threshold": false
+  },
+  "metrics": {
+    "before": {
+      "queries": 20,
+      "labelled_answer_intervals": 0,
+      "review_export_exists": false,
+      "ready_for_evaluation": false
+    },
+    "after": {
+      "ready_for_evaluation": true,
+      "query_count": 20,
+      "answer_interval_rows": 20,
+      "query_types": {
+        "keyword": 10,
+        "paraphrase": 10
+      },
+      "answer_rows_by_video": {
+        "v01": 8,
+        "v02": 4,
+        "v03": 4,
+        "v04": 4
+      },
+      "issues": [],
+      "note": "Readiness checks schema and recorded human confirmations, not factual relevance. Independent intervals can span any number of seconds and multiple videos; they are not snapped to retrieval windows.",
+      "label_version": "QDEV-pilot4-001",
+      "captured_at_utc": "2026-12-12T03:05:54.727737+00:00",
+      "working_sha256": "77175efd18a791e96c43ed3b2679a6dfcea02e72b3a553fb62058c0dbdb708b5",
+      "evidence_sources": {
+        "both": 17,
+        "slide": 3
+      },
+      "author_counts": {
+        "A": 10,
+        "B": 10
+      },
+      "reviewer_counts": {
+        "B": 10,
+        "A": 10
+      },
+      "question_wording_changed_from_assistant_seed": [],
+      "question_wording_retained_from_assistant_seed": 20,
+      "interval_duration_seconds": {
+        "min": 53.0,
+        "median": 108.5,
+        "max": 779.0
+      },
+      "advisory_intervals_longer_than_300_seconds": [
+        {
+          "query_id": "dev02",
+          "video_id": "v01",
+          "duration_seconds": 779.0,
+          "video_fraction": 0.7718564683850959
+        },
+        {
+          "query_id": "dev10",
+          "video_id": "v02",
+          "duration_seconds": 522.0,
+          "video_fraction": 0.3859408120579148
+        },
+        {
+          "query_id": "dev11",
+          "video_id": "v02",
+          "duration_seconds": 522.0,
+          "video_fraction": 0.3859408120579148
+        },
+        {
+          "query_id": "dev17",
+          "video_id": "v04",
+          "duration_seconds": 467.0,
+          "video_fraction": 0.3810176516421698
+        },
+        {
+          "query_id": "dev19",
+          "video_id": "v04",
+          "duration_seconds": 312.0,
+          "video_fraction": 0.25455569017635327
+        }
+      ],
+      "advisory_note": "300 seconds is a descriptive review flag, not a correctness threshold. Keep the human labels unchanged. Long topical intervals can admit many windows; do not equate any overlap with precise localization without a predeclared evaluation rule.",
+      "provenance_note": "Assistant-seeded wording, retained or edited and confirmed by students. All author/source/cross-review flags are human declarations. No new independent listening, exhaustive answer discovery, ASR WER, OCR CER or retrieval relevance measurement was performed during export.",
+      "retrieval_evaluation": "not_run; step 9",
+      "performance_benchmark": "not_measured"
+    },
+    "annotation_regression_tests_passed": 8,
+    "annotation_unittest_seconds": 1.473,
+    "historical_archives_verified": 9,
+    "historical_snapshots_verified": 369,
+    "current_pilot4_source_hashes_verified": 82,
+    "retrieval_metrics": null,
+    "asr_wer": null,
+    "ocr_cer": null,
+    "timestamp_accuracy": null,
+    "pipeline_or_query_benchmark": "not_measured"
+  },
+  "decision": "Accept this immutable development label version and complete step-8 data/annotation handoff. Proceed to step 9 only with a predeclared common matching rule and source-aware reporting; keep all broad human intervals unchanged. Revisions require a new label ID.",
+  "limitations": [
+    "Checks validate schema, provenance declarations and integrity, not independent semantic correctness or exhaustive answer discovery.",
+    "All wording was originally suggested by the assistant; all twenty were retained. Each query has only one annotated interval.",
+    "Five intervals exceed 300 seconds; broad labels can inflate coarse overlap scores. No rule or threshold was chosen by looking at retrieval predictions.",
+    "Evidence is 17 both and 3 slide, no speech-only annotations; source-mode reporting needs an explicit eligibility definition.",
+    "No retrieval evaluation run, no new audio/video listening, ASR/OCR accuracy measurement or browser playback confirmation. Separate outstanding listening/playback tasks remain in the progress file."
+  ],
+  "snapshot_files": [
+    "results/query_annotation/QDEV-pilot4-001/annotation_working.json",
+    "results/query_annotation/QDEV-pilot4-001/baseline_checks.json",
+    "results/query_annotation/QDEV-pilot4-001/before_export/queries_dev.csv",
+    "results/query_annotation/QDEV-pilot4-001/export_checks.json",
+    "results/query_annotation/QDEV-pilot4-001/queries_dev.csv",
+    "results/query_annotation/QDEV-pilot4-001/queries_dev_reviews.json",
+    "results/query_annotation/QDEV-pilot4-001/readiness.json",
+    "results/query_annotation/QDEV-pilot4-001/README.md",
+    "results/query_annotation/QDEV-pilot4-001/test_checks.json",
+    "data/pilots/queries_dev.csv",
+    "data/pilots/queries_dev_reviews.json",
+    "data/pilots/annotation_working.json",
+    "data/pilots/queries_dev.seed.csv",
+    "data/pilots/queries_dev_draft_manifest.json",
+    "data/pilots/metadata.csv",
+    "src/finalize_dev_labels.py",
+    "src/query_annotations.py",
+    "src/label_app.py",
+    "src/record_experiment.py",
+    "tests/test_query_annotations.py",
+    "config/app_pilot.json",
+    "config/retrieval_pilot.json",
+    "config/tfidf_pilot.json",
+    "config/e5_pilot.json",
+    "NHAT_KY_CAI_TIEN.md",
+    "TIEN_DO_DO_AN.md",
+    "HUONG_DAN_BUOC_8.md",
+    "results/experiments/README.md",
+    "processed/segments/v01.json",
+    "processed/transcripts/v01.json",
+    "processed/ocr/v01.json",
+    "processed/segments/v02.json",
+    "processed/transcripts/v02.json",
+    "processed/ocr/v02.json",
+    "processed/segments/v03.json",
+    "processed/transcripts/v03.json",
+    "processed/ocr/v03.json",
+    "processed/segments/v04.json",
+    "processed/transcripts/v04.json",
+    "processed/ocr/v04.json",
+    "index/tfidf/TFIDF-pilot4-001/metadata.json",
+    "index/tfidf/TFIDF-pilot4-001/config.json",
+    "index/embeddings/E5-pilot4-001/metadata.json",
+    "index/embeddings/E5-pilot4-001/config.json"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "data/pilots/videos/v02.mp4",
+    "data/pilots/videos/v03.mp4",
+    "data/pilots/videos/v04.mp4",
+    "index/tfidf/TFIDF-pilot4-001/segments.json",
+    "index/tfidf/TFIDF-pilot4-001/slide_matrix.npz",
+    "index/tfidf/TFIDF-pilot4-001/speech_matrix.npz",
+    "index/tfidf/TFIDF-pilot4-001/vectorizers.joblib",
+    "index/embeddings/E5-pilot4-001/segments.json",
+    "index/embeddings/E5-pilot4-001/slide_vectors.npy",
+    "index/embeddings/E5-pilot4-001/speech_vectors.npy",
+    "index/embeddings/E5-pilot4-001/token_audit.json"
+  ]
+}

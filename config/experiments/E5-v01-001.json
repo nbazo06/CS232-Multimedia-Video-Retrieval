@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "experiment_id": "E5-v01-001",
+  "event_date": "2026-12-06",
+  "retrospective": false,
+  "status": "baseline",
+  "video_id": "v01",
+  "title": "First pinned Multilingual E5 cosine baseline on the same corpus and policy as TF-IDF",
+  "problem": "TF-IDF existed but the second semantic retrieval method was missing. Implement it without modifying ASR/OCR or tuning to unlabelled smoke outcomes.",
+  "change": "Encode separate speech and slide passages using pinned pretrained multilingual-e5-small, query:/passage: prefixes, attention-mask mean pooling and L2 normalization. Persist 384-dimensional matrices and row IDs; encode only each query when searching. Apply the unchanged common weighting, missing-source and deduplication rules.",
+  "evaluation_scope": {
+    "corpus": {
+      "corpus_id": "5abc6d283bba54df66f4235b33dbea69bd38090a494b5503c86172ad066639e4",
+      "path": "processed/segments/v01.json",
+      "sha256": "e81af7f0596eb78e2c9ea0471963af6d69b429ec3865f6936fa1597ef3e43cdc"
+    },
+    "indexed_documents": 50,
+    "queries": 12,
+    "query_types": {
+      "keyword": 6,
+      "paraphrase": 6
+    },
+    "query_file_sha256": "62a4a85d9b06832187eba69799bba21b2559188876a5578feb9e88f2c1a19ce7",
+    "modes": [
+      "speech",
+      "slide",
+      "both"
+    ],
+    "query_mode_runs": 36,
+    "relevance_labels": null,
+    "reference_encoding_scope": "Three real vectors compared with SentenceTransformer using the same pinned model, prefixes and eager attention; encoder equivalence only.",
+    "metric_definition": "Engineering correctness and descriptive unlabelled ranking comparison. Nonempty responses are not accuracy; Success@5/MRR were not measured."
+  },
+  "baseline": {
+    "experiment_id": "TFIDF-v01-001",
+    "index_id": "c6c1dd769b478a67e428a0c28a3dc6d6038fc05898e151fd2002de43e2a1997d",
+    "same_corpus_rows_and_policy": true,
+    "tfidf_predictions_unchanged_on_36_query_mode_pairs": true,
+    "no_asr_ocr_corpus_changes": true
+  },
+  "configuration": {
+    "e5": {
+      "schema_version": 1,
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "weight_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+      "normalization": "NFC_whitespace",
+      "query_prefix": "query: ",
+      "passage_prefix": "passage: ",
+      "pooling": "attention_mask_mean",
+      "normalize_embeddings": true,
+      "embedding_dimension": 384,
+      "max_tokens": 512,
+      "overflow_policy": "error",
+      "device": "cpu",
+      "dtype": "float32",
+      "attention_implementation": "eager",
+      "cpu_threads": 4,
+      "batch_size": 8
+    },
+    "retrieval_policy": {
+      "schema_version": 1,
+      "weights": {
+        "speech": 0.5,
+        "slide": 0.5
+      },
+      "minimum_score_exclusive": 0.0,
+      "deduplication": {
+        "enabled": true,
+        "overlap_over_shorter_threshold": 0.3,
+        "collapse_shared_slide_state": true,
+        "require_slide_dominance_in_both": true
+      }
+    },
+    "runtime_versions": {
+      "numpy": "1.26.4",
+      "torch": "2.7.1+cpu",
+      "transformers": "4.57.3",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.8.0"
+    },
+    "model_identity": {
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "files_sha256": {
+        "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+        "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+        "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "modules.json": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04",
+        "sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+        "1_Pooling/config.json": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0"
+      }
+    },
+    "model_cache_directory": "D:\\CodexModels\\CS232-lecture-search\\e5-small",
+    "model_weights_copied": false,
+    "model_weights_note": "Large external model cache is retained separately. Its file identities are preserved in metadata; no external path is claimed as a project snapshot."
+  },
+  "metrics": {
+    "summary": {
+      "method": "e5_cosine",
+      "index_id": "817032fb707677021a4c9171446d0e55cdf6c2077a4f98bd18ed06c7d1d9acfd",
+      "tfidf_index_id": "c6c1dd769b478a67e428a0c28a3dc6d6038fc05898e151fd2002de43e2a1997d",
+      "corpus_ids": {
+        "v01": "5abc6d283bba54df66f4235b33dbea69bd38090a494b5503c86172ad066639e4"
+      },
+      "query_file_sha256": "62a4a85d9b06832187eba69799bba21b2559188876a5578feb9e88f2c1a19ce7",
+      "query_count": 12,
+      "query_mode_runs": 36,
+      "nonempty_response_runs": 36,
+      "index_model_load_ms": 7080.7608,
+      "query_ms_p50": 16.7004,
+      "query_ms_p95": 21.1795,
+      "timing_scope": "One warm run; load includes model/hash and lazy backend imports. Query includes encoding, score, rank, evidence formatting. Not a repeated performance benchmark.",
+      "relevance_metrics": null,
+      "human_relevance_review_status": "pending",
+      "note": "Same frozen smoke set/policy as TF-IDF. Nonempty results are not an accuracy rate; E5 returns nearest vectors even for nonsense. No tuning on these outcomes."
+    },
+    "index_timing_seconds": {
+      "model_load_and_hash_seconds": 11.298181,
+      "passage_encoding_seconds": {
+        "speech": 1.456111,
+        "slide": 3.429667
+      },
+      "build_seconds": 16.354778
+    },
+    "modalities": {
+      "speech": {
+        "shape": [
+          50,
+          384
+        ],
+        "nonzero_documents": 50,
+        "max_tokens": 130,
+        "truncated_documents": 0
+      },
+      "slide": {
+        "shape": [
+          50,
+          384
+        ],
+        "nonzero_documents": 50,
+        "max_tokens": 322,
+        "truncated_documents": 0
+      }
+    },
+    "validation": {
+      "status": "passed",
+      "scope": "encoding_cosine_persistence_shared_input_contract",
+      "index_id": "817032fb707677021a4c9171446d0e55cdf6c2077a4f98bd18ed06c7d1d9acfd",
+      "shared_corpus_rows_and_policy_match_tfidf": true,
+      "passage_token_audit": "passed_no_truncation",
+      "matrix_l2_checks": "passed",
+      "raw_scores_checked_against_float64_sklearn_cosine": 1800,
+      "encoder_reference": {
+        "status": "passed",
+        "reference": "SentenceTransformer local pinned model, eager attention, normalize_embeddings=True",
+        "sample_count": 3,
+        "sample_types": [
+          "speech_passage",
+          "long_ocr_passage",
+          "query"
+        ],
+        "max_absolute_vector_difference": 0.0,
+        "sample_texts": [
+          "passage: Xin chào các bạn, chào mừng các bạn trở lại với môn hồng tính toán đa phương tiện. Sau khi được nghe thông tin liên quan đến giới thiệu môn hồng, chúng ta sẽ bắt đầu với cái nội dung đầu tiên của môn tính toán đa phương tiện, đó là cái phần liên quan đến tẩm quan về minh tim video và ứng dụng.",
+          "passage: 1. Tổng quan về Multimedia Multimedia là gì ? MULIIMULIA “Multimedia is the integration of multiple forms of media, including text, graphics, audio, video, and animation into TEXT DOEUMENTS AUDIO DOCUVENT AI a single digital presentation\" (Vaughan, T. 2010, Multimedia: Making It Work). AUTIE UDIO CLIE Multimedia (Đa phương tiện) là một lĩnh vực trong Khoa học AUDIO CLIPS VIDEO CLIPS Máy tính liên quan đến việc xử lý, biểu diễn, lưu trữ, truyền tải và tương tác với nhiều dạng dữ liệu khác nhau như văn bản (text), hình ảnh (image), âm thanh (audio), video và đồ họa (graphics). Multimedia trong Khoa học máy tính? “Multimedia computing involves the computing technologies that enable the integration, storage, retrieval, and processing of various forms of media in a digital format\" (Ze-Nian Li & Drew, M.S., 2014, Fundamentals of Multimedia). Trong lĩnh vực Khoa học Máy tính, Multimedia không chỉ đơn tuần là việc kết hợp nhiều dạng dữ liệu mà còn bao gồm các kỹ thuật xử lý, nén, truyền tải, phân tích và ứng dụng dữ liệu đa phương tiện vào các hệ thống thông minh.",
+          "query: Làm thế nào đưa nội dung đa phương tiện qua mạng?"
+        ],
+        "note": "Encoder-equivalence check only, not relevance evaluation."
+      },
+      "reload_predictions_equal_within_tolerance": true,
+      "corpus_encoding_calls_during_load_and_search": 0,
+      "empty_query_check": "passed",
+      "overlength_query_check": "passed_rejected",
+      "shared_result_fields": [
+        "segment_id",
+        "video_id",
+        "start",
+        "end",
+        "score",
+        "score_speech",
+        "score_slide",
+        "asr_text",
+        "ocr_text",
+        "thumbnail",
+        "video_path",
+        "title",
+        "corpus_id",
+        "index_id"
+      ],
+      "relevance_measured": false,
+      "local_page_links_checked": 905
+    },
+    "unit_tests": {
+      "status": "passed",
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+      "tests_run": 26,
+      "counts": {
+        "segment_assembly": 8,
+        "tfidf": 8,
+        "semantic_mechanics": 8,
+        "encoder_helpers": 2
+      },
+      "observed_unittest_run_seconds": 3.835,
+      "code_sha256": {
+        "src/e5_backend.py": "7a90c3aa306a7c6150cc81a5d680cfe026e6eaf943f2414b00ce78c773659ca9",
+        "src/semantic_retriever.py": "bc2f4efe9172eb6e851179bd8334dc3f7c2b3c78e3a5103828a108db8a254f14",
+        "tests/test_semantic_retriever.py": "1dacf836477d36ea7c2bcd555c98bb1340fb1deae050f529a406f3bd5c9b738c"
+      },
+      "note": "Semantic unit fixtures use a deterministic fake encoder. Real model reference and cosine validation are separate in validation.json."
+    },
+    "shared_api_checks": {
+      "status": "passed",
+      "query_mode_pairs_checked": 36,
+      "tfidf_predictions_unchanged": true,
+      "common_api_parameters": [
+        "self",
+        "query",
+        "mode",
+        "top_k",
+        "deduplicate"
+      ],
+      "common_result_fields": [
+        "segment_id",
+        "video_id",
+        "start",
+        "end",
+        "score",
+        "score_speech",
+        "score_slide",
+        "asr_text",
+        "ocr_text",
+        "thumbnail",
+        "video_path",
+        "title",
+        "corpus_id",
+        "index_id"
+      ],
+      "candidate_snapshot_sha256_equal": true,
+      "note": "Method-specific extra fields are allowed. This checks the shared retrieval interface, not relevance or the future app."
+    },
+    "page_logic_checks": {
+      "index_id": "817032fb707677021a4c9171446d0e55cdf6c2077a4f98bd18ed06c7d1d9acfd",
+      "review_html_sha256": "c3380434f37999743ebe61c7f7834e6610f6954d4661cbd96e78ffdf4d3e2cd9",
+      "javascript_sha256": "2f62b158ae0636a66464f3349c820259fecec68bd7b7277108ba808c09e78c97",
+      "javascript_syntax": "passed",
+      "mocked_player_cases": [
+        "first_source_load_and_seek",
+        "auto_pause_at_end_once",
+        "same_source_immediate_seek",
+        "deferred_metadata_seek",
+        "switch_video_source"
+      ],
+      "mocked_player_status": "passed",
+      "actual_seek_button_count": 180,
+      "real_browser_playback": "not_tested",
+      "note": "Node syntax and mocked DOM/player event checks, not an actual media decoding or human listening test."
+    },
+    "baseline_tfidf_nonempty_responses": 33
+  },
+  "observations": {
+    "scope": "Observed ranks and source content only; no independent human relevance labels or accuracy verdict.",
+    "selected_cases": [
+      {
+        "query_id": "smoke_01",
+        "query": "multimedia",
+        "mode": "both",
+        "tfidf_top1": [
+          {
+            "segment_id": "v01_seg_00006",
+            "start": 120.0,
+            "end": 150.0,
+            "score": 0.10830133283536504
+          }
+        ],
+        "e5_top1": [
+          {
+            "segment_id": "v01_seg_00005",
+            "start": 100.0,
+            "end": 130.0,
+            "score": 0.8495765924453735
+          }
+        ]
+      },
+      {
+        "query_id": "smoke_02",
+        "query": "Capture devices",
+        "mode": "speech",
+        "tfidf_top1": [],
+        "e5_top1": [
+          {
+            "segment_id": "v01_seg_00049",
+            "start": 980.0,
+            "end": 1009.255329,
+            "score": 0.7945852875709534
+          }
+        ]
+      },
+      {
+        "query_id": "smoke_04",
+        "query": "Spotify",
+        "mode": "both",
+        "tfidf_top1": [
+          {
+            "segment_id": "v01_seg_00045",
+            "start": 900.0,
+            "end": 930.0,
+            "score": 0.17709019376513851
+          }
+        ],
+        "e5_top1": [
+          {
+            "segment_id": "v01_seg_00045",
+            "start": 900.0,
+            "end": 930.0,
+            "score": 0.8497714996337891
+          }
+        ]
+      },
+      {
+        "query_id": "smoke_05",
+        "query": "MPEG-DASH",
+        "mode": "slide",
+        "tfidf_top1": [
+          {
+            "segment_id": "v01_seg_00039",
+            "start": 780.0,
+            "end": 810.0,
+            "score": 0.12883614547097244
+          }
+        ],
+        "e5_top1": [
+          {
+            "segment_id": "v01_seg_00026",
+            "start": 520.0,
+            "end": 550.0,
+            "score": 0.8372002243995667
+          }
+        ]
+      },
+      {
+        "query_id": "smoke_06",
+        "query": "HTML5 JavaScript",
+        "mode": "both",
+        "tfidf_top1": [
+          {
+            "segment_id": "v01_seg_00037",
+            "start": 740.0,
+            "end": 770.0,
+            "score": 0.06272511418651582
+          }
+        ],
+        "e5_top1": [
+          {
+            "segment_id": "v01_seg_00037",
+            "start": 740.0,
+            "end": 770.0,
+            "score": 0.8207939863204956
+          }
+        ]
+      },
+      {
+        "query_id": "smoke_10",
+        "query": "Làm thế nào đưa nội dung đa phương tiện qua mạng?",
+        "mode": "both",
+        "tfidf_top1": [
+          {
+            "segment_id": "v01_seg_00002",
+            "start": 40.0,
+            "end": 70.0,
+            "score": 0.198275455443434
+          }
+        ],
+        "e5_top1": [
+          {
+            "segment_id": "v01_seg_00019",
+            "start": 380.0,
+            "end": 410.0,
+            "score": 0.8392257690429688
+          }
+        ]
+      },
+      {
+        "query_id": "smoke_12",
+        "query": "Nền tảng nghe nhạc trực tuyến xử lý và lưu trữ âm thanh ra sao?",
+        "mode": "both",
+        "tfidf_top1": [
+          {
+            "segment_id": "v01_seg_00047",
+            "start": 940.0,
+            "end": 970.0,
+            "score": 0.3032940074721064
+          }
+        ],
+        "e5_top1": [
+          {
+            "segment_id": "v01_seg_00045",
+            "start": 900.0,
+            "end": 930.0,
+            "score": 0.865924060344696
+          }
+        ]
+      }
+    ],
+    "nonsense_probe": [
+      {
+        "query": "zzqvxyzzqvunseenlexeme",
+        "mode": "speech",
+        "top1": [
+          {
+            "segment_id": "v01_seg_00037",
+            "start": 740.0,
+            "end": 770.0,
+            "score": 0.7968170642852783
+          }
+        ]
+      },
+      {
+        "query": "zzqvxyzzqvunseenlexeme",
+        "mode": "slide",
+        "top1": [
+          {
+            "segment_id": "v01_seg_00035",
+            "start": 700.0,
+            "end": 730.0,
+            "score": 0.8138755559921265
+          }
+        ]
+      },
+      {
+        "query": "zzqvxyzzqvunseenlexeme",
+        "mode": "both",
+        "top1": [
+          {
+            "segment_id": "v01_seg_00037",
+            "start": 740.0,
+            "end": 770.0,
+            "score": 0.8020331263542175
+          }
+        ]
+      }
+    ],
+    "decision": "Retain both first baselines unchanged; do not tune to these smoke outcomes. Obtain independent interval labels before comparing quality."
+  },
+  "decision": "Keep E5-v01-001 as the first untuned semantic baseline alongside TFIDF-v01-001. The shared interface is validated for later app integration. Preserve poor ranking cases; collect independent labels before quality comparison or threshold selection.",
+  "limitations": [
+    "ASR remains original Whisper small with user-reported word errors; no ASR improvement was run.",
+    "Only one video and twelve assistant-authored smoke queries, with no independent relevant interval labels; no measured retrieval accuracy improvement.",
+    "E5 returns nearest vectors for nonsense queries with high cosine. Scores are not probabilities or directly comparable with TF-IDF values; no rejection threshold is calibrated.",
+    "Some queries still rank unrelated context first. The encoder implementation checks cannot establish semantic relevance or identify the cause of every ranking failure.",
+    "The common overlap/shared-slide policy is an initial policy and may remove useful windows.",
+    "No passage exceeds 512 tokens in this corpus; overflow is rejected rather than silently truncated. Longer future documents need an explicitly versioned policy shared across methods.",
+    "Timing is one warmed-up run, not a repeated benchmark. Model/hash/lazy-import load scope differs from the old TF-IDF load measurement.",
+    "Unit fixtures use a deterministic fake encoder; the separate real-model validation covers only three reference vectors and all smoke score computations.",
+    "Page checks use Node and a mocked player; actual browser media playback and human relevance review were not performed.",
+    "External model weights and source video/images are not duplicated by this archive; hashes identify them but cannot restore lost files."
+  ],
+  "primary_sources": [
+    "https://huggingface.co/intfloat/multilingual-e5-small",
+    "https://sbert.net/docs/package_reference/sentence_transformer/model.html"
+  ],
+  "snapshot_files": [
+    "index/embeddings/E5-v01-001/config.json",
+    "index/embeddings/E5-v01-001/metadata.json",
+    "index/embeddings/E5-v01-001/segments.json",
+    "index/embeddings/E5-v01-001/slide_vectors.npy",
+    "index/embeddings/E5-v01-001/speech_vectors.npy",
+    "index/embeddings/E5-v01-001/token_audit.json",
+    "results/embeddings/E5-v01-001/cli_spotify.json",
+    "results/embeddings/E5-v01-001/comparison.json",
+    "results/embeddings/E5-v01-001/diagnostic_probes.json",
+    "results/embeddings/E5-v01-001/observations.json",
+    "results/embeddings/E5-v01-001/page_checks.json",
+    "results/embeddings/E5-v01-001/predictions.json",
+    "results/embeddings/E5-v01-001/shared_api_checks.json",
+    "results/embeddings/E5-v01-001/summary.json",
+    "results/embeddings/E5-v01-001/test_checks.json",
+    "results/embeddings/E5-v01-001/validation.json",
+    "config/e5_pilot.json",
+    "config/retrieval_pilot.json",
+    "config/environment.local.json",
+    "data/pilots/queries_smoke.json",
+    "processed/segments/v01.json",
+    "data/pilots/metadata.csv",
+    "processed/transcripts/v01.json",
+    "processed/ocr/v01.json",
+    "processed/frames/v01/manifest.json",
+    "config/ocr_timeline_v01.json",
+    "src/e5_backend.py",
+    "src/semantic_retriever.py",
+    "src/review_semantic.py",
+    "src/retrieval_common.py",
+    "src/segment_data.py",
+    "src/tfidf_retriever.py",
+    "src/record_experiment.py",
+    "tests/test_semantic_retriever.py",
+    "tests/test_tfidf_retriever.py",
+    "tests/test_segments.py",
+    "tmp/check_e5_page.cjs",
+    "HUONG_DAN_E5.md",
+    "HUONG_DAN_TFIDF.md",
+    "TIEN_DO_DO_AN.md",
+    "NHAT_KY_CAI_TIEN.md",
+    "requirements-pilot.txt",
+    "index/tfidf/TFIDF-v01-001/metadata.json",
+    "index/tfidf/TFIDF-v01-001/config.json",
+    "index/tfidf/TFIDF-v01-001/segments.json",
+    "results/tfidf/TFIDF-v01-001/predictions.json",
+    "results/tfidf/TFIDF-v01-001/summary.json"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "results/embeddings/E5-v01-001/review.html",
+    "results/tfidf/TFIDF-v01-001/review.html",
+    "processed/frames/v01/frame_00029.jpg",
+    "processed/frames/v01/frame_00041.jpg",
+    "processed/frames/v01/frame_00060.jpg",
+    "processed/frames/v01/frame_00080.jpg",
+    "processed/frames/v01/frame_00095.jpg",
+    "processed/frames/v01/frame_00115.jpg",
+    "processed/frames/v01/frame_00132.jpg",
+    "processed/frames/v01/frame_00157.jpg",
+    "processed/frames/v01/frame_00175.jpg",
+    "processed/frames/v01/frame_00195.jpg",
+    "processed/frames/v01/frame_00221.jpg",
+    "processed/frames/v01/frame_00241.jpg",
+    "processed/frames/v01/frame_00255.jpg",
+    "processed/frames/v01/frame_00275.jpg",
+    "processed/frames/v01/frame_00295.jpg",
+    "processed/frames/v01/frame_00315.jpg",
+    "processed/frames/v01/frame_00335.jpg",
+    "processed/frames/v01/frame_00354.jpg",
+    "processed/frames/v01/frame_00379.jpg",
+    "processed/frames/v01/frame_00395.jpg",
+    "processed/frames/v01/frame_00408.jpg",
+    "processed/frames/v01/frame_00430.jpg",
+    "processed/frames/v01/frame_00455.jpg",
+    "processed/frames/v01/frame_00473.jpg",
+    "processed/frames/v01/frame_00498.jpg",
+    "processed/frames/v01/frame_00515.jpg",
+    "processed/frames/v01/frame_00533.jpg",
+    "processed/frames/v01/frame_00558.jpg",
+    "processed/frames/v01/frame_00575.jpg",
+    "processed/frames/v01/frame_00592.jpg",
+    "processed/frames/v01/frame_00617.jpg",
+    "processed/frames/v01/frame_00635.jpg",
+    "processed/frames/v01/frame_00653.jpg",
+    "processed/frames/v01/frame_00678.jpg",
+    "processed/frames/v01/frame_00695.jpg",
+    "processed/frames/v01/frame_00713.jpg",
+    "processed/frames/v01/frame_00738.jpg",
+    "processed/frames/v01/frame_00755.jpg",
+    "processed/frames/v01/frame_00770.jpg",
+    "processed/frames/v01/frame_00795.jpg",
+    "processed/frames/v01/frame_00815.jpg",
+    "processed/frames/v01/frame_00835.jpg",
+    "processed/frames/v01/frame_00855.jpg",
+    "processed/frames/v01/frame_00875.jpg",
+    "processed/frames/v01/frame_00900.jpg",
+    "processed/frames/v01/frame_00915.jpg",
+    "processed/frames/v01/frame_00935.jpg",
+    "processed/frames/v01/frame_00955.jpg",
+    "processed/frames/v01/frame_00975.jpg",
+    "processed/frames/v01/frame_00988.jpg"
+  ]
+}

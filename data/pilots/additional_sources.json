@@ -1,0 +1,47 @@
+[
+  {
+    "video_id": "v02",
+    "title": "Tự học Machine Learning | 1.1. Các khái niệm cơ bản | Thân Quang Khoát",
+    "pdf_path": "data/pilots/pdfs/v02.pdf",
+    "pdf_source": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L1-Intro.pdf",
+    "video_url": "https://www.youtube.com/watch?v=jc1wo_8VA1w",
+    "speech_language": "vi",
+    "slide_language": "primarily_en",
+    "pairing_source": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/",
+    "local_video_status": "not_downloaded",
+    "duration_seconds": 1353,
+    "pdf_pages": 43,
+    "verification": "PDF opened; video title and duration checked from public YouTube metadata; pairing listed on instructor course page; full video-slide alignment not reviewed.",
+    "instructor": "Thân Quang Khoát"
+  },
+  {
+    "video_id": "v03",
+    "title": "Tự học Machine Learning | 2.1. Tiền xử lý dữ liệu | Thân Quang Khoát",
+    "pdf_path": "data/pilots/pdfs/v03.pdf",
+    "pdf_source": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L2-Data-crawling-preprocessing.pdf",
+    "video_url": "https://www.youtube.com/watch?v=tVMyB7rIP-k",
+    "speech_language": "vi",
+    "slide_language": "primarily_en",
+    "pairing_source": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/",
+    "local_video_status": "not_downloaded",
+    "duration_seconds": 982,
+    "pdf_pages": 30,
+    "verification": "PDF opened; video title and duration checked from public YouTube metadata; pairing listed on instructor course page; full video-slide alignment not reviewed.",
+    "instructor": "Thân Quang Khoát"
+  },
+  {
+    "video_id": "v04",
+    "title": "Tự học Machine Learning | 3.1. Hồi quy tuyến tính | Thân Quang Khoát",
+    "pdf_path": "data/pilots/pdfs/v04.pdf",
+    "pdf_source": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L3-linear-regression.pdf",
+    "video_url": "https://www.youtube.com/watch?v=3dC-_GAs2zI",
+    "speech_language": "vi",
+    "slide_language": "primarily_en",
+    "pairing_source": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/",
+    "local_video_status": "not_downloaded",
+    "duration_seconds": 1226,
+    "pdf_pages": 23,
+    "verification": "PDF opened; video title and duration checked from public YouTube metadata; pairing listed on instructor course page; full video-slide alignment not reviewed.",
+    "instructor": "Thân Quang Khoát"
+  }
+]

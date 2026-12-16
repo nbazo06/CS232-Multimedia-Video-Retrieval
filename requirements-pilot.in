@@ -1,0 +1,15 @@
+# Direct dependencies for the CPU pilot environment.
+# opencv-contrib-python provides cv2 and matches PaddleOCR's dependency.
+numpy==1.26.4
+torch==2.7.1
+faster-whisper==1.2.1
+sentence-transformers==5.1.2
+transformers==4.57.3
+scikit-learn
+streamlit
+opencv-contrib-python==4.10.0.84
+pillow
+paddlepaddle==3.2.0
+paddleocr==3.8.0
+tesserocr==2.13.0
+pandas<3

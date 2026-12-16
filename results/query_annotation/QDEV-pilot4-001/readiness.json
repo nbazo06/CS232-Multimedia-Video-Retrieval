@@ -1,0 +1,75 @@
+{
+  "ready_for_evaluation": true,
+  "query_count": 20,
+  "answer_interval_rows": 20,
+  "query_types": {
+    "keyword": 10,
+    "paraphrase": 10
+  },
+  "answer_rows_by_video": {
+    "v01": 8,
+    "v02": 4,
+    "v03": 4,
+    "v04": 4
+  },
+  "issues": [],
+  "note": "Readiness checks schema and recorded human confirmations, not factual relevance. Independent intervals can span any number of seconds and multiple videos; they are not snapped to retrieval windows.",
+  "label_version": "QDEV-pilot4-001",
+  "captured_at_utc": "2026-12-12T03:05:54.727737+00:00",
+  "working_sha256": "77175efd18a791e96c43ed3b2679a6dfcea02e72b3a553fb62058c0dbdb708b5",
+  "evidence_sources": {
+    "both": 17,
+    "slide": 3
+  },
+  "author_counts": {
+    "A": 10,
+    "B": 10
+  },
+  "reviewer_counts": {
+    "B": 10,
+    "A": 10
+  },
+  "question_wording_changed_from_assistant_seed": [],
+  "question_wording_retained_from_assistant_seed": 20,
+  "interval_duration_seconds": {
+    "min": 53.0,
+    "median": 108.5,
+    "max": 779.0
+  },
+  "advisory_intervals_longer_than_300_seconds": [
+    {
+      "query_id": "dev02",
+      "video_id": "v01",
+      "duration_seconds": 779.0,
+      "video_fraction": 0.7718564683850959
+    },
+    {
+      "query_id": "dev10",
+      "video_id": "v02",
+      "duration_seconds": 522.0,
+      "video_fraction": 0.3859408120579148
+    },
+    {
+      "query_id": "dev11",
+      "video_id": "v02",
+      "duration_seconds": 522.0,
+      "video_fraction": 0.3859408120579148
+    },
+    {
+      "query_id": "dev17",
+      "video_id": "v04",
+      "duration_seconds": 467.0,
+      "video_fraction": 0.3810176516421698
+    },
+    {
+      "query_id": "dev19",
+      "video_id": "v04",
+      "duration_seconds": 312.0,
+      "video_fraction": 0.25455569017635327
+    }
+  ],
+  "advisory_note": "300 seconds is a descriptive review flag, not a correctness threshold. Keep the human labels unchanged. Long topical intervals can admit many windows; do not equate any overlap with precise localization without a predeclared evaluation rule.",
+  "provenance_note": "Assistant-seeded wording, retained or edited and confirmed by students. All author/source/cross-review flags are human declarations. No new independent listening, exhaustive answer discovery, ASR WER, OCR CER or retrieval relevance measurement was performed during export.",
+  "retrieval_evaluation": "not_run; step 9",
+  "performance_benchmark": "not_measured"
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "experiment_id": "TFIDF-v01-001",
+  "event_date": "2026-12-03",
+  "retrospective": false,
+  "status": "baseline",
+  "video_id": "v01",
+  "title": "First TF-IDF cosine retrieval baseline on shared v01 corpus",
+  "problem": "No lexical search index existed. Build speech/slide/both retrieval and preserve the first baseline before testing E5 or improving ASR.",
+  "change": "Fit separate L2-normalized word unigram/bigram TF-IDF indexes on the shared 50-row candidate set. Transform queries with stored vectorizers; combine cosine scores using 0.5/0.5 weights with no missing-source renormalization. Use a shared greedy overlap/repeated-slide policy.",
+  "evaluation_scope": {
+    "corpus_id": "5abc6d283bba54df66f4235b33dbea69bd38090a494b5503c86172ad066639e4",
+    "indexed_documents": 50,
+    "queries": 12,
+    "query_types": {
+      "keyword": 6,
+      "paraphrase": 6
+    },
+    "modes": [
+      "speech",
+      "slide",
+      "both"
+    ],
+    "relevance_labels": null,
+    "metric_definition": "Pipeline and formula validation plus unlabelled fixed development smoke queries, not Success@5/MRR or a measured relevance improvement."
+  },
+  "configuration": {
+    "tfidf": {
+      "schema_version": 1,
+      "normalization": "NFC_whitespace",
+      "vectorizer": {
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "lowercase": true,
+        "strip_accents": null,
+        "token_pattern": "(?u)\\b\\w+\\b",
+        "stop_words": null,
+        "min_df": 1,
+        "max_df": 1.0,
+        "max_features": null,
+        "sublinear_tf": false,
+        "use_idf": true,
+        "smooth_idf": true,
+        "norm": "l2"
+      }
+    },
+    "retrieval_policy": {
+      "schema_version": 1,
+      "weights": {
+        "speech": 0.5,
+        "slide": 0.5
+      },
+      "minimum_score_exclusive": 0.0,
+      "deduplication": {
+        "enabled": true,
+        "overlap_over_shorter_threshold": 0.3,
+        "collapse_shared_slide_state": true,
+        "require_slide_dominance_in_both": true
+      }
+    },
+    "runtime_versions": {
+      "scikit-learn": "1.9.1",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "joblib": "1.6.0"
+    },
+    "implementation_sha256": {
+      "tfidf_retriever.py": "b01d75d1688759a4fb49f202a7797c74f1b5bcbc3d6341e7a45815c57cb4f8f7",
+      "retrieval_common.py": "579b9e6dbff9bf2fd58b9ead4b3bacad34925016432b3e0218caa43d80f100fb",
+      "segment_data.py": "41f8994e2af6bb89399acefd2102ca528ad19d34a212a73bd59c26a24b0f6895"
+    }
+  },
+  "metrics": {
+    "index_id": "c6c1dd769b478a67e428a0c28a3dc6d6038fc05898e151fd2002de43e2a1997d",
+    "matrix_statistics": {
+      "speech": {
+        "shape": [
+          50,
+          1923
+        ],
+        "nnz": 6829,
+        "nonzero_documents": 50
+      },
+      "slide": {
+        "shape": [
+          50,
+          1178
+        ],
+        "nnz": 8115,
+        "nonzero_documents": 50
+      }
+    },
+    "timing_build": {
+      "fit_seconds": 0.027263,
+      "build_seconds": 0.227507
+    },
+    "smoke_summary": {
+      "method": "tfidf_cosine",
+      "index_id": "c6c1dd769b478a67e428a0c28a3dc6d6038fc05898e151fd2002de43e2a1997d",
+      "corpus_ids": {
+        "v01": "5abc6d283bba54df66f4235b33dbea69bd38090a494b5503c86172ad066639e4"
+      },
+      "query_file_sha256": "62a4a85d9b06832187eba69799bba21b2559188876a5578feb9e88f2c1a19ce7",
+      "query_count": 12,
+      "query_type_counts": {
+        "keyword": 6,
+        "paraphrase": 6
+      },
+      "mode_count": 3,
+      "query_mode_runs": 36,
+      "index_load_ms": 61.5904,
+      "query_ms_p50": 4.3059,
+      "query_ms_p95": 4.808475,
+      "timing_scope": "One small run after imports/index load and independent validation warm-up; search includes transform, score, rank and evidence formatting. Not a repeated throughput benchmark.",
+      "relevance_metrics": null,
+      "human_relevance_review_status": "pending",
+      "nonempty_response_runs": 33,
+      "note": "Returning results does not establish relevance. No human-labelled answers, no Success@5/MRR, no parameter tuning on these smoke outcomes."
+    },
+    "empty_response_runs": [
+      {
+        "query_id": "smoke_01",
+        "query": "multimedia",
+        "mode": "speech"
+      },
+      {
+        "query_id": "smoke_02",
+        "query": "Capture devices",
+        "mode": "speech"
+      },
+      {
+        "query_id": "smoke_06",
+        "query": "HTML5 JavaScript",
+        "mode": "speech"
+      }
+    ],
+    "independent_formula_validation": {
+      "status": "passed",
+      "scope": "index_matrix_math_and_search_contract",
+      "index_id": "c6c1dd769b478a67e428a0c28a3dc6d6038fc05898e151fd2002de43e2a1997d",
+      "manual_formula": "idf=ln((N+1)/(df+1))+1; raw counts*idf; L2-normalize; cosine dot; weighted score",
+      "matrices_and_idf_match_manual_math": true,
+      "raw_result_scores_checked": 1020,
+      "shared_document_order_matches": true,
+      "reload_prediction_equality": true,
+      "result_evidence_fields_match": true,
+      "empty_and_out_of_vocabulary_queries_return_no_results": true,
+      "retrieval_relevance_measured": false,
+      "human_review_status": "pending",
+      "local_page_links_checked": 639
+    },
+    "unit_tests": {
+      "result": "passed",
+      "tests_run": 16,
+      "segment_assembly_tests": 8,
+      "tfidf_retrieval_tests": 8,
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+      "observed_run_seconds": 0.872,
+      "code_sha256": {
+        "src/tfidf_retriever.py": "b01d75d1688759a4fb49f202a7797c74f1b5bcbc3d6341e7a45815c57cb4f8f7",
+        "src/retrieval_common.py": "579b9e6dbff9bf2fd58b9ead4b3bacad34925016432b3e0218caa43d80f100fb",
+        "tests/test_tfidf_retriever.py": "865e106026bd9bdcf12a4f6c3a867b20fdd994f68a49a3b189fcf1670d6fcbad",
+        "tests/test_segments.py": "eb37fb2397f2216b124f60ca490294976087886547ae344c2c364dfb7c183982"
+      },
+      "note": "Recorded from the successful test run during this implementation; not a retrieval accuracy evaluation."
+    },
+    "page_logic_checks": {
+      "index_id": "c6c1dd769b478a67e428a0c28a3dc6d6038fc05898e151fd2002de43e2a1997d",
+      "review_html_sha256": "193409bbc4c524b90fcda98ae225005768e59f3cba78fd0adaf12a8d6215fa18",
+      "javascript_sha256": "2f62b158ae0636a66464f3349c820259fecec68bd7b7277108ba808c09e78c97",
+      "javascript_syntax": "passed",
+      "mocked_player_cases": [
+        "first_source_load_and_seek",
+        "auto_pause_at_end_once",
+        "same_source_immediate_seek",
+        "deferred_metadata_seek",
+        "switch_video_source"
+      ],
+      "mocked_player_status": "passed",
+      "actual_seek_button_count": 127,
+      "real_browser_playback": "not_tested",
+      "note": "Node syntax and mocked DOM/player event checks, not an actual media decoding or human listening test."
+    }
+  },
+  "decision": "Keep this first lexical configuration unchanged as the TF-IDF baseline. Implement E5 on the same corpus, smoke queries and ranking policy. No ASR/OCR changes or hyperparameter tuning were performed on these smoke results.",
+  "limitations": [
+    "ASR is still the original Whisper small output with user-reported word errors.",
+    "No human-labelled relevant intervals or formal retrieval metrics exist for the smoke queries; 33/36 nonempty responses is not an accuracy rate.",
+    "Vietnamese tokens are Unicode regex units plus bigrams, not lexical segmentation; exact accent-preserving matching cannot infer synonyms.",
+    "The overlap/shared-slide suppression is an initial policy and can remove some relevant windows.",
+    "Timing is one warmed-up small run excluding interpreter/library import, not a repeated production benchmark.",
+    "No real-browser media playback or new human relevance judgement was performed.",
+    "Earlier snapshots and source data remain unchanged; there was no earlier TF-IDF index to compare improvement against."
+  ],
+  "observations": [
+    {
+      "query_id": "smoke_01",
+      "finding": "No ASR lexical match for multimedia; OCR and combined top1 are120-150s."
+    },
+    {
+      "query_id": "smoke_04",
+      "finding": "Spotify top1 is900-930s in all modes; dedup leaves one result."
+    },
+    {
+      "query_id": "smoke_10",
+      "finding": "Network-delivery paraphrase ranks the40-70s agenda first in combined mode; observed lexical limitation, not a labelled accuracy verdict."
+    }
+  ],
+  "snapshot_files": [
+    "index/tfidf/TFIDF-v01-001/metadata.json",
+    "index/tfidf/TFIDF-v01-001/config.json",
+    "index/tfidf/TFIDF-v01-001/segments.json",
+    "index/tfidf/TFIDF-v01-001/vectorizers.joblib",
+    "index/tfidf/TFIDF-v01-001/speech_matrix.npz",
+    "index/tfidf/TFIDF-v01-001/slide_matrix.npz",
+    "config/tfidf_pilot.json",
+    "config/retrieval_pilot.json",
+    "data/pilots/queries_smoke.json",
+    "processed/segments/v01.json",
+    "data/pilots/metadata.csv",
+    "processed/transcripts/v01.json",
+    "processed/ocr/v01.json",
+    "processed/frames/v01/manifest.json",
+    "config/ocr_timeline_v01.json",
+    "results/tfidf/TFIDF-v01-001/predictions.json",
+    "results/tfidf/TFIDF-v01-001/summary.json",
+    "results/tfidf/TFIDF-v01-001/validation.json",
+    "results/tfidf/TFIDF-v01-001/test_checks.json",
+    "results/tfidf/TFIDF-v01-001/page_checks.json",
+    "results/tfidf/TFIDF-v01-001/cli_spotify.json",
+    "src/tfidf_retriever.py",
+    "src/retrieval_common.py",
+    "src/review_tfidf.py",
+    "src/segment_data.py",
+    "tests/test_tfidf_retriever.py",
+    "tests/test_segments.py",
+    "HUONG_DAN_TFIDF.md",
+    "requirements-pilot.txt"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "results/tfidf/TFIDF-v01-001/review.html",
+    "processed/frames/v01/frame_00029.jpg",
+    "processed/frames/v01/frame_00041.jpg",
+    "processed/frames/v01/frame_00060.jpg",
+    "processed/frames/v01/frame_00080.jpg",
+    "processed/frames/v01/frame_00095.jpg",
+    "processed/frames/v01/frame_00115.jpg",
+    "processed/frames/v01/frame_00132.jpg",
+    "processed/frames/v01/frame_00157.jpg",
+    "processed/frames/v01/frame_00175.jpg",
+    "processed/frames/v01/frame_00195.jpg",
+    "processed/frames/v01/frame_00221.jpg",
+    "processed/frames/v01/frame_00241.jpg",
+    "processed/frames/v01/frame_00255.jpg",
+    "processed/frames/v01/frame_00275.jpg",
+    "processed/frames/v01/frame_00295.jpg",
+    "processed/frames/v01/frame_00315.jpg",
+    "processed/frames/v01/frame_00335.jpg",
+    "processed/frames/v01/frame_00354.jpg",
+    "processed/frames/v01/frame_00379.jpg",
+    "processed/frames/v01/frame_00395.jpg",
+    "processed/frames/v01/frame_00408.jpg",
+    "processed/frames/v01/frame_00430.jpg",
+    "processed/frames/v01/frame_00455.jpg",
+    "processed/frames/v01/frame_00473.jpg",
+    "processed/frames/v01/frame_00498.jpg",
+    "processed/frames/v01/frame_00515.jpg",
+    "processed/frames/v01/frame_00533.jpg",
+    "processed/frames/v01/frame_00558.jpg",
+    "processed/frames/v01/frame_00575.jpg",
+    "processed/frames/v01/frame_00592.jpg",
+    "processed/frames/v01/frame_00617.jpg",
+    "processed/frames/v01/frame_00635.jpg",
+    "processed/frames/v01/frame_00653.jpg",
+    "processed/frames/v01/frame_00678.jpg",
+    "processed/frames/v01/frame_00695.jpg",
+    "processed/frames/v01/frame_00713.jpg",
+    "processed/frames/v01/frame_00738.jpg",
+    "processed/frames/v01/frame_00755.jpg",
+    "processed/frames/v01/frame_00770.jpg",
+    "processed/frames/v01/frame_00795.jpg",
+    "processed/frames/v01/frame_00815.jpg",
+    "processed/frames/v01/frame_00835.jpg",
+    "processed/frames/v01/frame_00855.jpg",
+    "processed/frames/v01/frame_00875.jpg",
+    "processed/frames/v01/frame_00900.jpg",
+    "processed/frames/v01/frame_00915.jpg",
+    "processed/frames/v01/frame_00935.jpg",
+    "processed/frames/v01/frame_00955.jpg",
+    "processed/frames/v01/frame_00975.jpg",
+    "processed/frames/v01/frame_00988.jpg"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "video_id": "v01",
+  "event_date": "2026-12-03",
+  "retrospective": true,
+  "capture_note": "Backfilled from existing artifacts on the capture date. Exact historical execution time and original source-code revision were not recorded. Captured code files are the versions present at archive time.",
+  "experiment_id": "ASR-v01-000",
+  "title": "Whisper small baseline and human review",
+  "status": "baseline",
+  "problem": "Establish speech-recognition output before improvement. User reports many incorrect words and technical terms.",
+  "change": "No improved ASR configuration has been tested. Preserve full original output, five human references, and latest segment-page feedback.",
+  "evaluation_scope": {
+    "full_video_seconds": 1009.255329,
+    "human_reference_clips": 5,
+    "reference_clip_seconds_total": 100.0,
+    "metric_definition": "Qualitative listening review only. No WER/CER measured."
+  },
+  "metrics": {
+    "asr_segment_count": 385,
+    "whisper_word_entries": 3024,
+    "inference_seconds": 438.681,
+    "human_clip_status_counts": {
+      "has_errors": 5
+    },
+    "timestamp_review": {
+      "status": "passed",
+      "yes": 5,
+      "meaning": "User reported approximately correct timing; no precise deviation measurement."
+    },
+    "wer": null,
+    "cer": null,
+    "latest_user_feedback": "ASR còn khá nhiều lỗi nhận dạng từ, tương tự bước 3; OCR khá ổn."
+  },
+  "decision": "Retain as the baseline. Next ASR trial will use the same five clips and independent references; no improvement is claimed.",
+  "limitations": [
+    "Five clips are development references, not full-video ground truth.",
+    "Many word errors remain; original output has not been manually replaced."
+  ],
+  "snapshot_files": [
+    "processed/transcripts/v01.json",
+    "processed/transcripts/v01.txt",
+    "processed/transcripts/v01.srt",
+    "config/environment.local.json",
+    "results/asr/v01_review.csv",
+    "results/asr/v01_validation.json",
+    "results/asr/v01_output_checks.json",
+    "results/asr/v01_suspected_errors.csv",
+    "results/segments/v01/user_review.json",
+    "src/transcribe.py"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "processed/audio/v01.wav",
+    "results/asr/clips/v01_review_01.wav",
+    "results/asr/clips/v01_review_02.wav",
+    "results/asr/clips/v01_review_03.wav",
+    "results/asr/clips/v01_review_04.wav",
+    "results/asr/clips/v01_review_05.wav"
+  ]
+}

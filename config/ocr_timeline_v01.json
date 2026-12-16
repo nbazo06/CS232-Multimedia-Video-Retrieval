@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "video_id": "v01",
+  "source_ocr_sha256": "dbf7663f2c08d2c3d4abddc3477fea167cfc9e401ad8a03220841e155a509436",
+  "review_type": "assistant_visual_inspection_of_existing_1Hz_frames",
+  "sampling_resolution_seconds": 1,
+  "note": "Pilot development timing overlay. Raw ASR/OCR/frame states are unchanged. A confirmed non-lecture transition is excluded from the final lecture OCR interval; not a general detector fix or frame-exact boundary.",
+  "evidence_contact": "results/segments/v01/end_boundary_contact.jpg",
+  "overrides": [
+    {
+      "state_id": "v01_slide_0019",
+      "source_start": 891.0,
+      "source_end": 1002.0,
+      "usable_start": 891.0,
+      "usable_end": 997.0,
+      "reason": "Spotify is visible at sampled second 996; frame 997 is blank transition and frames 998-1005 show the outro. The stability detector delayed the original boundary through animation.",
+      "previous_frame_id": "v01_frame_00996",
+      "first_excluded_frame_id": "v01_frame_00997"
+    }
+  ]
+}

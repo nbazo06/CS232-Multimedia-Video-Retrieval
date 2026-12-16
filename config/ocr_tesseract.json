@@ -1,0 +1,13 @@
+{
+  "engine": "tesseract",
+  "languages": "vie+eng",
+  "model_repo": "tesseract-ocr/tessdata_best",
+  "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+  "page_segmentation_mode": 11,
+  "oem": 1,
+  "cpu_threads": 4,
+  "models": {
+    "eng.traineddata": {"size": 15400601, "git_blob_sha1": "176dc3220de7db34d3b3aecbfa42043a6038348b"},
+    "vie.traineddata": {"size": 12435550, "git_blob_sha1": "28bc301dc848861eb6ba734b866152b2a04732fc"}
+  }
+}

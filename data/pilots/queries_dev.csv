@@ -1,0 +1,21 @@
+﻿query_id,query,video_id,start_seconds,end_seconds,query_type,evidence_source
+dev01,Multimedia là gì?,v01,70.0,145.0,keyword,both
+dev02,Kiến trúc hệ thống multimedia,v01,230.0,1009.0,keyword,both
+dev03,Data Acquisition Layer,v01,440.0,545.0,keyword,both
+dev04,MPEG-DASH,v01,779.0,890.0,keyword,both
+dev05,Những thiết bị nào giúp thu nhận dữ liệu từ thế giới thực?,v01,486.0,540.0,paraphrase,both
+dev06,Hệ thống lưu trữ và quản lý các loại dữ liệu đa phương tiện như thế nào?,v01,603.0,666.0,paraphrase,both
+dev07,Nội dung đa phương tiện được truyền qua mạng tới người dùng bằng cách nào?,v01,667.0,725.0,paraphrase,both
+dev08,Một nền tảng nghe nhạc trực tuyến minh họa các thành phần hệ thống đa phương tiện như thế nào?,v01,890.0,996.0,paraphrase,both
+dev09,Machine Learning vs Data Mining,v02,0.0,53.0,keyword,both
+dev10,Product-driven methodology,v02,616.0,1138.0,keyword,slide
+dev11,"Trước khi xây dựng mô hình, cần xác định vấn đề và chuẩn bị dữ liệu theo trình tự nào?",v02,616.0,1138.0,paraphrase,both
+dev12,Ví dụ hệ thống hỏi đáp IBM Watson minh họa việc cải thiện chất lượng sản phẩm như thế nào?,v02,1139.0,1350.0,paraphrase,both
+dev13,Sampling,v03,294.0,390.0,keyword,slide
+dev14,Logging trong thu thập dữ liệu,v03,295.0,390.0,keyword,slide
+dev15,Vì sao thu thập và làm sạch dữ liệu chiếm nhiều thời gian trong một dự án?,v03,11.0,125.0,paraphrase,both
+dev16,Có thể thu thập dữ liệu từ các trang web bằng cách nào?,v03,295.0,390.0,paraphrase,both
+dev17,Linear regression,v04,0.0,467.0,keyword,both
+dev18,Empirical loss và RSS,v04,990.0,1225.0,keyword,both
+dev19,Học một hàm dự đoán tốt trên dữ liệu chưa quan sát nghĩa là gì?,v04,467.0,779.0,paraphrase,both
+dev20,Sai số trên tập huấn luyện được dùng để xấp xỉ sai số tổng quát hóa như thế nào?,v04,992.0,1224.0,paraphrase,both

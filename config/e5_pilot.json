@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "weight_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "normalization": "NFC_whitespace",
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "pooling": "attention_mask_mean",
+  "normalize_embeddings": true,
+  "embedding_dimension": 384,
+  "max_tokens": 512,
+  "overflow_policy": "error",
+  "device": "cpu",
+  "dtype": "float32",
+  "attention_implementation": "eager",
+  "cpu_threads": 4,
+  "batch_size": 8
+}

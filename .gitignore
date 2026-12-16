@@ -1,0 +1,63 @@
+# Python and local tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+/tmp/
+*.log
+*.tmp
+
+# Local configuration, credentials and model weights
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+/config/*.local.json
+/config/*.json.baseline
+/.model-cache/
+*.safetensors
+*.traineddata
+*.pt
+*.onnx
+
+# Share course materials and recordings separately
+/Slide/
+/data/pilots/videos/
+/data/pilots/pdfs/
+*.mp4
+*.wav
+*.mp3
+*.mkv
+*.mov
+*.webm
+*.zip
+*.7z
+
+# Keep published labels in data/pilots, exclude working copies
+/data/pilots/annotation_working.json
+/processed/
+/index/
+
+# Generated reports, backups and experiment snapshots stay local.
+# Keep the experiment catalogue, label handoff and human ASR reviews.
+/results/*
+!/results/experiments/
+/results/experiments/*
+!/results/experiments/README.md
+!/results/query_annotation/
+/results/query_annotation/*
+!/results/query_annotation/QDEV-pilot4-001/
+/results/query_annotation/QDEV-pilot4-001/*
+!/results/query_annotation/QDEV-pilot4-001/README.md
+!/results/query_annotation/QDEV-pilot4-001/readiness.json
+!/results/asr/
+/results/asr/*
+!/results/asr/v[0-9][0-9]_review.csv

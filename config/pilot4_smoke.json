@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "purpose": "Fixed engineering smoke queries before building or inspecting four-video retrieval results; not relevance ground truth and not the twenty human development queries.",
+  "queries": ["Spotify", "Machine Learning", "Sampling", "Linear regression"],
+  "modes": ["speech", "slide", "both"],
+  "top_k": 5,
+  "relevance_labels": null
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "weights": {"speech": 0.5, "slide": 0.5},
+  "minimum_score_exclusive": 0.0,
+  "deduplication": {
+    "enabled": true,
+    "overlap_over_shorter_threshold": 0.3,
+    "collapse_shared_slide_state": true,
+    "require_slide_dominance_in_both": true
+  }
+}

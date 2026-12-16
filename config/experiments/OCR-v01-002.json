@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "video_id": "v01",
+  "event_date": "2026-12-03",
+  "retrospective": true,
+  "capture_note": "Backfilled from existing artifacts on the capture date. Exact historical execution time and original source-code revision were not recorded. Captured code files are the versions present at archive time.",
+  "experiment_id": "OCR-v01-002",
+  "title": "Vietnamese diacritics: Paddle, Tesseract, and line-level hybrid",
+  "status": "completed",
+  "problem": "English OCR was usable but many Vietnamese diacritics were missing; local Paddle vocabulary misses 90 codepoints in U+1EA0..U+1EF9.",
+  "change": "Compare full-image Tesseract vie+eng and Paddle-region Tesseract candidates. Keep Tesseract line when confidence>=0.5, at least four letters, and a Vietnamese-specific character; otherwise retain Paddle. Keep both candidates and their provenance.",
+  "evaluation_scope": {
+    "sample_image_count": 10,
+    "phrase_check_count": 20,
+    "vi_reference_phrase_count": 10,
+    "en_reference_phrase_count": 10,
+    "metric_definition": "Exact development-phrase preservation after NFC, lowercase, punctuation-to-space and whitespace normalization, retaining diacritics. Not CER/WER or overall OCR accuracy."
+  },
+  "metrics": {
+    "phrase_preservation_counts_out_of_10": {
+      "vi": {
+        "paddle": 1,
+        "tesseract": 8,
+        "hybrid": 8
+      },
+      "en": {
+        "paddle": 10,
+        "tesseract": 8,
+        "hybrid": 10
+      }
+    },
+    "raw_line_count_full_video": 431,
+    "accepted_line_count_full_video": 320,
+    "selected_line_sources": {
+      "paddle_latin": 327,
+      "tesseract_vie_eng": 104
+    },
+    "baseline_paddle_inference_seconds": 176.494,
+    "tesseract_refinement_inference_seconds": 22.895,
+    "combined_recorded_inference_seconds": 199.389,
+    "residual_errors": [
+      {
+        "state_id": "v01_slide_0003",
+        "observed": "TIN",
+        "expected": "TIỆN",
+        "finding": "Large title was split into boxes; the standalone word remains incorrect. Do not assume all uppercase Vietnamese is solved."
+      },
+      {
+        "state_id": "v01_slide_0013",
+        "observed": "sb hóa",
+        "expected": "số hóa",
+        "finding": "Vietnamese line selection improves most words but can still misrecognize individual characters."
+      },
+      {
+        "state_id": "v01_slide_0017",
+        "observed": "thực tế áo",
+        "expected": "thực tế ảo",
+        "finding": "Tone-mark confusion remains; the development phrase check correctly records a failure."
+      },
+      {
+        "state_id": "v01_slide_0009",
+        "observed": "Assemby",
+        "expected": "Assembly",
+        "finding": "Paddle fallback keeps most English labels but small lettering can still be wrong."
+      }
+    ]
+  },
+  "decision": "Use the line-level hybrid as the pilot default. Full-image Tesseract alone was not chosen because the selected English checks decreased from 10/10 to 8/10. User later reported OCR was fairly good with minor remaining errors.",
+  "limitations": [
+    "Development sample is small and used for configuration selection; not a held-out test.",
+    "The hybrid is a heuristic and residual word/diacritic/small-label errors remain.",
+    "Cached benchmark elapsed time is not inference runtime.",
+    "An early working reference for the VR phrase was corrected against the source image to the actual text; final reference is in phrase_checks.json. No separate pre-correction benchmark snapshot survives."
+  ],
+  "snapshot_files": [
+    "processed/ocr/v01_paddle.json",
+    "processed/ocr/v01.json",
+    "config/ocr_v01.paddle.json",
+    "config/ocr_v01.json",
+    "config/ocr_tesseract.json",
+    "config/environment.local.json",
+    "results/ocr/v01/engine_comparison/benchmark.json",
+    "results/ocr/v01/phrase_checks.json",
+    "results/ocr/v01/dictionary_audit.json",
+    "results/ocr/v01/refinement_summary.json",
+    "results/ocr/v01/refinement_errors.json",
+    "results/ocr/v01/ocr_errors.json",
+    "results/ocr/v01/validation.json",
+    "results/ocr/v01/validation_paddle.json",
+    "results/ocr/tesseract_models.json",
+    "results/ocr/v01/first_run_timing.json",
+    "src/tesseract_backend.py",
+    "src/benchmark_ocr_engines.py",
+    "src/refine_ocr_vietnamese.py",
+    "requirements-pilot.txt"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "results/ocr/v01/engine_comparison/review.html",
+    "results/ocr/v01/review.html",
+    "results/ocr/v01/review_paddle.html",
+    "processed/frames/v01/frame_00030.jpg",
+    "processed/frames/v01/frame_00050.jpg",
+    "processed/frames/v01/frame_00100.jpg",
+    "processed/frames/v01/frame_00175.jpg",
+    "processed/frames/v01/frame_00220.jpg",
+    "processed/frames/v01/frame_00260.jpg",
+    "processed/frames/v01/frame_00390.jpg",
+    "processed/frames/v01/frame_00510.jpg",
+    "processed/frames/v01/frame_00750.jpg",
+    "processed/frames/v01/frame_00940.jpg"
+  ]
+}
