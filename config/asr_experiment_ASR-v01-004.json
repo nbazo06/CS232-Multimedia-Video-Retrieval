@@ -1,0 +1,1 @@
+[{"name": "large_v3_cuda_float16", "model": "whisper-large-v3", "prompt": false, "device": "cuda", "compute_type": "float16"}]

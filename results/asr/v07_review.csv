@@ -1,0 +1,6 @@
+﻿review_id,video_id,start_seconds,end_seconds,audio_path,asr_text,verified_text,timestamp_ok,status,reviewer,notes
+v07_review_01,v07,15,35,results/asr/clips/v07_review_01.wav,"mô hình dưới dặn cây thì người ta gọi là những cây quyết định, và chúng ta sẽ làm quen thêm một cái mô hình rất là mạnh, người ta gọi là dùng hỗ nhiên. Cây quyết định thì đấy là một lớp quán phương pháp mà",,,pending_listening,,
+v07_review_02,v07,1286.159,1306.159,results/asr/clips/v07_review_02.wav,"tính đó rồi thì chúng ta sẽ sinh ra các cái nhanh cơ của cái đỉnh n. Và cái số lượng nhanh cơ từ với số lượng của thủ tính, số lượng giá trị của thủ tính n, cái cỡ của cái tập mà tất cả người ta trị quá",,,pending_listening,,
+v07_review_03,v07,2572.318,2592.318,results/asr/clips/v07_review_03.wav,thế thì đây chính là một độ đô mà nó giúp người ta đánh giá trong một thục tính nào đó tất nhiên là đây chúng ta đang xác đối với cái bài toán phân loại đối với một cái tập S cái,,,pending_listening,,
+v07_review_04,v07,3858.477,3878.477,results/asr/clips/v07_review_04.wav,,,,pending_listening,,
+v07_review_05,v07,5114.636,5134.636,results/asr/clips/v07_review_05.wav,"về suy nghĩ một vài những cái yêu điểm, được điểm của tàu toán ID3 và với cây quyết định sang như thế nào? Sao buổi sau thế mà lại bằng gần kết? Cả tất cả các bạn",,,pending_listening,,

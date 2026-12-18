@@ -1,0 +1,1063 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-12-16",
+  "status": "claude_draft_pending_user_review",
+  "purpose": "Draft test questions for v05-v08, written by Claude at the user's request from the PDF slides only. The user reviews, rewrites and confirms each question and interval before evaluation.",
+  "answer_source": "Each question points to PDF pages. Proposed intervals are the times those pages are on screen, found from the slide-state frames and the page number printed on each slide; they were not taken from TF-IDF/E5 rankings.",
+  "retrieval_rankings_used_for_drafting": false,
+  "evidence_source_note": "Provisional. 'both' means the slide shows it and the lecturer is expected to explain it; confirm by listening. No question was written from the speech alone.",
+  "queries": [
+    {
+      "query_id": "test01",
+      "query": "K-means++",
+      "video_id": "v05",
+      "pages": [
+        20
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3300,
+          3470
+        ]
+      ],
+      "label_note": "55:00 giới thiệu K-means++ đến hết phần giải thích cách chọn tâm xa nhất",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test02",
+      "query": "Online K-means",
+      "video_id": "v05",
+      "pages": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          4367,
+          4570
+        ],
+        [
+          4830,
+          4900
+        ]
+      ],
+      "label_note": "72:47 giới thiệu online K-means và lý do dùng; 80:30 các bước của thuật toán",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test03",
+      "query": "Ảnh hưởng của outlier tới K-means",
+      "video_id": "v05",
+      "pages": [
+        15,
+        16,
+        17
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2495,
+          2730
+        ]
+      ],
+      "label_note": "41:35 K-means nhạy với điểm ngoại lai, ví dụ và cách loại bỏ",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test04",
+      "query": "Điều kiện hội tụ của K-means",
+      "video_id": "v05",
+      "pages": [
+        12
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1262,
+          1390
+        ]
+      ],
+      "label_note": "21:02 điều kiện hội tụ/dừng của K-means",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test05",
+      "query": "Learning rate trong online K-means",
+      "video_id": "v05",
+      "pages": [
+        27
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          4890,
+          5050
+        ]
+      ],
+      "label_note": "81:30 điều kiện của gamma_t, công thức tốc độ học và vai trò kappa (forgetting rate)",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test06",
+      "query": "Partition-based clustering và hierarchical clustering",
+      "video_id": "v05",
+      "pages": [
+        7
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          600,
+          650
+        ],
+        [
+          825,
+          860
+        ]
+      ],
+      "label_note": "10:00 các nhóm phương pháp phân cụm (ASR nghe \"có cấu trúc\" ở chỗ có lẽ là phân cấp); 13:45 K-means là phương pháp phân hoạch. CẦN NGHE KỸ",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test07",
+      "query": "Làm sao chọn các tâm cụm ban đầu cho tốt?",
+      "video_id": "v05",
+      "pages": [
+        18,
+        19,
+        20
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3197,
+          3470
+        ]
+      ],
+      "label_note": "53:17 cần cách khởi tạo tốt, rồi K-means++",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test08",
+      "query": "Vì sao thuật toán này không tìm được các cụm có hình dạng cong?",
+      "video_id": "v05",
+      "pages": [
+        21
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3660,
+          3900
+        ]
+      ],
+      "label_note": "61:00 độ đo Euclid giả thuyết cụm hình cầu, không hợp dữ liệu nằm trên mặt cong",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test09",
+      "query": "Học không giám sát giúp phát hiện xu hướng nhu cầu của người dùng trên mạng như thế nào?",
+      "video_id": "v05",
+      "pages": [
+        5
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          265,
+          400
+        ]
+      ],
+      "label_note": "4:25 ví dụ mạng xã hội, xu hướng tương lai, nhu cầu người dùng",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test10",
+      "query": "Cập nhật tâm cụm thế nào khi dữ liệu đến lần lượt từng điểm?",
+      "video_id": "v05",
+      "pages": [
+        25,
+        26
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          4790,
+          4900
+        ]
+      ],
+      "label_note": "79:50 mỗi bước lấy một quan sát, cập nhật tâm gần nhất",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test11",
+      "query": "Các bước chính để chia dữ liệu thành K nhóm",
+      "video_id": "v05",
+      "pages": [
+        9
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          923,
+          1010
+        ]
+      ],
+      "label_note": "15:23 hai bước lặp: gán điểm vào cụm gần nhất, tính lại tâm",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test12",
+      "query": "Thuật toán chia nhóm theo tâm có ưu điểm và hạn chế gì?",
+      "video_id": "v05",
+      "pages": [
+        22
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3960,
+          4260
+        ]
+      ],
+      "label_note": "66:00 ưu điểm (nhanh, hội tụ, linh động độ đo) và nhược điểm (chọn độ đo, ngoại lai, chọn K)",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test13",
+      "query": "K-nearest neighbors là gì",
+      "video_id": "v06",
+      "pages": [
+        5
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1097,
+          1180
+        ]
+      ],
+      "label_note": "18:17 học dựa trên hàng xóm, tên K-nearest neighbors, các tên gọi khác",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test14",
+      "query": "KNN cho bài toán hồi quy",
+      "video_id": "v06",
+      "pages": [
+        9
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1774,
+          1810
+        ]
+      ],
+      "label_note": "29:34 hồi quy: lấy trung bình đầu ra của các hàng xóm. Slide lúc đó bị nhận nhầm trang",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test15",
+      "query": "Khoảng cách Manhattan và Euclid",
+      "video_id": "v06",
+      "pages": [
+        15
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3178,
+          3240
+        ]
+      ],
+      "label_note": "52:58 các độ đo Euclid, Minkowski, Manhattan (ASR: Mahatan), chuẩn Max",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test16",
+      "query": "Hamming distance",
+      "video_id": "v06",
+      "pages": [
+        16
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3236,
+          3265
+        ]
+      ],
+      "label_note": "53:56 dữ liệu nhị phân: khoảng cách = số phần tử khác nhau (Hamming). ASR không nghe ra chữ Hamming",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test17",
+      "query": "Attribute weighting trong KNN",
+      "video_id": "v06",
+      "pages": [
+        18
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3560,
+          3745
+        ]
+      ],
+      "label_note": "59:20 thuộc tính quan trọng khác nhau, đánh trọng số cho thuộc tính và cách học trọng số",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test18",
+      "query": "1-NN Bayes optimal",
+      "video_id": "v06",
+      "pages": [
+        13
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1413,
+          1460
+        ],
+        [
+          2375,
+          2450
+        ]
+      ],
+      "label_note": "23:33 và 39:35 kết quả lý thuyết: 1 hàng xóm gần nhất có thể đạt mức lỗi tối ưu. Đổi evidence sang both",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test19",
+      "query": "Tại sao phải đưa các thuộc tính về cùng thang đo trước khi tính khoảng cách?",
+      "video_id": "v06",
+      "pages": [
+        17
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3307,
+          3545
+        ]
+      ],
+      "label_note": "55:07 ví dụ tuổi/thu nhập/chiều cao, cần chuẩn hóa miền thuộc tính",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test20",
+      "query": "Điểm ở gần nên có ảnh hưởng lớn hơn điểm ở xa khi dự đoán như thế nào?",
+      "video_id": "v06",
+      "pages": [
+        19,
+        20
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3777,
+          3990
+        ]
+      ],
+      "label_note": "62:57 đánh trọng số cho hàng xóm theo nghịch đảo khoảng cách",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test21",
+      "query": "Nên lấy bao nhiêu điểm lân cận là đủ?",
+      "video_id": "v06",
+      "pages": [
+        12,
+        13
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2470,
+          2600
+        ]
+      ],
+      "label_note": "41:10 nên dùng nhiều hàng xóm nhưng không quá nhiều",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test22",
+      "query": "Phương pháp học không cần huấn luyện trước có điểm mạnh và điểm yếu gì?",
+      "video_id": "v06",
+      "pages": [
+        21
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          4000,
+          4125
+        ]
+      ],
+      "label_note": "66:40 ưu điểm (đơn giản, không huấn luyện) và nhược điểm (chọn độ đo, phán đoán tốn kém)",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test23",
+      "query": "Điểm mới được gán vào lớp nào khi xét một hoặc ba điểm gần nhất?",
+      "video_id": "v06",
+      "pages": [
+        7
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1557,
+          1655
+        ]
+      ],
+      "label_note": "25:57 ví dụ điểm Z: 1 hàng xóm -> lớp 2, 3 hàng xóm -> lớp 1",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test24",
+      "query": "Hai yếu tố quan trọng nhất khi dự đoán dựa trên các mẫu tương tự là gì?",
+      "video_id": "v06",
+      "pages": [
+        6,
+        10,
+        11,
+        12
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1370,
+          1400
+        ]
+      ],
+      "label_note": "22:50 hai thành phần chính: độ đo tương đồng và tập hàng xóm",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test25",
+      "query": "Thuật toán ID3",
+      "video_id": "v07",
+      "pages": [
+        10,
+        11
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1151,
+          1360
+        ]
+      ],
+      "label_note": "19:11 ID3: Quinlan 1986, top-down, chọn thuộc tính tốt nhất tại mỗi đỉnh",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test26",
+      "query": "Entropy",
+      "video_id": "v07",
+      "pages": [
+        13,
+        14
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2069,
+          2270
+        ]
+      ],
+      "label_note": "34:29 định nghĩa entropy và cách hiểu",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test27",
+      "query": "Information gain",
+      "video_id": "v07",
+      "pages": [
+        15,
+        16,
+        17
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2565,
+          2850
+        ]
+      ],
+      "label_note": "42:45 định nghĩa information gain",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test28",
+      "query": "Information gain của thuộc tính Wind",
+      "video_id": "v07",
+      "pages": [
+        17
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2899,
+          3040
+        ]
+      ],
+      "label_note": "48:19 ví dụ tính Gain(S, Wind) = 0.048",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test29",
+      "query": "Nút trong, nhánh và nút lá của cây quyết định",
+      "video_id": "v07",
+      "pages": [
+        7
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          628,
+          750
+        ]
+      ],
+      "label_note": "10:28 đỉnh trong là thuộc tính kiểm tra, nhánh là giá trị, lá là nhãn lớp",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test30",
+      "query": "Phát triển nhánh Sunny trong ví dụ ID3",
+      "video_id": "v07",
+      "pages": [
+        19
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3406,
+          3525
+        ]
+      ],
+      "label_note": "56:46 chia dữ liệu xuống nhánh Sunny/Overcast/Rain, phát triển tiếp nút Sunny",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test31",
+      "query": "Cây quyết định có thể viết lại thành các luật if-then như thế nào?",
+      "video_id": "v07",
+      "pages": [
+        8,
+        9
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1010,
+          1136
+        ]
+      ],
+      "label_note": "16:50 mỗi đường đi là phép AND, cây là OR, viết thành luật",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test32",
+      "query": "Entropy có thể lớn hơn 1 khi có nhiều hơn hai lớp không?",
+      "video_id": "v07",
+      "pages": [
+        13
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "speech",
+      "proposed_intervals": [
+        [
+          4800,
+          4965
+        ]
+      ],
+      "label_note": "80:00 hỏi đáp: entropy với 3 nhãn bằng log2(3) > 1. Chỉ có trong lời giảng",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test33",
+      "query": "Nên chọn thuộc tính nào ở nút gốc trong ví dụ quyết định có đi chơi tennis hay không?",
+      "video_id": "v07",
+      "pages": [
+        18
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3290,
+          3390
+        ]
+      ],
+      "label_note": "54:50 tính Gain các thuộc tính, chọn Outlook đặt ở gốc",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test34",
+      "query": "Đoán xem một người có xem tiếp chương trình tivi hay không bằng kinh nghiệm quá khứ",
+      "video_id": "v07",
+      "pages": [
+        4
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          115,
+          285
+        ]
+      ],
+      "label_note": "1:55 ví dụ xem tivi: thể thao, cầu thủ yêu thích, âm nhạc",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test35",
+      "query": "Vì sao tiêu chí chọn thuộc tính lại ưu tiên thuộc tính có nhiều giá trị khác nhau?",
+      "video_id": "v07",
+      "pages": [
+        26
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "speech",
+      "proposed_intervals": [
+        [
+          4416,
+          4445
+        ],
+        [
+          4700,
+          4775
+        ]
+      ],
+      "label_note": "73:36 thuộc tính nhiều giá trị -> nhiều nhánh -> được ưu tiên; 78:20 ví dụ ngày sinh. Slide không hiện trang 26",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test36",
+      "query": "Thuật toán học cây tìm kiếm giả thuyết theo chiến lược nào và có quay lui không?",
+      "video_id": "v07",
+      "pages": [
+        20,
+        21,
+        22
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3730,
+          3835
+        ]
+      ],
+      "label_note": "62:10 ID3 tham lam, leo đồi, tối ưu cục bộ, không quay lại",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test37",
+      "query": "Support Vector Machines",
+      "video_id": "v08",
+      "pages": [
+        3,
+        4
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          0,
+          100
+        ],
+        [
+          255,
+          325
+        ]
+      ],
+      "label_note": "0:02 giới thiệu SVM, Vapnik 1970; 4:15 nền tảng lý thuyết, số chiều cao, văn bản",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test38",
+      "query": "Siêu phẳng có lề lớn nhất",
+      "video_id": "v08",
+      "pages": [
+        8
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          668,
+          870
+        ]
+      ],
+      "label_note": "11:08 vô hạn siêu phẳng tách, nguyên lý lề cực đại, định nghĩa lề",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test39",
+      "query": "Điều kiện Karush-Kuhn-Tucker",
+      "video_id": "v08",
+      "pages": [
+        18
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2460,
+          2670
+        ]
+      ],
+      "label_note": "41:00 điều kiện KKT: đạo hàm Lagrange bằng 0, ràng buộc, điều kiện bù",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test40",
+      "query": "Hàm Lagrange cho bài toán tối ưu có ràng buộc",
+      "video_id": "v08",
+      "pages": [
+        15,
+        16
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2070,
+          2150
+        ],
+        [
+          2280,
+          2325
+        ]
+      ],
+      "label_note": "34:30 hàm Lagrange cho ràng buộc bất đẳng thức; 38:00 hàm Lagrange của SVM. CẦN NGHE KỸ chỗ bắt đầu (khoảng 32:00)",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test41",
+      "query": "Siêu phẳng tách với vector trọng số w và bias b",
+      "video_id": "v08",
+      "pages": [
+        6,
+        7
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          487,
+          640
+        ]
+      ],
+      "label_note": "8:07 hàm f(x) = <w,x> + b, w là vector trọng số, b là bias, siêu phẳng H0",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test42",
+      "query": "Support vectors",
+      "video_id": "v08",
+      "pages": [
+        18,
+        22
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          2759,
+          2785
+        ],
+        [
+          3901,
+          3955
+        ]
+      ],
+      "label_note": "45:59 điểm nằm trên H+/H- gọi là vector hỗ trợ; 65:01 alpha > 0 ứng với vector hỗ trợ",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test43",
+      "query": "Làm sao tách hai lớp khi dữ liệu không thể chia bằng một đường thẳng?",
+      "video_id": "v08",
+      "pages": [
+        3,
+        24
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          150,
+          237
+        ],
+        [
+          4588,
+          4650
+        ]
+      ],
+      "label_note": "2:30 dữ liệu không tách tuyến tính thì dùng hàm nhân đưa sang không gian mới; 76:28 hai trường hợp không tách được bằng siêu phẳng",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test44",
+      "query": "Khoảng cách giữa hai mặt biên được tính như thế nào?",
+      "video_id": "v08",
+      "pages": [
+        10,
+        11
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1161,
+          1295
+        ]
+      ],
+      "label_note": "19:21 tính lề = 2/||w|| qua khoảng cách điểm tới siêu phẳng",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test45",
+      "query": "Bài toán đối ngẫu được suy ra từ hàm Lagrange ra sao?",
+      "video_id": "v08",
+      "pages": [
+        20,
+        21
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          3509,
+          3690
+        ]
+      ],
+      "label_note": "58:29 hàm mục tiêu đối ngẫu L_D(alpha) từ bài toán minimax của hàm Lagrange. CẦN NGHE KỸ: có thể bắt đầu sớm hơn",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test46",
+      "query": "Vì sao hai mặt lề được đặt bằng 1 và -1, thay bằng số khác có được không?",
+      "video_id": "v08",
+      "pages": [
+        12
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "speech",
+      "proposed_intervals": [
+        [
+          1373,
+          1532
+        ]
+      ],
+      "label_note": "22:53 hỏi đáp: vì sao dùng 1 và -1, thay bằng a vẫn được vì gộp vào bias",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test47",
+      "query": "Vì sao huấn luyện mô hình này luôn tìm được nghiệm tối ưu toàn cục?",
+      "video_id": "v08",
+      "pages": [
+        13,
+        19
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          1787,
+          1874
+        ],
+        [
+          2847,
+          2890
+        ]
+      ],
+      "label_note": "29:47 bài toán quy hoạch lồi nên có nghiệm tối ưu toàn cục; 47:27 KKT vừa cần vừa đủ nhờ tính lồi",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    },
+    {
+      "query_id": "test48",
+      "query": "Khi phân loại điểm mới, mô hình chỉ cần dùng những điểm dữ liệu nào?",
+      "video_id": "v08",
+      "pages": [
+        22,
+        23
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "proposed_intervals": [
+        [
+          4036,
+          4255
+        ]
+      ],
+      "label_note": "67:16 w là tổ hợp tuyến tính của vector hỗ trợ, phân loại điểm mới bằng dấu f(z), biểu diễn thưa",
+      "label_basis": "claude_read_whisper_large_v3_and_slide_timeline"
+    }
+  ],
+  "replaced_queries": [
+    {
+      "query_id": "test28",
+      "query": "Random forests",
+      "video_id": "v07",
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 7.1 (dừng ở khoảng trang 23)"
+    },
+    {
+      "query_id": "test29",
+      "query": "Overfitting trong ID3",
+      "video_id": "v07",
+      "pages": [
+        23,
+        24,
+        25
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 7.1 (dừng ở khoảng trang 23)"
+    },
+    {
+      "query_id": "test30",
+      "query": "Bootstrap sampling trong rừng ngẫu nhiên",
+      "video_id": "v07",
+      "pages": [
+        30,
+        31
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 7.1 (dừng ở khoảng trang 23)"
+    },
+    {
+      "query_id": "test32",
+      "query": "Làm sao để cây không học quá khớp dữ liệu huấn luyện?",
+      "video_id": "v07",
+      "pages": [
+        25
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 7.1 (dừng ở khoảng trang 23)"
+    },
+    {
+      "query_id": "test34",
+      "query": "Xây cây thế nào khi thuộc tính là số thực hoặc bị thiếu giá trị?",
+      "video_id": "v07",
+      "pages": [
+        27
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 7.1 (dừng ở khoảng trang 23)"
+    },
+    {
+      "query_id": "test40",
+      "query": "Soft-margin SVM",
+      "video_id": "v08",
+      "pages": [
+        24,
+        28
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 8.1 (dừng ở khoảng trang 23, soft-margin và kernel để buổi sau)"
+    },
+    {
+      "query_id": "test41",
+      "query": "Kernel RBF và kernel đa thức",
+      "video_id": "v08",
+      "pages": [
+        44,
+        45
+      ],
+      "query_type": "keyword",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 8.1 (dừng ở khoảng trang 23, soft-margin và kernel để buổi sau)"
+    },
+    {
+      "query_id": "test42",
+      "query": "LibSVM",
+      "video_id": "v08",
+      "pages": [
+        47
+      ],
+      "query_type": "keyword",
+      "evidence_source": "slide",
+      "reason": "Thầy không giảng nội dung này trong video 8.1 (dừng ở khoảng trang 23, soft-margin và kernel để buổi sau)"
+    },
+    {
+      "query_id": "test46",
+      "query": "Vì sao không cần biết công thức tường minh của phép biến đổi sang không gian mới?",
+      "video_id": "v08",
+      "pages": [
+        43
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 8.1 (dừng ở khoảng trang 23, soft-margin và kernel để buổi sau)"
+    },
+    {
+      "query_id": "test47",
+      "query": "Mô hình xử lý các điểm nhiễu nằm sai phía như thế nào?",
+      "video_id": "v08",
+      "pages": [
+        25,
+        26,
+        27
+      ],
+      "query_type": "paraphrase",
+      "evidence_source": "both",
+      "reason": "Thầy không giảng nội dung này trong video 8.1 (dừng ở khoảng trang 23, soft-margin và kernel để buổi sau)"
+    }
+  ],
+  "interval_note": "Khoảng đáp án do Claude thu hẹp bằng cách đọc lời giảng Whisper large-v3 (mô hình không dùng trong hệ thống) và mốc slide. Khoảng theo trang slide cũ lưu ở results/query_annotation/test_draft/page_intervals_v1.csv. Người trong nhóm phải nghe xác nhận."
+}

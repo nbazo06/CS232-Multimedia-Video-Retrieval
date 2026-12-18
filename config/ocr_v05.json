@@ -1,0 +1,21 @@
+{
+  "crop_normalized": [
+    0.16,
+    0.0,
+    0.84,
+    0.9
+  ],
+  "crop_reason": "Video-frame preflight: retain the complete white slide; exclude black sidebars and changing videoconference participant strip.",
+  "selected_input": "crop",
+  "nonlecture_state_ids": [],
+  "selection_reason": "Claude 2026-12-16: viewed frames at 3%, 50% and 90% of the video; same Zoom layout as v02-v04 (white slide centre, black sidebars, participant strip at bottom). Chosen by layout, not by retrieval scores. No full/crop OCR accuracy experiment was run for this video.",
+  "comparison_ignore_regions": [],
+  "detection_max_side": 1920,
+  "min_confidence": 0.5,
+  "comparison_width": 640,
+  "pixel_difference_threshold": 35,
+  "changed_fraction_threshold": 0.006,
+  "stable_frames_required": 2,
+  "note": "Pilot visual thresholds inherited from v01/v02; 1 Hz state boundaries are approximate. Full 80-95 minute lecture.",
+  "engine": "paddle_tesseract_hybrid"
+}

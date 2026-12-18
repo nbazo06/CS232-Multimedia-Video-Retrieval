@@ -9,8 +9,8 @@ from time import perf_counter
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from demo_backend import (METHOD_LABELS, MODE_LABELS, DemoError, SearchResource,
-    file_stamp, index_context, load_metadata, load_settings, prepare_results, preview, timestamp)
+from demo_backend import (ALL_LECTURES, INDEX_METHODS, METHOD_LABELS, MODE_LABELS, DemoError, HybridResource,
+    SearchResource, file_stamp, index_context, load_metadata, load_settings, prepare_results, preview, timestamp)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -62,7 +62,11 @@ def render_player(row: dict):
     with st.expander("Điểm xếp hạng"):
         st.write(f"Điểm dùng để xếp hạng: {row['score']:.4f}")
         st.caption(f"Lời nói: {row['score_speech']:.4f} · Slide: {row['score_slide']:.4f}")
-        st.caption("Điểm không phải xác suất đúng và không so trực tiếp giữa TF-IDF với E5.")
+        if row.get("components"):
+            parts = [f"{METHOD_LABELS[name]}: hạng {part['rank'] or 'ngoài danh sách'}"
+                     for name, part in row["components"].items()]
+            st.caption("Xếp hạng lai = tổng 1/(60 + hạng) của từng phương pháp. " + " · ".join(parts))
+        st.caption("Điểm không phải xác suất đúng và không so trực tiếp giữa các phương pháp.")
 
 
 def main():
@@ -84,19 +88,29 @@ def main():
         st.stop()
     with st.form("search_form", clear_on_submit=False):
         query = st.text_input("Bạn muốn tìm nội dung gì?", placeholder="Ví dụ: Spotify, thiết bị thu nhận dữ liệu, lưu trữ đa phương tiện…", key="query_input")
-        method_column, mode_column, button_column = st.columns([1, 1.5, .65], vertical_alignment="bottom")
+        method_column, mode_column, lecture_column, button_column = st.columns([1.15, 1.25, 1.5, .65], vertical_alignment="bottom")
         with method_column:
             method = st.selectbox("Phương pháp", list(METHOD_LABELS), format_func=METHOD_LABELS.get, key="method_input")
         with mode_column:
             mode = st.selectbox("Tìm trong", list(MODE_LABELS), format_func=MODE_LABELS.get, key="mode_input")
+        with lecture_column:
+            lecture = st.selectbox("Bài giảng", [ALL_LECTURES, *metadata], key="lecture_input",
+                format_func=lambda value: "Tất cả bài giảng" if value == ALL_LECTURES else f"{value} · {metadata[value]['title']}")
         with button_column:
             submitted = st.form_submit_button("Tìm kiếm", type="primary", width="stretch")
     try:
-        context = index_context(settings["indexes"][method])
-        available = context["metadata"]
+        parts = {name: index_context(settings["indexes"][name])
+                 for name in (INDEX_METHODS if method == "rrf" else (method,))}
+        if method == "rrf" and parts["tfidf"]["metadata"]["video_ids"] != parts["e5"]["metadata"]["video_ids"]:
+            raise DemoError("Hai chỉ mục TF-IDF và E5 không cùng danh sách bài giảng. Hãy lập lại cả hai trên cùng dữ liệu.")
+        context = {"parts": parts, "signature": tuple(part["signature"] for part in parts.values())}
+        available = next(iter(parts.values()))["metadata"]
         if any(video_id not in metadata for video_id in available["video_ids"]):
             raise DemoError("Metadata thiếu bài giảng đã lập chỉ mục. Kiểm tra lại dữ liệu.")
-        st.caption(f"Đang tìm trong {len(available['video_ids'])} bài giảng · {available['document_count']} đoạn · Tối đa 5 kết quả")
+        if lecture != ALL_LECTURES and lecture not in available["video_ids"]:
+            raise DemoError(f"Bài {lecture} chưa được lập chỉ mục. Hãy chọn bài khác hoặc “Tất cả bài giảng”.")
+        scope = "1 bài giảng" if lecture != ALL_LECTURES else f"{len(available['video_ids'])} bài giảng"
+        st.caption(f"Đang tìm trong {scope} · {available['document_count']} đoạn đã lập chỉ mục · Tối đa 5 kết quả")
     except (OSError, ValueError, KeyError) as error:
         clear_results()
         st.error(str(error) if isinstance(error, DemoError) else "Chưa nạp được dữ liệu hoặc chỉ mục. Kiểm tra nguồn ASR/OCR, corpus và cache mô hình theo hướng dẫn chạy demo.")
@@ -111,12 +125,15 @@ def main():
         else:
             try:
                 with st.spinner("Đang nạp chỉ mục và tìm đoạn liên quan…"):
-                    resource = get_search_resource(method, context["folder"], context["signature"])
+                    resources = {name: get_search_resource(name, part["folder"], part["signature"])
+                                 for name, part in context["parts"].items()}
+                    resource = HybridResource(resources["tfidf"], resources["e5"]) if method == "rrf" else resources[method]
                     started = perf_counter()
-                    results = resource.search(query, mode=mode, top_k=settings["top_k"])
+                    results = resource.search(query, mode=mode, top_k=settings["top_k"],
+                                              video_ids=None if lecture == ALL_LECTURES else [lecture])
                     search_ms = (perf_counter() - started) * 1000
                     results = prepare_results(results, metadata, settings["pre_roll_seconds"])
-                st.session_state.search_run = {"query": query.strip(), "method": method, "mode": mode,
+                st.session_state.search_run = {"query": query.strip(), "method": method, "mode": mode, "lecture": lecture,
                     "results": results, "search_ms": search_ms, "signature": context["signature"]}
                 if results:
                     st.session_state.selected_segment = results[0]["segment_id"]
@@ -138,7 +155,8 @@ def main():
         return
     st.divider()
     st.subheader(f"Kết quả cho “{run['query']}”")
-    st.caption(f"{METHOD_LABELS[run['method']]} · {MODE_LABELS[run['mode']]} · {len(run['results'])} kết quả · Tìm kiếm {run['search_ms']:.1f} ms sau khi nạp chỉ mục")
+    where = "Tất cả bài giảng" if run.get("lecture", ALL_LECTURES) == ALL_LECTURES else f"Chỉ bài {run['lecture']}"
+    st.caption(f"{METHOD_LABELS[run['method']]} · {MODE_LABELS[run['mode']]} · {where} · {len(run['results'])} kết quả · Tìm kiếm {run['search_ms']:.1f} ms sau khi nạp chỉ mục")
     result_column, player_column = st.columns([1, 1.12], gap="large")
     with result_column:
         for position, row in enumerate(run["results"], 1):

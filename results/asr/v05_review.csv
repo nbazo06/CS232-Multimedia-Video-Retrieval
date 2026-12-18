@@ -1,0 +1,6 @@
+﻿review_id,video_id,start_seconds,end_seconds,audio_path,asr_text,verified_text,timestamp_ok,status,reviewer,notes
+v05_review_01,v05,15,35,results/asr/clips/v05_review_01.wav,"Sáp. Cụ thể hơn là chúng ta sẽ cùng nhau tìm hiểu bài toán phân phục, tính anh là Clustery. Chúng ta nhớ lại là có 2 cái bài toán",,,pending_listening,,
+v05_review_02,v05,1415.076,1435.076,results/asr/clips/v05_review_02.wav,kết thúc thuật thoại. Trong đó ở đây chúng ta ký hiệu cái CE là cụm thứ Y và MI chính là cái kích tâm của cụm đó. Thì đây là 3 cái điều kiện mà chúng ta có thể dùng trong,,,pending_listening,,
+v05_review_03,v05,2830.153,2850.153,results/asr/clips/v05_review_03.wav,câu hỏi đôi đôi cho các bạn những điểm ngoại lái hay là những cái đối tượng ngoại lái thế thì nó có phải là lúc nào cũng rở phải không bây giờ trong thật hoạt quan mê này chúng ta thấy là nó ảnh hưởng ngay đến,,,pending_listening,,
+v05_review_04,v05,4245.229,4265.229,results/asr/clips/v05_review_04.wav,ta biết là số ca là tốt. Thì nên không dạy tí nào. Cá minh thì nó được xếp vào tập những phương pháp. Và đây gọi là phương pháp có tham số.,,,pending_listening,,
+v05_review_05,v05,5630.305,5650.305,results/asr/clips/v05_review_05.wav,Nếu mà các bạn bạn nào có ấn thú tuyên hiểu thì chúng ta có thể tìm thêm một số tài liệu.,,,pending_listening,,

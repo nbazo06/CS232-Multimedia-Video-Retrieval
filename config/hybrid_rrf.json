@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "method": "reciprocal_rank_fusion",
+  "components": ["tfidf", "e5"],
+  "k": 60,
+  "locked_on": "2026-12-16",
+  "locked_before_results": true,
+  "source": "Cormack, Clarke & Buettcher (SIGIR 2009), Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods. k = 60 is the paper's value.",
+  "rule": "k is not tuned on dev or test. Test is run once, after the team has reviewed the test labels.",
+  "per_modality": "speech and slide are fused separately; 'both' fuses each method's own 0.5/0.5 'both' ranking. De-duplication and score floor follow the shared retrieval policy."
+}

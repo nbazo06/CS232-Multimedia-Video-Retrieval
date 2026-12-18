@@ -20,7 +20,11 @@ Các mục đầu tiên được **ghi lại từ bằng chứng đang còn trê
 | `RET-v01-001` | Chẩn đoán truy vấn `multimedia` sau phản hồi demo | Tái hiện TF-IDF lời nói rỗng do không có từ này trong ASR; OCR bổ sung bằng chứng, E5 trả được kết quả. Không đổi thuật toán/dữ liệu | [Hồ sơ](results/experiments/RET-v01-001/experiment.json), [kết quả](results/experiments/RET-v01-001/metrics.json) |
 | `PILOT4-001` | Mở rộng dữ liệu và demo sang bốn video | Hai chỉ mục chung 230 đoạn; gợi ý 20 câu và công cụ gán nhãn đã có, nhãn do nhóm xác minh còn chờ | [Hồ sơ](results/experiments/PILOT4-001/experiment.json), [kết quả](results/experiments/PILOT4-001/metrics.json) |
 | `QDEV-pilot4-001` | Chốt nhãn development từ bản nhóm lưu | 20 câu/20 khoảng, đủ xác nhận A/B và kiểm tra xuất/đọc lại; giữ nguyên 5 khoảng dài hơn 300 giây, chưa đánh giá retrieval | [Hồ sơ](results/experiments/QDEV-pilot4-001/experiment.json), [kiểm tra](results/query_annotation/QDEV-pilot4-001/readiness.json) |
-| `ASR-v01-001` | Dự kiến thử gợi ý ngữ cảnh/thuật ngữ | **Chưa chạy**, chưa có kết quả hoặc hồ sơ thực nghiệm | Kế hoạch ở mục 6 |
+| `ASR-WER-000` | Đo WER/CER của ASR gốc trên 10 clip đã nghe (v01, v02) | WER 13,4%, CER 9,5%; mốc so sánh cho mọi lần thử ASR sau | `results/asr/ASR-baseline-wer.json` |
+| `EVAL-protocol-001` | Chốt quy tắc chấm bước 9 trước khi chạy | Giao ≥ 50% khoảng ngắn hơn; Success@1/5, MRR@10, phát đúng mốc, bootstrap; chưa chạy trên dữ liệu thật | `config/eval_pilot.json`, [hướng dẫn](HUONG_DAN_DANH_GIA.md) |
+| `EVAL-pilot4-001` | Đánh giá bước 9: 2 phương pháp × 3 nguồn trên 20 câu dev, dữ liệu release v1.0-pilot | Kết hợp tốt nhất (TF-IDF S@5 0,95; E5 MRR@10 0,84); E5 − TF-IDF chưa khác biệt có ý nghĩa | `results/evaluation/EVAL-pilot4-001/` |
+| `ASR-v01-001` | Gợi ý thuật ngữ từ OCR slide cho Whisper small | **Không chọn**: WER clip 21,0% → 26,1% (tệ hơn) | `results/asr_experiment/ASR-v01-001/` |
+| `ASR-v01-002` | Whisper medium so với small, không gợi ý | **Tốt hơn rõ**: WER 21,0% → 14,5%, chậm hơn 2,8 lần; chưa áp dụng cho toàn bộ dữ liệu | `results/asr_experiment/ASR-v01-002/` |
 
 Số cụm OCR giữ đúng trong bảng là phép kiểm tra development nhỏ, **không phải độ chính xác toàn bộ OCR**. Kiểm tra cấu trúc/timeline qua cũng không xác nhận chữ ASR/OCR đã đúng.
 
@@ -362,3 +366,74 @@ Ngày thực hiện: **12/12/2026**. Người dùng gửi ảnh trang gán nhãn
 **Giới hạn:** xác nhận của nhóm được lưu đúng nhưng chưa có lượt nghe/xem độc lập mới để chấm lại ngữ nghĩa hay tìm hết mọi đáp án trong kho. Mỗi câu hiện chỉ có một khoảng. Không có Success@5/MRR, không có WER/CER mới hoặc số đo độ đúng timestamp; kiểm tra dữ liệu không thay các phép đo này. Các việc nghe mẫu ASR bài mới và xác nhận trình phát bước 7 vẫn được theo dõi riêng, không đánh dấu từ ảnh thông báo gán nhãn.
 
 **Bằng chứng:** [bộ CSV](data/pilots/queries_dev.csv), [nhật ký duyệt](data/pilots/queries_dev_reviews.json), [readiness](results/query_annotation/QDEV-pilot4-001/readiness.json), [kiểm tra xuất](results/query_annotation/QDEV-pilot4-001/export_checks.json), [kiểm thử](results/query_annotation/QDEV-pilot4-001/test_checks.json), [bàn giao](results/query_annotation/QDEV-pilot4-001/README.md), [hồ sơ](results/experiments/QDEV-pilot4-001/experiment.json). Lưu bằng `src/record_experiment.py --spec config/experiments/QDEV-pilot4-001.json`; nhãn tham chiếu và xác nhận người dùng tách khỏi đầu ra mô hình.
+
+
+## ASR-WER-000 và EVAL-protocol-001 (16/12/2026, Claude)
+
+**ASR-WER-000.** Repo đã có bản nghe chép tay cho 5 clip v01 và 5 clip v02 (tổng khoảng 200 giây, 614 âm tiết) nhưng chưa tính WER. Script `src/asr_wer.py` so `asr_text` (chữ ASR toàn bài cắt theo mốc clip) với `verified_text`. Đơn vị âm tiết; chuẩn hóa NFC, chữ thường, bỏ dấu câu, giữ dấu.
+
+| Phạm vi | Số clip | Âm tiết tham chiếu | WER | CER |
+| --- | ---: | ---: | ---: | ---: |
+| v01 | 5 | 301 | 12,0% | 9,2% |
+| v02 | 5 | 313 | 14,7% | 9,9% |
+| Tổng | 10 | 614 | **13,4%** | **9,5%** |
+
+Giới hạn: mẫu nhỏ; chữ ASR lấy từ lượt chạy toàn bài nên có thể lệch nhẹ ở biên clip. Thí nghiệm `ASR-v01-001` phải chạy lại cả cấu hình gốc trên đúng audio clip (`src/asr_experiment.py`) để so công bằng, không so trực tiếp với số này.
+
+**EVAL-protocol-001.** Quy tắc chấm bước 9 được ghi vào `config/eval_pilot.json` trước khi chạy đánh giá lần nào. Lý do chọn "giao ≥ 50% khoảng ngắn hơn": cửa sổ 30 giây chồng nhau 10 giây, nên một nội dung luôn thuộc ít nhất một cửa sổ có giao ≥ 50%; với đáp án ngắn hơn đoạn, quy tắc vẫn công nhận đoạn chứa trọn đáp án. Hai quy tắc phụ (giao bất kỳ; đoạn nằm ≥ 80% trong đáp án) chỉ dùng để kiểm tra độ nhạy, không dùng để chọn kết quả đẹp hơn.
+
+
+## EVAL-pilot4-001, ASR-v01-001 và ASR-v01-002 (16/12/2026, Claude)
+
+**EVAL-pilot4-001.** Chạy `src/evaluate.py` trên đúng gói release `v1.0-pilot` (SHA-256 `a4e3f707…cf22`) giải nén vào bản clone của Poc, hai chỉ mục pilot4 không đổi, mô hình E5 cùng revision và hash tại máy mới. Quy tắc chấm theo `config/eval_pilot.json` chốt trước. Kết quả chính (Success@5 / MRR@10): TF-IDF lời nói 0,80/0,68, slide 0,80/0,70, kết hợp 0,95/0,83; E5 lời nói 0,85/0,62, slide 0,80/0,72, kết hợp 0,85/0,84. So sánh cặp E5 − TF-IDF: cả ba khoảng tin cậy chứa 0. Thời gian truy vấn đo khi máy đang chạy pipeline v05 nên là giới hạn trên. Chi tiết và phân tích lỗi ở `results/evaluation/EVAL-pilot4-001/`.
+
+**ASR-v01-001 (không chọn).** Cùng 10 clip đã nghe (5 v01, 5 v02), cắt lại từ video gốc và nhận dạng riêng từng clip. Gợi ý `initial_prompt` gồm 30 từ Latin xuất hiện nhiều nhất trong OCR slide của chính bài đó (không dùng bản chép tay). WER 21,0% → 26,1%, CER 15,7% → 22,0%. Danh sách từ lẫn mảnh tiếng Việt không dấu và chữ rác ("truy", "http", "John"), có thể làm mô hình lệch. Không thử chỉnh danh sách nhiều lần trên cùng 10 clip để tránh khớp quá mức với tập nhỏ.
+
+**ASR-v01-002 (tốt hơn, chưa áp dụng).** Cùng 10 clip, không gợi ý: Whisper small 21,0% → Whisper medium (`Systran/faster-whisper-medium` revision `08e178d48790749d25932bbc082711ddcfdfbc4f`, CPU int8) **14,5%**, CER 15,7% → 11,5%; thời gian suy luận 31 s → 87 s. Lưu ý WER theo clip cao hơn số 13,4% của ASR-WER-000 vì clip 20 giây cắt ngang câu, mất ngữ cảnh; chỉ so các cấu hình trong cùng thí nghiệm. Áp dụng medium cho toàn bộ dữ liệu đòi nhận dạng lại, tạo corpus và hai chỉ mục mới (ID mới), rồi chạy lại đánh giá; chưa làm.
+
+
+## ASR-v01-003, ASR-v01-004, ASR-v01-005 và nhãn tập test (16/12/2026, Claude)
+
+**ASR-v01-003 (áp dụng cho toàn bộ dữ liệu).** Cài `nvidia-cublas-cu12` và `nvidia-cudnn-cu12` vào `.venv`, chạy Whisper medium trên GPU (RTX 4060 Laptop, float16). Cùng 10 clip: WER 15,8%, CER 12,7%, 14,6 s (CPU int8 là 14,5% và 87 s; chênh nhỏ do số học float16/int8). Đã nhận dạng lại cả 8 bài vào `processed/transcripts_medium/` (khoảng 25 phút), không ghi đè bản small. `src/transcribe.py` có thêm `--asr-model`, `--device`, `--compute-type`, `--output-dir`; mặc định giữ đúng cấu hình pilot.
+
+**ASR-v01-004 (không chọn).** Whisper large-v3 (`Systran/faster-whisper-large-v3` revision `edaa852ec7e145841d8ffdb056a99866b5f0a478`), cấu hình mặc định: WER 17,9%. Tốt hơn medium ở 6/10 clip nhưng clip cuối v02 bị ảo giác ("cái cái cái…", "Cảm ơn các bạn đã theo dõi và hẹn gặp lại"), 38 lỗi.
+
+**ASR-v01-005.** large-v3 với `condition_on_previous_text=False`, `word_timestamps=True`, `hallucination_silence_threshold=2`: **WER 13,7%, CER 10,9%**, hết ảo giác; chỉ tắt `condition_on_previous_text` thì chưa đủ (17,4%). Medium với cùng tùy chọn tắt điều kiện: 15,8%. Bản large-v3 cho v05–v08 nằm ở `processed/transcripts_large/` và **chỉ dùng để Claude đọc khi đề xuất nhãn tập test**, không đưa vào hệ thống, để nhãn không thiên vị bản ASR đang được đánh giá. Mẫu 10 clip còn nhỏ; mức chênh 2 điểm giữa medium và large-v3 chỉ để tham khảo.
+
+**Lưu ý về tham chiếu v01/v02.** Bản chép tay v01/v02 được làm bằng cách sửa lại chữ của Whisper small, nên có thể nghiêng về small. Các bản so sánh trên vì thế là ước lượng thận trọng cho medium/large-v3. Từ v03 trở đi dùng trang `results/asr/listening.html` (không hiện chữ ASR) để nghe chép, 5 clip mỗi bài theo đúng quy trình `src/review_transcript.py`.
+
+**Nhãn tập test (bản nháp, chờ người duyệt).** 48 câu ở `data/pilots/queries_test_draft.json`. Bước 1: mốc theo trang slide (`src/map_slide_pages.py`, lưu ở `results/query_annotation/test_draft/page_intervals_v1.csv`). Bước 2: Claude đọc lời giảng large-v3 quanh các mốc đó để thu hẹp về đoạn thầy thật sự giải thích (trung vị khoảng 2 phút, dài nhất 5 phút); lý do từng câu ghi ở `label_note`. 10 câu bị thay vì video 7.1 và 8.1 dừng ở khoảng trang 23 (rừng ngẫu nhiên, overfitting, giá trị thiếu, soft-margin, kernel, LibSVM để buổi sau); câu cũ lưu ở `replaced_queries`. Nhóm duyệt bằng `results/query_annotation/test_draft/review.html`.
+
+## RET-pilot8-RRF-001: xếp hạng lai TF-IDF + E5 và lọc theo bài (16/12/2026, Claude)
+
+- **Vấn đề:** Trên bản nháp tập test, TF-IDF mạnh ở câu từ khóa, còn E5 đỡ hơn ở câu diễn đạt lại và slide tiếng Anh. Không phương pháp nào thắng toàn diện. Ngoài ra, với 8 bài, người học thường biết mình cần tìm trong bài nào.
+- **Thay đổi:** Thêm `src/hybrid_retriever.py`, cài Reciprocal Rank Fusion với k = 60.
+  - k lấy theo bài báo gốc và chốt trong `config/hybrid_rrf.json` trước khi có kết quả; không dò.
+  - Bộ lọc theo bài: chỉ xếp hạng các đoạn thuộc những bài đã chọn.
+  - Điểm được tính lại bên ngoài các file đã khóa hash, nên chỉ mục cũ vẫn dùng được. Kết quả không lọc trùng khớp tuyệt đối với hàm tìm kiếm gốc (`tests/test_hybrid_retriever.py`).
+  - `src/evaluate_hybrid.py` dùng lại đúng giao thức của `evaluate.py` và thêm tùy chọn `--scope lecture`.
+  - Demo có thêm phương pháp "Lai TF-IDF + E5 (RRF)" và ô "Bài giảng".
+- **Kết quả trên dev** (20 câu, Success@5 / MRR@10, chế độ kết hợp):
+
+  | Phạm vi | TF-IDF | E5 | RRF |
+  |---|---|---|---|
+  | small, mọi bài | 0,95 / 0,825 | 0,85 / 0,839 | 0,95 / 0,866 |
+  | medium, mọi bài | 0,95 / 0,802 | 0,85 / 0,832 | 0,95 / 0,823 |
+  | small, chỉ bài chứa đáp án | 1,00 / 0,950 | 0,95 / 0,908 | 1,00 / 0,967 |
+  | medium, chỉ bài chứa đáp án | 1,00 / 0,900 | 0,95 / 0,907 | 1,00 / 0,938 |
+
+  - Mọi khoảng tin cậy của chênh lệch giữa RRF và phương pháp đơn tốt nhất đều chứa 0.
+  - Ở chế độ chỉ lời nói, RRF thấp hơn TF-IDF một chút (MRR −0,05 đến −0,07), khoảng tin cậy cũng chứa 0.
+  - Thời gian truy vấn trung vị: TF-IDF khoảng 7 ms, E5 khoảng 16 ms, RRF khoảng 28 ms.
+- **Quyết định:** Giữ RRF làm phương pháp thứ ba trong demo và trong lần chạy test duy nhất. Không kết luận RRF tốt hơn dựa trên dev, vì dev đã gần mức trần. Giữ bộ lọc theo bài; trên test báo cả hai số "mọi bài" và "chỉ bài chứa đáp án".
+- **Giới hạn:** Dev nhỏ và đã dùng trong lúc phát triển. Phạm vi "chỉ bài chứa đáp án" giả định người học chọn đúng bài. Thời gian đo trên laptop đang chạy việc khác.
+- **Hồ sơ:** `results/experiments/RET-pilot8-RRF-001/`.
+
+### Gói duyệt nhãn cho nhóm
+
+- `build_test_review.py` có thêm `--bundle`: chép ảnh slide vào gói. Không có video thì mở YouTube đúng mốc giây, hoặc chọn file video trên máy.
+- Trang duyệt có ô "Tên bạn", lọc theo video, nhập file của bạn kia, và ô tích tự đổi thành "Kiểm tra chéo" khi câu đã có người khác duyệt chính.
+- `src/merge_test_reviews.py` gộp file xuất của hai người: chọn bản đã kiểm tra chéo, báo xung đột, sao lưu bản cũ, rồi chạy `validate`.
+- Gói gửi đi: `Claude's works/04_Goi_duyet_nhan/Goi_duyet_nhan_CS232.zip`, gồm trang duyệt, trang nghe chép, 30 đoạn âm thanh và `HUONG_DAN.md`.
+- Đã thử trên Edge không giao diện, mô phỏng hai người, và chạy thử script gộp. Chưa có nhãn thật nào được thay.
+- Demo giờ trỏ vào chỉ mục 8 video (`config/app_pilot.json`); cấu hình cũ giữ ở `config/app_pilot_pilot4.json`. Bảy test demo cũ (`tests/test_demo.py`, `tests/test_pilot4_app.py`) vẫn lỗi y như trước khi sửa, vì chúng dựa vào chỉ mục v01 và chỉ mục 4 video đã cũ.

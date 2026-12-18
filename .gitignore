@@ -61,3 +61,12 @@ Thumbs.db
 !/results/asr/
 /results/asr/*
 !/results/asr/v[0-9][0-9]_review.csv
+# Evaluation reports (small text summaries; predictions and per-query files stay local)
+!/results/evaluation/
+/results/evaluation/*
+!/results/evaluation/*/
+/results/evaluation/*/*
+!/results/evaluation/*/BAO_CAO_DANH_GIA.md
+!/results/evaluation/*/summary.json
+!/results/evaluation/*/pilot_metrics.csv
+!/results/evaluation/*/paired_hybrid.json

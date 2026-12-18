@@ -8,7 +8,9 @@ from pathlib import Path
 from threading import RLock
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD_LABELS = {"tfidf": "TF-IDF", "e5": "Multilingual E5"}
+INDEX_METHODS = ("tfidf", "e5")
+METHOD_LABELS = {"tfidf": "TF-IDF", "e5": "Multilingual E5", "rrf": "Lai TF-IDF + E5 (RRF)"}
+ALL_LECTURES = "__all__"
 MODE_LABELS = {"both": "Kết hợp lời nói và slide", "speech": "Lời nói", "slide": "Chữ trên slide"}
 
 
@@ -28,7 +30,7 @@ def project_path(value: str, *, root: Path = ROOT, must_exist: bool = True) -> P
 def load_settings(*, root: Path = ROOT) -> dict:
     settings = json.loads((root / "config/app_pilot.json").read_text(encoding="utf-8"))
     if (settings["schema_version"] != 1 or settings["top_k"] != 5
-            or settings["pre_roll_seconds"] != 2 or set(settings["indexes"]) != set(METHOD_LABELS)):
+            or settings["pre_roll_seconds"] != 2 or set(settings["indexes"]) != set(INDEX_METHODS)):
         raise DemoError("Cấu hình demo không hợp lệ. Kiểm tra config/app_pilot.json.")
     return settings
 
@@ -88,15 +90,31 @@ class SearchResource:
             from tfidf_retriever import TFIDFRetriever
             self.retriever = TFIDFRetriever(Path(index_dir))
         elif method == "e5":
+            from hybrid_retriever import e5_model_dir
             from semantic_retriever import SemanticRetriever
-            self.retriever = SemanticRetriever(Path(index_dir))
+            self.retriever = SemanticRetriever(Path(index_dir), model_dir=e5_model_dir(Path(index_dir)))
         else:
             raise DemoError("Phương pháp tìm kiếm không hợp lệ.")
         self.lock = RLock()
 
-    def search(self, query: str, mode: str, top_k: int):
+    def search(self, query: str, mode: str, top_k: int, video_ids=None):
         with self.lock:
-            return self.retriever.search(query, mode=mode, top_k=top_k)
+            if video_ids is None:
+                return self.retriever.search(query, mode=mode, top_k=top_k)
+            from hybrid_retriever import scoped_search
+            return scoped_search(self.retriever, query, mode, top_k, video_ids=video_ids)
+
+
+class HybridResource:
+    """RRF over the two cached single-method resources; no second copy of either index."""
+    def __init__(self, tfidf: SearchResource, e5: SearchResource):
+        from hybrid_retriever import HybridRetriever
+        self.parts = (tfidf, e5)
+        self.retriever = HybridRetriever(tfidf.retriever, e5.retriever)
+
+    def search(self, query: str, mode: str, top_k: int, video_ids=None):
+        with self.parts[0].lock, self.parts[1].lock:
+            return self.retriever.search(query, mode=mode, top_k=top_k, video_ids=video_ids)
 
 
 def prepare_results(rows: list[dict], metadata: dict, pre_roll: int, *, root: Path = ROOT) -> list[dict]:

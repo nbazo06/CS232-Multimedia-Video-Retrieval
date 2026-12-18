@@ -1,0 +1,494 @@
+{
+  "eval_id": "EVAL-pilot8-small-dev",
+  "created_at": "2026-12-16T20:31:56+07:00",
+  "queries_csv": "data\\pilots\\queries_dev.csv",
+  "queries_sha256": "eb0694246c84efb8fb425bf1e0e206add1dc7eb88a5d33dd4d0edc5334163f03",
+  "query_count": 20,
+  "project_root": "H:\\Nam tu\\Hoc Ki 1\\Tính toán đa phương tiện\\Đồ án\\Claude's works\\02_Du_an\\CS232-Multimedia-Video-Retrieval",
+  "unreviewed_labels": false,
+  "protocol": {
+    "schema_version": 1,
+    "locked_on": "2026-12-16",
+    "locked_before_results": true,
+    "top_k_retrieve": 10,
+    "success_k": [
+      1,
+      5
+    ],
+    "mrr_k": 10,
+    "deduplicate": true,
+    "relevance": {
+      "rule": "overlap_over_shorter",
+      "threshold": 0.5,
+      "explanation": "A returned segment counts as correct when it is in the answer video and the overlap covers at least half of the shorter of the two intervals (segment or answer)."
+    },
+    "sensitivity_rules": [
+      {
+        "name": "any_overlap",
+        "rule": "any_overlap",
+        "threshold": 0.0
+      },
+      {
+        "name": "strict_segment_inside",
+        "rule": "overlap_over_segment",
+        "threshold": 0.8
+      }
+    ],
+    "playback": {
+      "pre_roll_seconds": 2,
+      "early_tolerance_seconds": 5,
+      "explanation": "Playback starts at floor(start - 2). It is on time when it falls in [answer_start - 5, answer_end)."
+    },
+    "long_answer_seconds": 300,
+    "timing": {
+      "warmup_queries": 1,
+      "repeats": 3
+    },
+    "bootstrap": {
+      "samples": 10000,
+      "seed": 232,
+      "confidence": 0.95
+    }
+  },
+  "protocol_sha256": "a5aca87cbbeeda22a6126db56bcb8d1fcaf830d5c75340b61ddcfac32dd89442",
+  "indexes": {
+    "tfidf": {
+      "index_id": "5f9c77b679a8580b202c4de14186ac430768cfbd47c0e0178ea0a14febb6998b",
+      "documents": 1269
+    },
+    "e5": {
+      "index_id": "ef9d423767fdfdc4708472c8ade0f41963d8129c81693a9f40156cc216634fb0",
+      "documents": 1269
+    }
+  },
+  "index_and_model_load_seconds": 7.268,
+  "timings": {
+    "tfidf/speech": {
+      "median_ms": 7.181,
+      "p95_ms": 8.794
+    },
+    "tfidf/slide": {
+      "median_ms": 6.725,
+      "p95_ms": 7.98
+    },
+    "tfidf/both": {
+      "median_ms": 7.425,
+      "p95_ms": 8.805
+    },
+    "e5/speech": {
+      "median_ms": 17.527,
+      "p95_ms": 22.162
+    },
+    "e5/slide": {
+      "median_ms": 19.264,
+      "p95_ms": 23.067
+    },
+    "e5/both": {
+      "median_ms": 18.346,
+      "p95_ms": 22.046
+    }
+  },
+  "paired_comparison": [
+    {
+      "mode": "speech",
+      "queries": 20,
+      "mean_rr_difference_e5_minus_tfidf": -0.0464,
+      "ci": "-0.19-0.07",
+      "e5_better": 4,
+      "tfidf_better": 5,
+      "ties": 11
+    },
+    {
+      "mode": "slide",
+      "queries": 20,
+      "mean_rr_difference_e5_minus_tfidf": 0.0333,
+      "ci": "-0.11-0.16",
+      "e5_better": 4,
+      "tfidf_better": 1,
+      "ties": 15
+    },
+    {
+      "mode": "both",
+      "queries": 20,
+      "mean_rr_difference_e5_minus_tfidf": 0.0139,
+      "ci": "-0.09-0.12",
+      "e5_better": 3,
+      "tfidf_better": 3,
+      "ties": 14
+    }
+  ],
+  "metrics": [
+    {
+      "method": "tfidf",
+      "mode": "speech",
+      "subset": "all",
+      "queries": 20,
+      "success@1": 0.5,
+      "success@5": 0.7,
+      "mrr@10": 0.6106,
+      "success@5_ci": "0.50-0.90",
+      "mrr@10_ci": "0.43-0.79",
+      "any_overlap:success@5": 0.7,
+      "strict_segment_inside:success@5": 0.5,
+      "playback_on_time_rate": 0.7647,
+      "playback_offset_median_s": 8.0,
+      "latency_median_ms": 7.181,
+      "latency_p95_ms": 8.794
+    },
+    {
+      "method": "tfidf",
+      "mode": "speech",
+      "subset": "short_answer",
+      "queries": 15,
+      "success@1": 0.4667,
+      "success@5": 0.7333,
+      "mrr@10": 0.6141,
+      "success@5_ci": "0.47-0.93",
+      "mrr@10_ci": "0.42-0.81",
+      "any_overlap:success@5": 0.7333,
+      "strict_segment_inside:success@5": 0.5333,
+      "playback_on_time_rate": 0.7857,
+      "playback_offset_median_s": 5.5
+    },
+    {
+      "method": "tfidf",
+      "mode": "speech",
+      "subset": "keyword",
+      "queries": 10,
+      "success@1": 0.4,
+      "success@5": 0.5,
+      "mrr@10": 0.4711,
+      "success@5_ci": "0.20-0.80",
+      "mrr@10_ci": "0.20-0.75",
+      "any_overlap:success@5": 0.5,
+      "strict_segment_inside:success@5": 0.5,
+      "playback_on_time_rate": 0.8571,
+      "playback_offset_median_s": 3.0
+    },
+    {
+      "method": "tfidf",
+      "mode": "speech",
+      "subset": "paraphrase",
+      "queries": 10,
+      "success@1": 0.6,
+      "success@5": 0.9,
+      "mrr@10": 0.75,
+      "success@5_ci": "0.70-1.00",
+      "mrr@10_ci": "0.53-0.95",
+      "any_overlap:success@5": 0.9,
+      "strict_segment_inside:success@5": 0.5,
+      "playback_on_time_rate": 0.7,
+      "playback_offset_median_s": 37.5
+    },
+    {
+      "method": "tfidf",
+      "mode": "slide",
+      "subset": "all",
+      "queries": 20,
+      "success@1": 0.6,
+      "success@5": 0.85,
+      "mrr@10": 0.6817,
+      "success@5_ci": "0.70-1.00",
+      "mrr@10_ci": "0.50-0.85",
+      "any_overlap:success@5": 0.85,
+      "strict_segment_inside:success@5": 0.85,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 8.0,
+      "latency_median_ms": 6.725,
+      "latency_p95_ms": 7.98
+    },
+    {
+      "method": "tfidf",
+      "mode": "slide",
+      "subset": "short_answer",
+      "queries": 15,
+      "success@1": 0.6,
+      "success@5": 0.9333,
+      "mrr@10": 0.7089,
+      "success@5_ci": "0.80-1.00",
+      "mrr@10_ci": "0.52-0.89",
+      "any_overlap:success@5": 0.9333,
+      "strict_segment_inside:success@5": 0.9333,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 8.0
+    },
+    {
+      "method": "tfidf",
+      "mode": "slide",
+      "subset": "keyword",
+      "queries": 10,
+      "success@1": 0.9,
+      "success@5": 1,
+      "mrr@10": 0.925,
+      "success@5_ci": "1.00-1.00",
+      "mrr@10_ci": "0.78-1.00",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 1,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 8.0
+    },
+    {
+      "method": "tfidf",
+      "mode": "slide",
+      "subset": "paraphrase",
+      "queries": 10,
+      "success@1": 0.3,
+      "success@5": 0.7,
+      "mrr@10": 0.4383,
+      "success@5_ci": "0.40-1.00",
+      "mrr@10_ci": "0.21-0.69",
+      "any_overlap:success@5": 0.7,
+      "strict_segment_inside:success@5": 0.7,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 9.5
+    },
+    {
+      "method": "tfidf",
+      "mode": "both",
+      "subset": "all",
+      "queries": 20,
+      "success@1": 0.7,
+      "success@5": 0.95,
+      "mrr@10": 0.825,
+      "success@5_ci": "0.85-1.00",
+      "mrr@10_ci": "0.70-0.95",
+      "any_overlap:success@5": 0.95,
+      "strict_segment_inside:success@5": 0.8,
+      "playback_on_time_rate": 0.8421,
+      "playback_offset_median_s": 12.0,
+      "latency_median_ms": 7.425,
+      "latency_p95_ms": 8.805
+    },
+    {
+      "method": "tfidf",
+      "mode": "both",
+      "subset": "short_answer",
+      "queries": 15,
+      "success@1": 0.7333,
+      "success@5": 1,
+      "mrr@10": 0.8667,
+      "success@5_ci": "1.00-1.00",
+      "mrr@10_ci": "0.77-0.97",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 0.8,
+      "playback_on_time_rate": 0.8,
+      "playback_offset_median_s": 8.0
+    },
+    {
+      "method": "tfidf",
+      "mode": "both",
+      "subset": "keyword",
+      "queries": 10,
+      "success@1": 1,
+      "success@5": 1,
+      "mrr@10": 1.0,
+      "success@5_ci": "1.00-1.00",
+      "mrr@10_ci": "1.00-1.00",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 0.9,
+      "playback_on_time_rate": 0.9,
+      "playback_offset_median_s": 6.0
+    },
+    {
+      "method": "tfidf",
+      "mode": "both",
+      "subset": "paraphrase",
+      "queries": 10,
+      "success@1": 0.4,
+      "success@5": 0.9,
+      "mrr@10": 0.65,
+      "success@5_ci": "0.70-1.00",
+      "mrr@10_ci": "0.45-0.85",
+      "any_overlap:success@5": 0.9,
+      "strict_segment_inside:success@5": 0.7,
+      "playback_on_time_rate": 0.7778,
+      "playback_offset_median_s": 43.0
+    },
+    {
+      "method": "e5",
+      "mode": "speech",
+      "subset": "all",
+      "queries": 20,
+      "success@1": 0.45,
+      "success@5": 0.75,
+      "mrr@10": 0.5642,
+      "success@5_ci": "0.55-0.95",
+      "mrr@10_ci": "0.38-0.75",
+      "any_overlap:success@5": 0.75,
+      "strict_segment_inside:success@5": 0.65,
+      "playback_on_time_rate": 0.8667,
+      "playback_offset_median_s": 28.0,
+      "latency_median_ms": 17.527,
+      "latency_p95_ms": 22.162
+    },
+    {
+      "method": "e5",
+      "mode": "speech",
+      "subset": "short_answer",
+      "queries": 15,
+      "success@1": 0.4,
+      "success@5": 0.8,
+      "mrr@10": 0.5522,
+      "success@5_ci": "0.60-1.00",
+      "mrr@10_ci": "0.35-0.75",
+      "any_overlap:success@5": 0.8,
+      "strict_segment_inside:success@5": 0.7333,
+      "playback_on_time_rate": 0.9167,
+      "playback_offset_median_s": 23.5
+    },
+    {
+      "method": "e5",
+      "mode": "speech",
+      "subset": "keyword",
+      "queries": 10,
+      "success@1": 0.4,
+      "success@5": 0.5,
+      "mrr@10": 0.45,
+      "success@5_ci": "0.20-0.80",
+      "mrr@10_ci": "0.15-0.75",
+      "any_overlap:success@5": 0.5,
+      "strict_segment_inside:success@5": 0.5,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 28.0
+    },
+    {
+      "method": "e5",
+      "mode": "speech",
+      "subset": "paraphrase",
+      "queries": 10,
+      "success@1": 0.5,
+      "success@5": 1,
+      "mrr@10": 0.6783,
+      "success@5_ci": "1.00-1.00",
+      "mrr@10_ci": "0.47-0.88",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 0.8,
+      "playback_on_time_rate": 0.8,
+      "playback_offset_median_s": 17.0
+    },
+    {
+      "method": "e5",
+      "mode": "slide",
+      "subset": "all",
+      "queries": 20,
+      "success@1": 0.65,
+      "success@5": 0.8,
+      "mrr@10": 0.715,
+      "success@5_ci": "0.60-0.95",
+      "mrr@10_ci": "0.53-0.89",
+      "any_overlap:success@5": 0.9,
+      "strict_segment_inside:success@5": 0.75,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 8.0,
+      "latency_median_ms": 19.264,
+      "latency_p95_ms": 23.067
+    },
+    {
+      "method": "e5",
+      "mode": "slide",
+      "subset": "short_answer",
+      "queries": 15,
+      "success@1": 0.6667,
+      "success@5": 0.8667,
+      "mrr@10": 0.7533,
+      "success@5_ci": "0.67-1.00",
+      "mrr@10_ci": "0.56-0.93",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 0.8,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 8.0
+    },
+    {
+      "method": "e5",
+      "mode": "slide",
+      "subset": "keyword",
+      "queries": 10,
+      "success@1": 0.8,
+      "success@5": 0.9,
+      "mrr@10": 0.85,
+      "success@5_ci": "0.70-1.00",
+      "mrr@10_ci": "0.60-1.00",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 0.9,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 8.0
+    },
+    {
+      "method": "e5",
+      "mode": "slide",
+      "subset": "paraphrase",
+      "queries": 10,
+      "success@1": 0.5,
+      "success@5": 0.7,
+      "mrr@10": 0.58,
+      "success@5_ci": "0.40-1.00",
+      "mrr@10_ci": "0.31-0.85",
+      "any_overlap:success@5": 0.8,
+      "strict_segment_inside:success@5": 0.6,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 23.0
+    },
+    {
+      "method": "e5",
+      "mode": "both",
+      "subset": "all",
+      "queries": 20,
+      "success@1": 0.8,
+      "success@5": 0.85,
+      "mrr@10": 0.8389,
+      "success@5_ci": "0.70-1.00",
+      "mrr@10_ci": "0.68-0.96",
+      "any_overlap:success@5": 0.9,
+      "strict_segment_inside:success@5": 0.85,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 28.0,
+      "latency_median_ms": 18.346,
+      "latency_p95_ms": 22.046
+    },
+    {
+      "method": "e5",
+      "mode": "both",
+      "subset": "short_answer",
+      "queries": 15,
+      "success@1": 0.8667,
+      "success@5": 0.9333,
+      "mrr@10": 0.9111,
+      "success@5_ci": "0.80-1.00",
+      "mrr@10_ci": "0.78-1.00",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 0.9333,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 18.0
+    },
+    {
+      "method": "e5",
+      "mode": "both",
+      "subset": "keyword",
+      "queries": 10,
+      "success@1": 0.9,
+      "success@5": 1,
+      "mrr@10": 0.95,
+      "success@5_ci": "1.00-1.00",
+      "mrr@10_ci": "0.85-1.00",
+      "any_overlap:success@5": 1,
+      "strict_segment_inside:success@5": 1,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 28.0
+    },
+    {
+      "method": "e5",
+      "mode": "both",
+      "subset": "paraphrase",
+      "queries": 10,
+      "success@1": 0.7,
+      "success@5": 0.7,
+      "mrr@10": 0.7278,
+      "success@5_ci": "0.40-1.00",
+      "mrr@10_ci": "0.45-1.00",
+      "any_overlap:success@5": 0.8,
+      "strict_segment_inside:success@5": 0.7,
+      "playback_on_time_rate": 1,
+      "playback_offset_median_s": 19.0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "experiment_id": "RET-pilot8-RRF-001",
+  "event_date": "2026-12-16",
+  "retrospective": false,
+  "status": "completed",
+  "title": "Reciprocal Rank Fusion of TF-IDF and E5, and search inside one chosen lecture (dev only)",
+  "problem": "On the 8-video draft test set TF-IDF wins keyword questions and E5 helps paraphrase and English-slide questions, but neither wins overall. With 8 lectures, a learner usually knows which lecture to search, yet the demo always searched all lectures.",
+  "change": "New src/hybrid_retriever.py: RRF score = sum over TF-IDF and E5 of 1/(k + rank), k = 60 from Cormack et al. 2009, fixed in config/hybrid_rrf.json before any result. Speech and slide fused separately; 'both' fuses each method's own 0.5/0.5 ranking; same score floor and de-duplication policy. Lecture filter restricts candidates to chosen video_ids before ranking. Scores are recomputed outside the hash-locked retrieval files, so existing indexes stay valid. New src/evaluate_hybrid.py reuses the locked evaluate.py protocol and adds --scope lecture (search only the answer lecture). Demo: method 'Lai TF-IDF + E5 (RRF)' and a 'Bài giảng' filter.",
+  "evaluation_scope": {
+    "queries": "data/pilots/queries_dev.csv, 20 team-reviewed development questions (v01-v04)",
+    "corpus": "8 videos, 1269 segments; small ASR root (TFIDF/E5-pilot8-small-001) and medium ASR root (TFIDF/E5-pilot8-medium-001)",
+    "protocol": "config/eval_pilot.json unchanged: top 10, overlap >= 50% of the shorter interval, bootstrap 10000 seed 232",
+    "scopes": ["all lectures", "answer lecture only"],
+    "test_set": "not run; waits for the team's review of the 48 test labels, then run once",
+    "equivalence_check": "tests/test_hybrid_retriever.py: without a filter the recomputed single-method rankings equal TFIDFRetriever/SemanticRetriever.search on every dev and draft-test query, 3 modes, with and without de-duplication; RRF scores equal the definition."
+  },
+  "configuration": {"rrf_k": 60, "fusion_inputs": ["tfidf", "e5"], "tuning": "none", "data_changes": false, "index_changes": false},
+  "metrics": {
+    "dev_success5_mrr10": {
+      "small_all":      {"tfidf_both": [0.95, 0.825], "e5_both": [0.85, 0.839], "rrf_both": [0.95, 0.866], "tfidf_speech": [0.70, 0.611], "e5_speech": [0.75, 0.564], "rrf_speech": [0.80, 0.558], "tfidf_slide": [0.85, 0.682], "e5_slide": [0.80, 0.715], "rrf_slide": [0.85, 0.743]},
+      "medium_all":     {"tfidf_both": [0.95, 0.802], "e5_both": [0.85, 0.832], "rrf_both": [0.95, 0.823], "tfidf_speech": [0.85, 0.704], "e5_speech": [0.80, 0.691], "rrf_speech": [0.80, 0.638], "tfidf_slide": [0.85, 0.682], "e5_slide": [0.80, 0.715], "rrf_slide": [0.85, 0.743]},
+      "small_lecture":  {"tfidf_both": [1.00, 0.950], "e5_both": [0.95, 0.908], "rrf_both": [1.00, 0.967]},
+      "medium_lecture": {"tfidf_both": [1.00, 0.900], "e5_both": [0.95, 0.907], "rrf_both": [1.00, 0.938]}
+    },
+    "paired_rrf_minus_best_single_both_mrr": "all bootstrap CIs include 0 (e.g. medium all: RRF-TFIDF +0.021 [-0.04, +0.09], RRF-E5 -0.010 [-0.10, +0.08]); speech mode RRF is slightly lower than TF-IDF (-0.05 to -0.07, CI includes 0)",
+    "latency_median_ms_all_scope": {"tfidf": 7, "e5": 16, "rrf": 28},
+    "evidence": ["results/evaluation/EVAL-pilot8-small-dev-rrf-all", "results/evaluation/EVAL-pilot8-small-dev-rrf-lecture", "results/evaluation/EVAL-pilot8-medium-dev-rrf-all", "results/evaluation/EVAL-pilot8-medium-dev-rrf-lecture"]
+  },
+  "decision": "Keep RRF as a third method in the demo and in the single test run; do not claim it is better from dev. Dev is near ceiling (both-mode Success@5 0.95) with 20 questions, so it cannot separate the methods. Keep the lecture filter in the demo and report both 'all lectures' and 'answer lecture' metrics on test. No k tuning.",
+  "limitations": [
+    "Dev has 20 questions from v01-v04 only, used earlier during development; CIs are wide.",
+    "Answer-lecture scope assumes the learner picks the right lecture; it is an upper bound for that use, not the open-search score.",
+    "Latency was measured on a laptop with other work running; only relative order is meaningful.",
+    "No test-set number exists yet for RRF."
+  ],
+  "snapshot_files": [
+    "config/hybrid_rrf.json",
+    "src/hybrid_retriever.py",
+    "src/evaluate_hybrid.py",
+    "tests/test_hybrid_retriever.py",
+    "results/evaluation/EVAL-pilot8-small-dev-rrf-all/summary.json",
+    "results/evaluation/EVAL-pilot8-small-dev-rrf-lecture/summary.json",
+    "results/evaluation/EVAL-pilot8-medium-dev-rrf-all/summary.json",
+    "results/evaluation/EVAL-pilot8-medium-dev-rrf-lecture/summary.json"
+  ]
+}

@@ -1,6 +1,6 @@
 # Tiến độ đồ án tìm kiếm nội dung trong video bài giảng
 
-Cập nhật: 12/12/2026. Nhóm: 2 thành viên.
+Cập nhật: 16/12/2026 (bản làm việc của Claude; bản gốc của nhóm ngày 12/12/2026). Nhóm: 2 thành viên.
 
 Mục tiêu: nhập truy vấn, tìm đoạn liên quan bằng lời nói và chữ trên slide, hiển thị bằng chứng và phát video tại thời điểm tương ứng. So sánh hai phương pháp: TF-IDF + cosine similarity và embedding Multilingual E5 + cosine similarity.
 
@@ -196,8 +196,8 @@ Phần Tesseract bổ sung ghi nhận 22.895 giây suy luận; tổng suy luận
 
 **Phản hồi người dùng sau khi xem 10 mẫu:** ASR còn khá nhiều lỗi ở các từ, giống phản hồi bước 3; OCR khá ổn. Ghi nhận tại `results/segments/v01/user_review.json`, trạng thái `completed_with_errors`. Bước ghép đoạn đã đạt kiểm tra cấu trúc; chất lượng nhận dạng ASR cần cải thiện riêng. Không yêu cầu chép tay toàn bộ video hoặc sửa OCR trong lượt này.
 
-- [ ] Thử thêm ngữ cảnh thuật ngữ cho ASR trên cùng 5 clip đã có bản chép tham chiếu; so sánh với cấu hình không gợi ý trên cùng audio, chỉ dùng bản chép để đánh giá.
-- [ ] Nếu cấu hình đó chưa đủ tốt, thử mô hình ASR lớn hơn hoặc chuyên tiếng Việt trên cùng mẫu; ghi chất lượng và chi phí xử lý thực tế trước khi chọn.
+- [ ] Thử thêm ngữ cảnh thuật ngữ cho ASR trên cùng 5 clip đã có bản chép tham chiếu; so sánh với cấu hình không gợi ý trên cùng audio, chỉ dùng bản chép để đánh giá. **Đã chạy ASR-v01-001: gợi ý từ OCR làm WER tệ hơn (21,0% → 26,1%), không chọn.**
+- [x] Thử mô hình lớn hơn (ASR-v01-002): Whisper medium WER 14,5% so với small 21,0% trên cùng 10 clip, chậm hơn 2,8 lần.
 - [ ] Khi chọn được bản ASR cải thiện, giữ baseline riêng, nhận dạng lại toàn v01, ghép lại corpus và kiểm tra mẫu; cả TF-IDF/E5 phải dùng chung phiên bản mới.
 
 Mở [trang đối chiếu 10 đoạn](results/segments/v01/review.html), xem [báo cáo kiểm tra](results/segments/v01/validation.json) và [HUONG_DAN_GHEP_DOAN.md](HUONG_DAN_GHEP_DOAN.md) để đọc schema, quy tắc, lệnh chạy lại và giao diện đọc chung.
@@ -286,21 +286,23 @@ Lệnh chạy tại thư mục gốc khi cần khởi động ứng dụng:
 
 ## 9. Chạy đánh giá pilot và phân tích lỗi
 
-- [ ] Viết `src/evaluate.py`, chạy hai phương pháp × ba chế độ nguồn dữ liệu trên cùng bộ câu hỏi.
-- [ ] Chốt quy tắc kết quả đúng dựa trên video, nội dung và vùng thời gian; giữ cùng tiêu chí cho cả hai phương pháp.
-- [ ] Lưu kết quả chi tiết từng câu, thứ hạng, timestamp, thời gian truy vấn vào `results/pilot_predictions.csv`.
-- [ ] Tính Success@5 và MRR@10; lấy ít nhất top 10 khi tính MRR@10.
-- [ ] Ghi riêng độ đúng mốc phát; tránh để các đoạn dài hoặc kết quả trùng được tính là nhiều đáp án đúng.
-- [ ] Đo thời gian truy vấn sau khi đã nạp mô hình/chỉ mục; ghi riêng thời gian lập chỉ mục và tải mô hình lần đầu.
-- [ ] Lưu bảng tổng hợp sáu cấu hình vào `results/pilot_metrics.csv`.
-- [ ] Lưu các lỗi quan sát được vào `results/pilot_errors.csv`, phân biệt ASR, OCR, chia/ghép đoạn, xếp hạng và phát video.
-- [ ] Chọn một số truy vấn thành công và thất bại để giải thích bằng bằng chứng.
+- [x] Viết `src/evaluate.py`, chạy hai phương pháp × ba chế độ nguồn dữ liệu trên cùng bộ câu hỏi (Claude, 16/12/2026). 11 kiểm thử với bộ tìm kiếm giả đều qua.
+- [x] Chốt quy tắc kết quả đúng **trước khi chạy**: cùng video, phần giao ≥ 50% khoảng ngắn hơn; lưu ở `config/eval_pilot.json`, giải thích ở [HUONG_DAN_DANH_GIA.md](HUONG_DAN_DANH_GIA.md). Thêm hai quy tắc kiểm tra độ nhạy.
+- [x] Chạy `src/evaluate.py --eval-id EVAL-pilot4-001` trên gói release v1.0-pilot; dự đoán, thứ hạng, mốc phát, thời gian ở `results/evaluation/EVAL-pilot4-001/`.
+- [x] Code tính Success@1, Success@5, MRR@10 (lấy top 10), khoảng tin cậy bootstrap và so sánh cặp E5 − TF-IDF.
+- [x] Code ghi riêng độ đúng mốc phát và độ lệch; nhóm "đáp án ngắn" tách ảnh hưởng của 5 khoảng dài; chỉ tính kết quả đúng đầu tiên nên đoạn trùng không được tính nhiều lần.
+- [x] Code đo thời gian truy vấn sau khi nạp (làm nóng 1 câu, 3 lần đo/câu); ghi riêng thời gian nạp chỉ mục và mô hình.
+- [x] Bảng sáu cấu hình `pilot_metrics.csv` và `BAO_CAO_DANH_GIA.md`. Kết hợp tốt nhất: TF-IDF Success@5 0,95, E5 MRR@10 0,84; khác biệt E5 − TF-IDF chưa có ý nghĩa thống kê.
+- [ ] `pilot_errors.csv` có gợi ý loại lỗi tự động; nhóm điền loại lỗi cuối cùng (ASR, OCR, chia đoạn, xếp hạng, phát video).
+- [x] Bản nháp phân tích lỗi và ví dụ thành công/thất bại (19 lượt trượt) trong báo cáo của Claude; nhóm cần xác nhận loại lỗi trong `pilot_errors.csv`.
+- [x] Đo WER/CER của ASR gốc trên 10 clip đã nghe (v01, v02): **WER 13,4%, CER 9,5%** (v01 12,0%, v02 14,7%). Lưu ở `results/asr/ASR-baseline-wer.json`, script `src/asr_wer.py`. v03, v04 chưa có bản nghe nên chưa tính.
 
 **Điều kiện hoàn thành pilot:** đủ bốn video, hai phương pháp, ba chế độ, giao diện phát được và có bảng đánh giá cùng phân tích lỗi. Chưa dùng kết quả development để kết luận chất lượng cuối cùng.
 
 ## 10. Sau pilot: dữ liệu chính và báo cáo
 
 - [ ] Kiểm kê kho dữ liệu lớn đã nêu; chỉ ghi sẵn sàng khi cặp PDF–video thực sự có và đọc được.
+- [x] Lập danh sách 6 bài mở rộng cùng khóa Thân Quang Khoát (v05–v10, có cả PDF và video) ở `data/expansion/candidates.json`; script `src/expand_corpus.py` thêm metadata, chạy pipeline và lập chỉ mục phiên bản mới. Chưa tải video.
 - [ ] Mở rộng lên 6–8 video trước, rồi quyết định xử lý toàn bộ 48 video dựa trên chất lượng và thời gian chạy.
 - [ ] Mở rộng bộ truy vấn có đáp án; mục tiêu tham khảo 80–100 câu cho 6–8 video, hoặc 120–150 câu nếu đánh giá cả kho 48 video.
 - [ ] Tách development/test theo nhóm nội dung và họ câu hỏi; các câu diễn đạt lại cùng ý nằm cùng tập. Giữ 20 câu pilot ở development.

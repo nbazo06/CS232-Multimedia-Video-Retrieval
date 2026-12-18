@@ -4,7 +4,7 @@
   "top_k": 5,
   "pre_roll_seconds": 2,
   "indexes": {
-    "tfidf": "index/tfidf/TFIDF-pilot4-001",
-    "e5": "index/embeddings/E5-pilot4-001"
+    "tfidf": "index/tfidf/TFIDF-pilot8-small-001",
+    "e5": "index/embeddings/E5-pilot8-small-001"
   }
 }

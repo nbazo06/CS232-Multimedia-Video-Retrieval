@@ -1,0 +1,167 @@
+{
+  "comparison": "Whisper medium (GPU float16) vs Whisper small (pilot) transcripts; same OCR, segments rules, indexes rebuilt (TFIDF/E5-pilot8-*-001), 8 videos, 1269 segments",
+  "queries": "20 dev (human-confirmed, v01-v04) + 48 test draft (Claude-proposed from Whisper large-v3 + slide timeline, NOT yet human-reviewed, v05-v08)",
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 232,
+    "paired_by_query": true
+  },
+  "results": [
+    {
+      "method": "tfidf",
+      "mode": "speech",
+      "metric": "success@5",
+      "queries": 68,
+      "medium_minus_small": 0.1324,
+      "ci95": [
+        0.0294,
+        0.2353
+      ],
+      "better": 12,
+      "worse": 3
+    },
+    {
+      "method": "tfidf",
+      "mode": "speech",
+      "metric": "rr@10",
+      "queries": 68,
+      "medium_minus_small": 0.097,
+      "ci95": [
+        0.0166,
+        0.1797
+      ],
+      "better": 21,
+      "worse": 7
+    },
+    {
+      "method": "tfidf",
+      "mode": "slide",
+      "metric": "success@5",
+      "queries": 68,
+      "medium_minus_small": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "better": 0,
+      "worse": 0
+    },
+    {
+      "method": "tfidf",
+      "mode": "slide",
+      "metric": "rr@10",
+      "queries": 68,
+      "medium_minus_small": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "better": 0,
+      "worse": 0
+    },
+    {
+      "method": "tfidf",
+      "mode": "both",
+      "metric": "success@5",
+      "queries": 68,
+      "medium_minus_small": 0.0441,
+      "ci95": [
+        -0.0441,
+        0.1324
+      ],
+      "better": 6,
+      "worse": 3
+    },
+    {
+      "method": "tfidf",
+      "mode": "both",
+      "metric": "rr@10",
+      "queries": 68,
+      "medium_minus_small": 0.0534,
+      "ci95": [
+        0.004,
+        0.1116
+      ],
+      "better": 14,
+      "worse": 7
+    },
+    {
+      "method": "e5",
+      "mode": "speech",
+      "metric": "success@5",
+      "queries": 68,
+      "medium_minus_small": 0.0147,
+      "ci95": [
+        -0.0882,
+        0.1176
+      ],
+      "better": 7,
+      "worse": 6
+    },
+    {
+      "method": "e5",
+      "mode": "speech",
+      "metric": "rr@10",
+      "queries": 68,
+      "medium_minus_small": 0.0183,
+      "ci95": [
+        -0.066,
+        0.1036
+      ],
+      "better": 21,
+      "worse": 16
+    },
+    {
+      "method": "e5",
+      "mode": "slide",
+      "metric": "success@5",
+      "queries": 68,
+      "medium_minus_small": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "better": 0,
+      "worse": 0
+    },
+    {
+      "method": "e5",
+      "mode": "slide",
+      "metric": "rr@10",
+      "queries": 68,
+      "medium_minus_small": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "better": 0,
+      "worse": 0
+    },
+    {
+      "method": "e5",
+      "mode": "both",
+      "metric": "success@5",
+      "queries": 68,
+      "medium_minus_small": 0.0294,
+      "ci95": [
+        -0.0441,
+        0.1176
+      ],
+      "better": 5,
+      "worse": 3
+    },
+    {
+      "method": "e5",
+      "mode": "both",
+      "metric": "rr@10",
+      "queries": 68,
+      "medium_minus_small": -0.0377,
+      "ci95": [
+        -0.1172,
+        0.0389
+      ],
+      "better": 15,
+      "worse": 16
+    }
+  ]
+}

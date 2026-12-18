@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "locked_on": "2026-12-16",
+  "locked_before_results": true,
+  "top_k_retrieve": 10,
+  "success_k": [1, 5],
+  "mrr_k": 10,
+  "deduplicate": true,
+  "relevance": {
+    "rule": "overlap_over_shorter",
+    "threshold": 0.5,
+    "explanation": "A returned segment counts as correct when it is in the answer video and the overlap covers at least half of the shorter of the two intervals (segment or answer)."
+  },
+  "sensitivity_rules": [
+    {"name": "any_overlap", "rule": "any_overlap", "threshold": 0.0},
+    {"name": "strict_segment_inside", "rule": "overlap_over_segment", "threshold": 0.8}
+  ],
+  "playback": {
+    "pre_roll_seconds": 2,
+    "early_tolerance_seconds": 5,
+    "explanation": "Playback starts at floor(start - 2). It is on time when it falls in [answer_start - 5, answer_end)."
+  },
+  "long_answer_seconds": 300,
+  "timing": {"warmup_queries": 1, "repeats": 3},
+  "bootstrap": {"samples": 10000, "seed": 232, "confidence": 0.95}
+}

@@ -84,6 +84,12 @@ def main() -> int:
     parser.add_argument("--duration", type=float, help="Omit to transcribe through the end")
     parser.add_argument("--output-stem", help="Output basename, e.g. v01_test")
     parser.add_argument("--force", action="store_true", help="Replace existing output for this run")
+    parser.add_argument("--asr-model", default="whisper-small", help="Model folder inside model_cache_root (default keeps the pilot)")
+    parser.add_argument("--device", help="cpu or cuda; default from environment.local.json")
+    parser.add_argument("--compute-type", default=None, help="int8 on CPU (pilot), float16 on CUDA")
+    parser.add_argument("--output-dir", default="processed/transcripts", help="Folder for transcripts; audio goes to <dir>/audio when not the default")
+    parser.add_argument("--no-condition", action="store_true", help="condition_on_previous_text=False (pilot keeps True)")
+    parser.add_argument("--hallucination-silence-threshold", type=float, help="Skip silent gaps longer than this inside suspected hallucinations")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.video_id):
         parser.error("video-id must contain only letters, digits, '-' or '_'")
@@ -109,11 +115,11 @@ def main() -> int:
         raise ValueError("Video has no audio stream")
     if abs(float(audio_streams[0].get("start_time", 0))) > 0.001:
         raise ValueError("Nonzero audio stream start: align audio to the video before using this script")
-    output = ROOT / "processed/transcripts" / f"{stem}.json"
+    output = ROOT / args.output_dir / f"{stem}.json"
     if output.exists() and not args.force:
         raise FileExistsError(f"Output already exists: {output}; use --force to replace it")
     output.parent.mkdir(parents=True, exist_ok=True)
-    audio = ROOT / "processed/audio" / f"{stem}.wav"
+    audio = (ROOT / "processed/audio" if args.output_dir == "processed/transcripts" else ROOT / args.output_dir / "audio") / f"{stem}.wav"
     audio.parent.mkdir(parents=True, exist_ok=True)
     temporary_audio = audio.with_suffix(".tmp.wav")
     run_started = perf_counter()
@@ -133,17 +139,28 @@ def main() -> int:
     config = json.loads((ROOT / "config/environment.local.json").read_text(encoding="utf-8"))
     os.environ.setdefault("OMP_NUM_THREADS", str(config["cpu_threads"]))
     os.environ.setdefault("MKL_NUM_THREADS", str(config["cpu_threads"]))
+    device = args.device or config["device"]
+    compute_type = args.compute_type or ("int8" if device == "cpu" else "float16")
+    if device == "cuda":
+        import glob
+        import site
+        for dll_dir in glob.glob(str(Path(site.getsitepackages()[-1]) / "nvidia" / "*" / "bin")):
+            os.add_dll_directory(dll_dir)
+            os.environ["PATH"] = dll_dir + os.pathsep + os.environ["PATH"]
     from faster_whisper import WhisperModel
-    model_path = Path(config["model_cache_root"]) / "whisper-small"
+    model_path = Path(config["model_cache_root"]) / args.asr_model
+    revision = config.get("asr_revisions", {}).get(args.asr_model, config["asr_revision"])
     started = perf_counter()
-    model = WhisperModel(str(model_path), device=config["device"], compute_type="int8", cpu_threads=config["cpu_threads"])
+    model = WhisperModel(str(model_path), device=device, compute_type=compute_type, cpu_threads=config["cpu_threads"])
     load_seconds = perf_counter() - started
     options = {"language": "vi", "vad_filter": True, "word_timestamps": True, "beam_size": 5,
-               "condition_on_previous_text": True, "initial_prompt": None, "hotwords": None}
+               "condition_on_previous_text": not args.no_condition, "initial_prompt": None, "hotwords": None}
+    if args.hallucination_silence_threshold is not None:
+        options["hallucination_silence_threshold"] = args.hallucination_silence_threshold
     started = perf_counter()
     segments, info = model.transcribe(str(audio), **options)
     rows = []
-    print(f"Transcribing {args.video_id}: {audio_duration:.3f}s, offset {args.offset:.3f}s, {config['device']} int8", flush=True)
+    print(f"Transcribing {args.video_id}: {audio_duration:.3f}s, offset {args.offset:.3f}s, {args.asr_model} {device} {compute_type}", flush=True)
     for segment in segments:
         row = {
             "segment_id": f"{stem}_asr_{len(rows):05d}", "video_id": args.video_id,
@@ -169,8 +186,8 @@ def main() -> int:
         "duration_after_vad_seconds": float(info.duration_after_vad),
         "created_at": datetime.now(timezone(timedelta(hours=7))).isoformat(),
         "source_file": {"size_bytes": video.stat().st_size, "mtime_ns": video.stat().st_mtime_ns},
-        "asr_config": {"model": "Systran/faster-whisper-small", "revision": config["asr_revision"],
-                       "model_path": str(model_path), "device": config["device"], "compute_type": "int8",
+        "asr_config": {"model": f"Systran/faster-{args.asr_model}", "revision": revision,
+                       "model_path": str(model_path), "device": device, "compute_type": compute_type,
                        "cpu_threads": config["cpu_threads"], "options": options,
                        "effective_options": asdict(info.transcription_options),
                        "vad_parameters": vad_options,

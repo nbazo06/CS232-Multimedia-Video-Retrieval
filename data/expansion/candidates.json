@@ -1,0 +1,75 @@
+{
+  "purpose": "Step 10: grow the corpus from 4 to about 8-10 lectures of the same public course as v02-v04, so test queries come from lectures never used for development.",
+  "course_page": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/",
+  "instructor": "Thân Quang Khoát",
+  "checked_on": "2026-12-16",
+  "verification": "2026-12-16: YouTube titles and durations checked with yt-dlp; each link matches its lecture. Lectures 4-10 are full 80-95 minute recordings (v02-v04 are about 20 minutes). PDFs v05-v08 downloaded from the course page.",
+  "speech_language": "vi",
+  "slide_language": "primarily_en",
+  "candidates": [
+    {
+      "video_id": "v05",
+      "lecture": "4. Phân cụm K-means",
+      "pdf_url": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L4-Kmeans.pdf",
+      "video_url": "https://youtu.be/vykd_CdGOPI",
+      "priority": 1,
+      "title": "Tự học Machine Learning | 4. Phân cụm với K-means | Thân Quang Khoát",
+      "youtube_duration_seconds": 5660
+    },
+    {
+      "video_id": "v06",
+      "lecture": "6. K-Nearest Neighbors",
+      "pdf_url": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L6-KNN.pdf",
+      "video_url": "https://youtu.be/gHavNvEZyf4",
+      "priority": 1,
+      "title": "Tự học Machine Learning | 6. Học dựa trên láng giềng | Thân Quang Khoát",
+      "youtube_duration_seconds": 5212
+    },
+    {
+      "video_id": "v07",
+      "lecture": "7. Decision trees and random forests (phần 1)",
+      "pdf_url": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L7-Random-forests.pdf",
+      "video_url": "https://youtu.be/7P6yYhcSuPc",
+      "priority": 1,
+      "title": "Tự học Machine Learning | 7.1. Cây quyết định | Thân Quang Khoát",
+      "youtube_duration_seconds": 5145
+    },
+    {
+      "video_id": "v08",
+      "lecture": "8. SVM (phần 1)",
+      "pdf_url": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L8-SVM.pdf",
+      "video_url": "https://youtu.be/plSN3tCNllo",
+      "priority": 1,
+      "title": "Tự học Machine Learning | 8.1. Phân loại bằng SVM | Thân Quang Khoát",
+      "youtube_duration_seconds": 4718
+    },
+    {
+      "video_id": "v09",
+      "lecture": "9. Model assessment (phần 1)",
+      "pdf_url": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L9-Model-assessment.pdf",
+      "video_url": "https://youtu.be/ujDDwR2GZZM",
+      "priority": 2,
+      "title": "Tự học Machine Learning | 9.1. Đánh giá hiệu quả của một mô hình học máy | Thân Quang Khoát",
+      "youtube_duration_seconds": 5214
+    },
+    {
+      "video_id": "v10",
+      "lecture": "10. Artificial neural networks (phần 1)",
+      "pdf_url": "https://users.soict.hust.edu.vn/khoattq/ml-dm-course/L10-Neural-network.pdf",
+      "video_url": "https://youtu.be/DjINWdgfZiE",
+      "priority": 2,
+      "title": "Tự học Machine Learning | 10.1. Mạng nơron nhân tạo | Thân Quang Khoát",
+      "youtube_duration_seconds": 5346
+    }
+  ],
+  "not_usable": [
+    {
+      "lecture": "5. Hierarchical clustering",
+      "reason": "No PDF and no video on the course page"
+    },
+    {
+      "lecture": "L11+ Regularization",
+      "reason": "PDF only, no video"
+    }
+  ]
+}

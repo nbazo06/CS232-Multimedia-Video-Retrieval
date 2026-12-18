@@ -1,0 +1,1 @@
+[{"name": "small_no_prompt", "model": "whisper-small", "prompt": false}, {"name": "medium_no_prompt", "model": "whisper-medium", "prompt": false}]
