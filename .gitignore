@@ -70,3 +70,9 @@ Thumbs.db
 !/results/evaluation/*/summary.json
 !/results/evaluation/*/pilot_metrics.csv
 !/results/evaluation/*/paired_hybrid.json
+
+# The 8-lecture processed data and indexes are published as a GitHub release asset
+# (CS232-pilot8-data.zip): python src/download_data.py. Videos: python src/download_videos.py
+
+/backup_before_pilot8/
+/variants/

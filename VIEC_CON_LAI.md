@@ -43,15 +43,18 @@ Kết quả chính đến giờ (Success@5 / MRR@10):
    - Chỉ mục kiểm tra phiên bản thư viện, nên phải đúng các bản trong file đó.
    - Tạo `config/environment.local.json` từ `config/environment.example.json`, sửa `model_cache_root` thành thư mục mô hình trên máy bạn.
    - Chạy `python src/download_models.py` để tải E5 đúng revision. Whisper chỉ cần nếu muốn chạy lại ASR.
-3. **Dữ liệu đã xử lý:** không nằm trên git. Xin Bảo file `CS232_du_lieu_8bai.zip` (288 MB), gồm bản ASR, OCR, kho đoạn, chỉ mục và ảnh slide.
-   - Chép mọi thứ trong `chung_va_small/` vào thư mục repo, đè lên.
-   - Chép cả thư mục repo thành một thư mục anh em tên `CS232-asr-medium`. Vào đó chép `chung_va_small/` trước, rồi `chi_cho_medium/` đè lên.
-   - Không sửa các file trong `processed/` và `index/`. Chỉ mục kiểm tra mã băm của chúng, sửa một byte là phải lập lại chỉ mục.
-4. **Video:** chỉ cần cho demo và trang duyệt; đánh giá thì không cần.
-   - v01–v04 lấy từ bản release `v1.0-pilot` của Poc.
-   - v05–v08 tải bằng yt-dlp theo link trong `data/expansion/candidates.json`, lưu thành `data/pilots/videos/v05.mp4` … `v08.mp4`.
-   - Thư mục `CS232-asr-medium` cũng cần các video này.
-5. **Kiểm tra:** `python -m unittest tests.test_hybrid_retriever tests.test_demo_hybrid` (khoảng 2 phút).
+3. **Dữ liệu 8 bài:** không nằm trong git, mà là file đính kèm của release [`v2.0-pilot8-data`](https://github.com/nbazo06/CS232-Multimedia-Video-Retrieval/releases/tag/v2.0-pilot8-data) (307 MB). Gồm bản ASR small/medium/large-v3, OCR, kho đoạn, chỉ mục, ảnh slide, phần cho bản medium và 30 đoạn nghe chép.
+   - Chạy `python src/download_data.py`: script tải về, kiểm tra SHA-256 rồi giải nén vào đúng chỗ.
+   - Nếu máy đang có dữ liệu 4 bài của bản `v1.0-pilot`: các file khác bản mới (kho đoạn v01–v04) được tự chuyển vào `backup_before_pilot8/` trước khi ghi đè.
+   - Không sửa các file trong `processed/`, `index/` và `variants/`. Chỉ mục kiểm tra mã băm của chúng.
+4. **Video:** GitHub không nhận file trên 100 MB nên video không có trong repo hay release này.
+   - v01–v04: đã có nếu máy từng tải bản release `v1.0-pilot` của Poc.
+   - v05–v08: chạy `python src/download_videos.py`. Cần `yt-dlp` (`pip install yt-dlp`) và `ffmpeg` trên PATH, hoặc chỉ đường bằng `--yt-dlp` và `--ffmpeg-dir`. Script tải từ YouTube và kiểm tra thời lượng khớp `metadata.csv`.
+   - Video chỉ cần cho demo và trang duyệt; đánh giá thì không cần.
+5. **Tạo bản medium:** `python src/setup_medium_root.py`.
+   - Lệnh tạo thư mục anh em `../CS232-asr-medium`: chép repo, đè phần medium lên, liên kết cứng video.
+   - Sau đó lệnh nạp thử hai chỉ mục medium, có kiểm tra mã băm.
+6. **Kiểm tra:** `python -m unittest tests.test_hybrid_retriever tests.test_demo_hybrid` (khoảng 2 phút).
    - Test thứ nhất nạp chỉ mục có kiểm tra mã băm.
    - Test thứ hai cần video v01.
    - Bảy test trong `tests/test_demo.py` và `tests/test_pilot4_app.py` đã lỗi từ trước, vì dựa vào chỉ mục 1 bài và 4 bài cũ. Không phải lỗi của bạn.
@@ -63,7 +66,7 @@ Kết quả chính đến giờ (Success@5 / MRR@10):
 Quy tắc trong `src/query_annotations.py`: mỗi câu phải có **người duyệt chính và người kiểm tra chéo khác nhau**.
 
 - Bảo đang giữ gói `Goi_duyet_nhan_CS232.zip`, gồm trang duyệt, trang nghe chép và hướng dẫn `HUONG_DAN.md`.
-- Muốn tạo lại trang duyệt từ repo:
+- Muốn tạo lại trang duyệt từ repo (sau bước cài máy):
   `python src/build_test_review.py --bundle <thư_mục_mới>`
 - Chia việc như trong `HUONG_DAN.md`: một người duyệt chính v05–v06, người kia v07–v08, rồi đổi file để kiểm tra chéo.
 - Ba câu cần nghe kỹ: test06, test40, test45.

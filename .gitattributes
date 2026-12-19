@@ -3,3 +3,9 @@
 /data/pilots/*.json -text
 /config/*.json -text
 /src/*.py -text
+# Processed data and indexes are checked by SHA-256: never convert line endings.
+/processed/** -text
+/index/** -text
+/variants/** -text
+/results/asr/** -text
+/results/query_annotation/test_draft/** -text
