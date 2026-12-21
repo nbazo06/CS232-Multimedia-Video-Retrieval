@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import logging
+import mimetypes
+from base64 import b64encode
+from html import escape
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -11,6 +14,8 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from demo_backend import (ALL_LECTURES, INDEX_METHODS, METHOD_LABELS, MODE_LABELS, DemoError, HybridResource,
     SearchResource, file_stamp, index_context, load_metadata, load_settings, prepare_results, preview, timestamp)
+
+from lecture_ui import library, short_title
 
 LOGGER = logging.getLogger(__name__)
 
@@ -37,9 +42,8 @@ def select_result(segment_id: str):
 
 
 def render_player(row: dict):
-    st.subheader("Xem đoạn bài giảng")
-    st.write(row["title"])
-    st.caption(f"Đoạn {timestamp(row['start'])} – {timestamp(row['end'])} · Phát từ {timestamp(row['playback_start'])} (sớm hơn tối đa 2 giây)")
+    st.html(f'<div class="now">{escape(row["video_id"].upper())} · {escape(short_title(row["title"]))}</div>')
+    st.caption(f"Đoạn {timestamp(row['start'])} – {timestamp(row['end'])} · Phát từ {timestamp(row['playback_start'])} (sớm tối đa 2 giây)")
     try:
         video = get_video_bytes(row["resolved_video"], file_stamp(Path(row["resolved_video"])))
         # A new keyed container remounts the player, including replaying the same hit.
@@ -48,12 +52,9 @@ def render_player(row: dict):
     except OSError:
         st.error("Không mở được video. Kiểm tra file nguồn rồi tìm lại.")
     tabs = st.tabs(["Lời giảng", "Chữ trên slide", "Ảnh slide"])
-    with tabs[0]:
-        with st.container(height=280):
-            st.text(row["asr_text"] or "Đoạn này chưa có lời ASR.")
-    with tabs[1]:
-        with st.container(height=280):
-            st.text(row["ocr_text"] or "Đoạn này chưa có chữ OCR.")
+    for tab, field, fallback in [(tabs[0], "asr_text", "Chưa có lời giảng."), (tabs[1], "ocr_text", "Chưa có chữ trên slide.")]:
+        with tab:
+            st.html(f'<div class="transcript">{escape(row[field] or fallback)}</div>')
     with tabs[2]:
         if row["resolved_thumbnail"] and Path(row["resolved_thumbnail"]).is_file():
             st.image(row["resolved_thumbnail"], caption=f"Ảnh trong đoạn tại {timestamp(row['thumbnail_timestamp'])}", width="stretch")
@@ -71,33 +72,32 @@ def render_player(row: dict):
 
 def main():
     st.set_page_config(page_title="Tìm trong bài giảng", page_icon="🎓", layout="wide")
-    st.markdown("""<style>
-        .block-container {max-width: 1320px; padding-top: 2rem;}
-        [data-testid="stAppViewContainer"] {background: #fafbff;}
-        h1 {letter-spacing: -.035em;}
-        [data-testid="stVerticalBlockBorderWrapper"] {background: white;}
-    </style>""", unsafe_allow_html=True)
-    st.caption("CS232 · TÍNH TOÁN ĐA PHƯƠNG TIỆN")
-    st.title("Tìm trong bài giảng")
-    st.write("Tìm lời giải thích và chữ trên slide, rồi xem ngay đoạn video liên quan.")
+    st.html(Path(__file__).with_name("lecture.css"))
     try:
         settings = load_settings()
         metadata = load_metadata(settings["metadata_path"])
     except (OSError, ValueError, KeyError) as error:
         st.error(str(error) if isinstance(error, DemoError) else "Chưa đọc được dữ liệu demo. Kiểm tra metadata và config/app_pilot.json.")
         st.stop()
+    model = "Medium" if "medium" in settings["indexes"]["tfidf"].lower() else "Small"
+    st.html(f"""<div class="brandbar"><div class="wordmark"><div class="logo"><i></i><i></i><i></i><i></i></div>LectureLens</div>
+        <div class="stats">CS232 <b>Whisper {model}</b></div></div>""")
+    st.html('<div class="headline">Tìm trong bài giảng</div>')
     with st.form("search_form", clear_on_submit=False):
-        query = st.text_input("Bạn muốn tìm nội dung gì?", placeholder="Ví dụ: Spotify, thiết bị thu nhận dữ liệu, lưu trữ đa phương tiện…", key="query_input")
-        method_column, mode_column, lecture_column, button_column = st.columns([1.15, 1.25, 1.5, .65], vertical_alignment="bottom")
+        field, submit = st.columns([5, 1])
+        with field:
+            query = st.text_input("Bạn muốn tìm nội dung gì?", placeholder="Tìm từ khóa hoặc đặt câu hỏi về bài giảng…",
+                                  icon=":material/search:", label_visibility="collapsed", key="query_input")
+        with submit:
+            submitted = st.form_submit_button("Tìm kiếm", type="primary", width="stretch")
+        method_column, mode_column, lecture_column = st.columns([1, 1, 1.22])
         with method_column:
             method = st.selectbox("Phương pháp", list(METHOD_LABELS), format_func=METHOD_LABELS.get, key="method_input")
         with mode_column:
             mode = st.selectbox("Tìm trong", list(MODE_LABELS), format_func=MODE_LABELS.get, key="mode_input")
         with lecture_column:
             lecture = st.selectbox("Bài giảng", [ALL_LECTURES, *metadata], key="lecture_input",
-                format_func=lambda value: "Tất cả bài giảng" if value == ALL_LECTURES else f"{value} · {metadata[value]['title']}")
-        with button_column:
-            submitted = st.form_submit_button("Tìm kiếm", type="primary", width="stretch")
+                format_func=lambda value: "Tất cả bài giảng" if value == ALL_LECTURES else f"{value} · {short_title(metadata[value]['title'])}")
     try:
         parts = {name: index_context(settings["indexes"][name])
                  for name in (INDEX_METHODS if method == "rrf" else (method,))}
@@ -109,8 +109,6 @@ def main():
             raise DemoError("Metadata thiếu bài giảng đã lập chỉ mục. Kiểm tra lại dữ liệu.")
         if lecture != ALL_LECTURES and lecture not in available["video_ids"]:
             raise DemoError(f"Bài {lecture} chưa được lập chỉ mục. Hãy chọn bài khác hoặc “Tất cả bài giảng”.")
-        scope = "1 bài giảng" if lecture != ALL_LECTURES else f"{len(available['video_ids'])} bài giảng"
-        st.caption(f"Đang tìm trong {scope} · {available['document_count']} đoạn đã lập chỉ mục · Tối đa 5 kết quả")
     except (OSError, ValueError, KeyError) as error:
         clear_results()
         st.error(str(error) if isinstance(error, DemoError) else "Chưa nạp được dữ liệu hoặc chỉ mục. Kiểm tra nguồn ASR/OCR, corpus và cache mô hình theo hướng dẫn chạy demo.")
@@ -147,35 +145,50 @@ def main():
                     st.error(str(error) if isinstance(error, DemoError) else "Không thể tìm kiếm với chỉ mục hiện tại. Kiểm tra phiên bản dữ liệu, mô hình và chỉ mục theo hướng dẫn chạy demo.")
     run = st.session_state.get("search_run")
     if run is None:
-        st.info("Nhập từ khóa hoặc một câu hỏi, chọn phương pháp và nhấn Tìm kiếm.")
-        st.caption("Dữ liệu thử: " + ", ".join(available["video_ids"]) + ". ASR và OCR được nhận dạng tự động nên có thể còn lỗi chữ.")
+        library(metadata, available["video_ids"])
         return
+    with st.container(key="summary"):
+        summary, reset = st.columns([5, 1], vertical_alignment="center")
+        with summary:
+            where = "Tất cả bài giảng" if run["lecture"] == ALL_LECTURES else f"Chỉ bài {run['lecture']}"
+            st.html(f'<div class="now">{len(run["results"])} kết quả cho “{escape(run["query"])}”</div>')
+            st.caption(f"{METHOD_LABELS[run['method']]} · {MODE_LABELS[run['mode']]} · {where} · {run['search_ms']:.0f} ms")
+        with reset:
+            st.button("Thư viện", key="back_library", icon=":material/grid_view:", on_click=clear_results, width="stretch")
     if not run["results"]:
-        st.info("Chưa tìm thấy đoạn phù hợp với truy vấn và nguồn đã chọn. Hãy thử cách diễn đạt khác hoặc chế độ kết hợp.")
+        st.info("Chưa tìm thấy đoạn phù hợp. Hãy thử cách diễn đạt khác hoặc chế độ kết hợp.")
         return
-    st.divider()
-    st.subheader(f"Kết quả cho “{run['query']}”")
-    where = "Tất cả bài giảng" if run.get("lecture", ALL_LECTURES) == ALL_LECTURES else f"Chỉ bài {run['lecture']}"
-    st.caption(f"{METHOD_LABELS[run['method']]} · {MODE_LABELS[run['mode']]} · {where} · {len(run['results'])} kết quả · Tìm kiếm {run['search_ms']:.1f} ms sau khi nạp chỉ mục")
-    result_column, player_column = st.columns([1, 1.12], gap="large")
-    with result_column:
-        for position, row in enumerate(run["results"], 1):
-            selected = row["segment_id"] == st.session_state.get("selected_segment")
-            with st.container(border=True):
-                thumb, detail = st.columns([.38, 1])
-                with thumb:
-                    if row["resolved_thumbnail"] and Path(row["resolved_thumbnail"]).is_file():
-                        st.image(row["resolved_thumbnail"], width="stretch")
-                with detail:
-                    st.markdown(f"**{position}. {timestamp(row['start'])} – {timestamp(row['end'])}**")
-                    st.caption(row["title"])
-                    st.write(preview(row, run["mode"]))
-                st.button(f"Phát đoạn {position} · {timestamp(row['start'])}", key=f"play_{row['segment_id']}",
-                    type="primary" if selected else "secondary", width="stretch", on_click=select_result, args=(row["segment_id"],))
-    with player_column:
-        selected = next((row for row in run["results"] if row["segment_id"] == st.session_state.get("selected_segment")), run["results"][0])
-        render_player(selected)
-        st.caption("Mốc phát dựa trên đầu đoạn tìm kiếm, có 2 giây ngữ cảnh trước đó. Bạn có thể tiếp tục xem toàn bài bằng trình phát.")
+    with st.container(key="workspace"):
+        result_column, player_column = st.columns([.85, 1.25])
+        with result_column, st.container(key="hits"):
+            for position, row in enumerate(run["results"], 1):
+                selected = row["segment_id"] == st.session_state.get("selected_segment")
+                with st.container(key=f"hit_{position}"):
+                    start = timestamp(row["start"])
+                    thumb = thumbnail_html(row.get("resolved_thumbnail"))
+                    st.html(f"""<div class="hit {'active' if selected else ''}">{thumb}<div class="hit-info">
+                        <div class="hit-title"><span>#{position} · {escape(row['video_id'].upper())}</span>
+                        <span>{'↻ Phát lại' if selected else '▶ Phát'} · {start}</span></div>
+                        <strong>{escape(short_title(row['title']))}</strong>
+                        <div class="snip">{escape(preview(row,run['mode']))}</div></div></div>""")
+                    st.button(f"Phát đoạn {position} · {start}", key=f"play_{row['segment_id']}",
+                              width="stretch", on_click=select_result, args=(row["segment_id"],))
+        with player_column, st.container(key="player"):
+            selected = next((row for row in run["results"] if row["segment_id"] == st.session_state.get("selected_segment")), run["results"][0])
+            render_player(selected)
+
+
+def thumbnail_html(path):
+    if not path or not Path(path).is_file():
+        return ""
+    mime = mimetypes.guess_type(path)[0]
+    if mime not in ("image/png", "image/jpeg", "image/webp"):
+        return ""
+    try:
+        encoded = b64encode(Path(path).read_bytes()).decode("ascii")
+    except OSError:
+        return ""
+    return f'<img alt="" src="data:{mime};base64,{encoded}">'
 
 
 if __name__ == "__main__":
