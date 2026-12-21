@@ -32,9 +32,9 @@ class HybridTests(unittest.TestCase):
     def setUpClass(cls):
         from tfidf_retriever import TFIDFRetriever
         from semantic_retriever import SemanticRetriever
-        from hybrid_retriever import HybridRetriever
+        from hybrid_retriever import HybridRetriever, e5_model_dir
         cls.tfidf = TFIDFRetriever(TFIDF)
-        cls.e5 = SemanticRetriever(E5)
+        cls.e5 = SemanticRetriever(E5, model_dir=e5_model_dir(E5))
         cls.hybrid = HybridRetriever(cls.tfidf, cls.e5)
         cls.queries = load_queries()
         cls.videos = sorted({row["video_id"] for row in cls.tfidf.records})

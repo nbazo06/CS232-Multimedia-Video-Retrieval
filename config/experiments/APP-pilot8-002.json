@@ -1,0 +1,64 @@
+{
+  "experiment_id": "APP-pilot8-002",
+  "event_date": "2026-12-21",
+  "status": "completed",
+  "title": "Kiểm tra giao diện và phân tích 7 truy vấn",
+  "problem": "Kiểm tra trải nghiệm người học và mốc phát so với dự đoán đã lưu.",
+  "change": "Đối chiếu phiếu CSV, chạy AppTest riêng cho lượt 4 và 5. Không chạy lại đánh giá chính thức hoặc đổi tham số.",
+  "evaluation_scope": "Medium, hai nguồn, 5 lượt và 7 truy vấn thuộc QTEST-pilot8-001. Dùng dự đoán RET-pilot8-TEST-001.",
+  "metrics": {
+    "content_ok": 3,
+    "time_user_ok": 5,
+    "replay_user_ok": 5,
+    "observed_matches_expected": 4,
+    "misses_all": 7,
+    "lecture_recovered_by_any": 5,
+    "app_check": [
+      {
+        "query": "Khoảng cách giữa hai mặt biên được tính như thế nào?",
+        "method": "e5",
+        "mode": "both",
+        "lecture": "v08",
+        "segment_id": "v08_seg_00063",
+        "start": 1260.0,
+        "playback_start": 1258
+      },
+      {
+        "query": "Vì sao thuật toán này không tìm được các cụm có hình dạng cong?",
+        "method": "rrf",
+        "mode": "both",
+        "lecture": "v05",
+        "segment_id": "v05_seg_00185",
+        "start": 3700.0,
+        "playback_start": 3698
+      },
+      {
+        "query": "Vì sao thuật toán này không tìm được các cụm có hình dạng cong?",
+        "method": "e5",
+        "mode": "both",
+        "lecture": "v05",
+        "segment_id": "v05_seg_00074",
+        "start": 1480.0,
+        "playback_start": 1478
+      }
+    ]
+  },
+  "decision": "Giữ điểm chính thức, phân biệt nhu cầu ngữ cảnh với sai lệch cấu hình. Không đo độ trễ.",
+  "limitations": "Mẫu chọn trước. Phiếu không ghi trạng thái giao diện thực tế. 7 nguyên nhân chưa được xác nhận.",
+  "snapshot_files": [
+    "results/demo/APP-pilot8-002/app_check.json",
+    "results/demo/APP-pilot8-002/app_check.py",
+    "results/demo/APP-pilot8-002/BAO_CAO_DO_AN_NHAP.md",
+    "results/demo/APP-pilot8-002/evidence.json",
+    "results/demo/APP-pilot8-002/kiem_tra_buoc_5.csv",
+    "results/demo/APP-pilot8-002/PROJECT_PROGRESS.md",
+    "BAO_CAO_DO_AN_NHAP.md",
+    "PROJECT_PROGRESS.md",
+    "NHAT_KY_CAI_TIEN.md",
+    "data/pilots/queries_test.csv"
+  ],
+  "reference_files": [
+    "results/evaluation/EVAL-pilot8-medium-test-all/pilot_predictions.csv",
+    "results/evaluation/EVAL-pilot8-medium-test-lecture/pilot_predictions.csv"
+  ]
+}

@@ -154,8 +154,25 @@ Lời giảng tiếng Việt; slide v01 tiếng Việt và Anh, v02–v04 chủ 
 
 | Nguồn | Cách đo | Kết quả |
 |---|---|---|
-| ASR | WER trên 10 clip 20 giây đã nghe chép tay (v01, v02) | **WER 13,4%**, CER 9,5% |
+| ASR Whisper Small | 40 đoạn × 20 giây, 5 đoạn mỗi video | **WER 24,83%**, CER 19,86% |
 | OCR | Cụm từ đúng trên 10 ảnh v01 | Việt 8/10, Anh 10/10 |
+
+Nhóm đối chiếu văn bản ASR trích theo mốc từ kết quả nhận dạng toàn bài với bản chép tham chiếu. Sau khi chuẩn hóa Unicode, chuyển về chữ thường và bỏ dấu câu, nhóm giữ dấu tiếng Việt và tách đơn vị theo khoảng trắng. Trong 2.014 đơn vị tham chiếu, nhóm ghi nhận 255 lỗi thay thế, 123 lỗi xóa và 122 lỗi chèn. WER gộp bằng 500/2.014, tương đương 24,83%.
+
+| Phạm vi | Số đoạn | Lỗi / đơn vị tham chiếu | WER | CER |
+|---|---:|---:|---:|---:|
+| v01 | 5 | 36/301 | 11,96% | 9,15% |
+| v02 | 5 | 46/313 | 14,70% | 9,85% |
+| v03 | 5 | 79/319 | 24,76% | 21,44% |
+| v04 | 5 | 57/282 | 20,21% | 16,91% |
+| v05 | 5 | 67/182 | 36,81% | 31,38% |
+| v06 | 5 | 67/201 | 33,33% | 27,08% |
+| v07 | 5 | 65/177 | 36,72% | 28,87% |
+| v08 | 5 | 83/239 | 34,73% | 27,33% |
+| v01–v02 | 10 | 82/614 | 13,36% | 9,51% |
+| v03–v08 | 30 | 418/1400 | 29,86% | 24,59% |
+
+Mười đoạn v01–v02 được tạo tham chiếu bằng cách sửa bản nhận dạng của Small, có thể thiên về mô hình này. Với 30 đoạn còn lại, hai thành viên cùng nghe chép trên trang ẩn văn bản ASR. Vì cách tạo tham chiếu và nội dung bài khác nhau, chênh lệch giữa hai nhóm không cho biết mô hình đã cải thiện hay suy giảm. Chỉ số phản ánh 40 đoạn mẫu. Chưa đo Medium trên cùng 40 đoạn.
 
 Lỗi ASR điển hình là thuật ngữ tiếng Anh: "multimedia" thành "beauty media", "Machine Learning" thành "Machine Link"; và nhầm phụ âm đầu: "dữ liệu" thành "giữ liệu", "môn học" thành "môn hồng".
 
@@ -216,6 +233,41 @@ So sánh cặp trên cùng câu (chênh lệch reciprocal rank E5 − TF-IDF): l
 Thời gian truy vấn đo khi máy đang chạy song song pipeline xử lý video khác, nên là giới hạn trên. E5 chậm hơn TF-IDF khoảng 3 lần vì phải mã hóa câu hỏi bằng Transformer, nhưng cả hai đều dưới 20 ms.
 
 ## 6. Phân tích lỗi
+
+### 6.1. Kiểm tra trực tiếp demo Medium trên 8 bài
+
+Hai thành viên dùng cả lời nói và chữ slide, chọn kết quả đầu tiên. Mốc dưới đây tính theo phút và giây, đã trừ 2 giây ngữ cảnh. Năm câu được chọn trước để thử giao diện.
+
+| Lượt | Phương pháp và phạm vi | Câu hỏi | Dự kiến | Nhóm ghi | Nội dung | Ghi chú của nhóm |
+|---|---|---|---|---|---|---|
+| 1 | TF-IDF · Tất cả bài giảng | Ảnh hưởng của outlier tới K-means | v05 44:38 | v05 44:38 | Chưa đạt | sai đoạn, đúng phải là từ 41:38 |
+| 2 | Lai TF-IDF + E5 (RRF) · Tất cả bài giảng | Điểm ở gần nên có ảnh hưởng lớn hơn điểm ở xa khi dự đoán như thế nào? | v06 64:38 | v06 64:38 | Đạt | chưa rõ |
+| 3 | Multilingual E5 · Tất cả bài giảng | Information gain | v07 45:58 | v07 45:58 | Đạt | chưa rõ |
+| 4 | Multilingual E5 · v08 | Khoảng cách giữa hai mặt biên được tính như thế nào? | v08 20:58 | v08 20:58 | Đạt | chưa rõ |
+| 5 | Lai TF-IDF + E5 (RRF) · v05 | Vì sao thuật toán này không tìm được các cụm có hình dạng cong? | v05 61:38 | v05 24:38 | Chưa đạt | sai bài, đúng phải từ 61:00 |
+
+Nhóm đánh dấu nội dung đạt 3/5, mốc phát đạt 5/5 và phát lại đạt 5/5. Khi đối chiếu độc lập với cấu hình dự kiến, 4/5 mốc ghi trên phiếu khớp. Mẫu này phục vụ kiểm tra thao tác, không dùng để ước lượng độ chính xác trên toàn bộ truy vấn.
+
+- **Lượt 1** phát đúng 44:38 nhưng nhóm muốn nghe từ 41:38. Cả hai mốc đều nằm trong khoảng đáp án 41:34–45:20. Slide ở đoạn 41:40 giới thiệu ảnh hưởng của ngoại lệ, còn đoạn 44:40 minh họa bằng ví dụ. Cách chấm theo giao thời gian chấp nhận cả hai dù người học muốn nghe phần giải thích trước.
+- **Lượt 5** vẫn ghi v05 nhưng lệch 37 phút so với dự kiến. Khi lọc v05, kiểm tra lại bằng Streamlit AppTest cho thấy RRF chọn 61:38 (cụm cong), còn E5 chọn 24:38 (sự hội tụ). Mốc trên phiếu trùng kết quả E5. Chưa xác định được phương pháp thực tế lúc nhóm bấm phát. AppTest kiểm tra lựa chọn của ứng dụng, không đo đồng hồ video trên trình duyệt.
+
+### 6.2. Bảy câu cùng trượt Top 5 khi tìm toàn kho
+
+Cả bảy đều là câu diễn đạt lại. Với hai nguồn kết hợp, cả ba phương pháp đều trượt Top 5 trên cả Small và Medium khi tìm toàn kho. Các mốc nhóm ghi đều giao với ít nhất một khoảng đáp án. Nhóm ghi “chưa rõ” ở cả bảy nguyên nhân. Bảng sau đối chiếu văn bản ASR, OCR và thứ hạng đã lưu của Medium. Cột cuối giả định người dùng chọn đúng bài. Các nhận định là giả thuyết phân tích, chưa có xác nhận về nguyên nhân.
+
+| Câu | Bài và mốc nhóm ghi (phút:giây) | Dấu hiệu trong đoạn liên quan | Đối chiếu thứ hạng |
+|---|---|---|---|
+| test08 | v05 · 62:00–62:30 | “Thuật toán này” thiếu tên K-means. Slide có “curved clusters”. | RRF từ hạng 10 lên 1 khi lọc v05. |
+| test19 | v06 · 55:00–55:30 | Câu hỏi dùng “cùng thang đo”. ASR có “chuẩn hóa”, OCR có “attribute normalization”. | Lọc v06 vẫn chỉ đạt hạng 6 với E5, 7 với RRF và 9 với TF-IDF. |
+| test22 | v06 · 66:20–68:50 | Slide nói về ưu nhược điểm KNN. Câu hỏi mô tả cách học mà không nêu KNN. | Cả ba xếp v03 đầu tiên. Lọc v06 đưa TF-IDF lên hạng 4. |
+| test24 | v06 · 22:40–23:30 | Câu hỏi dùng “hai yếu tố”, ASR có “hai thành phần chính”, slide có “Two main ingredients”. | Cả ba xếp v03 đầu tiên. Lọc v06 đưa E5 lên hạng 1. |
+| test35 | v07 · 73:20–74:10 | ASR có “càng nhiều giá trị” và “nhiều nhánh”. Câu này dựa vào lời giảng. | Cả ba đã chọn đúng video nhưng sai đoạn. Lọc v07 vẫn trượt Top 10. |
+| test43 | v08 · 02:20–03:10 | Slide ghi SVM, ASR có “tuyên tính”. Truy vấn mô tả bài toán bằng hình ảnh đường thẳng. | Lọc v08 đưa RRF lên hạng 3, TF-IDF và E5 lên hạng 5. |
+| test48 | v08 · 67:00–68:10 | Câu hỏi không nêu SVM. Lời giảng nói về hệ số alpha khác 0, slide ghi “optimal classifier”. | Lọc v08 đưa TF-IDF lên hạng 4 và RRF lên hạng 5. |
+
+Khi lọc đúng bài, ít nhất một phương pháp tìm trúng Top 5 cho 5/7 câu trên Medium. Hai trường hợp còn lại là test19 và test35. Khi demo, nên minh họa cả lợi ích của bộ lọc và trường hợp chọn đúng video nhưng chưa tìm đúng đoạn.
+
+### 6.3. Đối chiếu lịch sử trên bộ development 4 bài
 
 Có 19 lượt (câu × cấu hình) trượt top 5. Gợi ý tự động trong `pilot_errors.csv`; nhóm cần xác nhận loại lỗi cuối cùng.
 

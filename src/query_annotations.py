@@ -42,7 +42,8 @@ def metadata_durations(root: Path = ROOT) -> dict:
         return {row["video_id"]: float(row["duration_seconds"]) for row in csv.DictReader(stream)}
 
 
-def validate(rows: list[dict], reviews: dict, durations: dict, *, expected_queries: int = 20) -> dict:
+def validate(rows: list[dict], reviews: dict, durations: dict, *, expected_queries: int = 20,
+             joint_session: bool = False) -> dict:
     issues, groups, seen = [], {}, set()
     for number, row in enumerate(rows, 2):
         query_id = row.get("query_id", "").strip()
@@ -74,6 +75,11 @@ def validate(rows: list[dict], reviews: dict, durations: dict, *, expected_queri
             issues.append({"query_id": query_id, "problem": "Cùng query_id phải cùng câu hỏi và query_type"})
         review = reviews.get(query_id, {})
         author, reviewer = str(review.get("author", "")).strip(), str(review.get("reviewer", "")).strip()
+        if joint_session:
+            if not author or review.get("dropped") is not False or not all(
+                    review.get(field) is True for field in ("human_question_confirmed", "source_video_verified")):
+                issues.append({"query_id": query_id, "problem": "Thiếu xác nhận duyệt chính hoặc nguồn video"})
+            continue
         if not author or not reviewer or author.casefold() == reviewer.casefold():
             issues.append({"query_id": query_id, "problem": "Cần người viết và người kiểm tra chéo khác nhau"})
         if not all(review.get(field) is True for field in ("human_question_confirmed", "source_video_verified", "cross_reviewed")):
@@ -85,6 +91,28 @@ def validate(rows: list[dict], reviews: dict, durations: dict, *, expected_queri
     return {"ready_for_evaluation": not issues, "query_count": len(groups), "answer_interval_rows": len(rows),
         "query_types": dict(kinds), "answer_rows_by_video": dict(videos), "issues": issues,
         "note": "Readiness checks schema and recorded human confirmations, not factual relevance. Independent intervals can span any number of seconds and multiple videos; they are not snapped to retrieval windows."}
+
+
+def validate_export(csv_path, payload, durations, *, expected_queries=20):
+    data = csv_path.read_bytes()
+    rows = read_csv(data.decode("utf-8-sig"))
+    reviews = payload.get("reviews", {})
+    if payload.get("review_mode") != "joint_session":
+        return validate(rows, reviews, durations, expected_queries=expected_queries)
+    # Only the pilot8 test export has an explicit in-person team declaration.
+    joint = payload.get("joint_review", {})
+    expected = {f"test{i:02d}" for i in range(1, 49)}
+    videos = {"v05", "v06", "v07", "v08"}
+    if (joint.get("confirmed_by_user") is not True or joint.get("participants") != 2
+            or joint.get("csv_sha256") != hashlib.sha256(data).hexdigest()
+            or set(reviews) != expected or {r["query_id"] for r in rows} != expected
+            or {r["video_id"] for r in rows} != videos or not videos.issubset(durations)
+            or any(r.get("author") != payload.get("exported_by") for r in reviews.values())):
+        raise ValueError("Khai báo duyệt chung không khớp bộ 48 câu pilot8 hoặc CSV đã thay đổi.")
+    result = validate(rows, reviews, {v: durations[v] for v in videos},
+                      expected_queries=48, joint_session=True)
+    result["review_mode"] = "joint_session"
+    return result
 
 
 def load_working(root: Path = ROOT) -> dict:
@@ -131,9 +159,8 @@ def main():
     parser.add_argument("--reviews", type=Path, help="JSON with a reviews object; mandatory for a ready development set")
     parser.add_argument("--allow-draft", action="store_true")
     args = parser.parse_args()
-    rows = read_csv(args.csv.read_text(encoding="utf-8-sig"))
-    reviews = json.loads(args.reviews.read_text(encoding="utf-8")).get("reviews", {}) if args.reviews else {}
-    result = validate(rows, reviews, metadata_durations())
+    payload = json.loads(args.reviews.read_text(encoding="utf-8-sig")) if args.reviews else {}
+    result = validate_export(args.csv, payload, metadata_durations())
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["ready_for_evaluation"] and not args.allow_draft:
         raise SystemExit(2)

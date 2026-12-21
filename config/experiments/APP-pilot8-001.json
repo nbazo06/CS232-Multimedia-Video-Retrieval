@@ -1,0 +1,62 @@
+{
+  "experiment_id": "APP-pilot8-001",
+  "event_date": "2026-12-20",
+  "status": "completed",
+  "title": "Run pilot8 demo on transferred Windows environment",
+  "problem": "E5 cache stat used unavailable original H drive. New media absent from working tree.",
+  "change": "Use existing E5 model resolver for cache and hybrid tests. Integrate 8 lectures in Small and Medium. Retrieval algorithms unchanged.",
+  "evaluation_scope": {
+    "reference_labels": null,
+    "integration_only": true,
+    "videos": 8,
+    "segments_per_variant": 1269,
+    "release": "150cff8",
+    "test_modules": [
+      "test_hybrid_retriever",
+      "test_demo_hybrid",
+      "test_evaluate",
+      "test_asr_wer"
+    ]
+  },
+  "metrics": {
+    "before": "FileNotFoundError in E5 index_context",
+    "after": "TF-IDF, E5 and RRF served on Medium",
+    "small_tests_passed": 21,
+    "test_seconds": 166.329,
+    "medium_media_probes": 5,
+    "media_pairs": 8,
+    "relevance_metrics": null
+  },
+  "decision": "Keep portable resolver and use Medium demo on localhost.",
+  "limitations": [
+    "Server checks and Streamlit AppTest only. No subjective playback, full legacy suite or official test evaluation."
+  ],
+  "snapshot_files": [
+    "results/demo/APP-pilot8-001/before.txt",
+    "results/demo/APP-pilot8-001/demo_backend_before.py",
+    "results/demo/APP-pilot8-001/media.json",
+    "results/demo/APP-pilot8-001/server_checks.json",
+    "results/demo/APP-pilot8-001/tests.log",
+    "results/demo/APP-pilot8-001/test_hybrid_retriever_before.py",
+    "src/demo_backend.py",
+    "src/app.py",
+    "tests/test_hybrid_retriever.py",
+    "src/hybrid_retriever.py",
+    "config/app_pilot.json",
+    "variants/asr-medium/config/app_pilot.json",
+    "config/hybrid_rrf.json",
+    "TIEN_DO_DO_AN.md",
+    "NHAT_KY_CAI_TIEN.md",
+    "data/pilots/metadata.csv"
+  ],
+  "reference_files": [
+    "data/pilots/videos/v01.mp4",
+    "data/pilots/videos/v02.mp4",
+    "data/pilots/videos/v03.mp4",
+    "data/pilots/videos/v04.mp4",
+    "data/pilots/videos/v05.mp4",
+    "data/pilots/videos/v06.mp4",
+    "data/pilots/videos/v07.mp4",
+    "data/pilots/videos/v08.mp4"
+  ]
+}

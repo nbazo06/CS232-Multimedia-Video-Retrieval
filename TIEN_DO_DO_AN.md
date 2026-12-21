@@ -1,8 +1,28 @@
 # Tiến độ đồ án tìm kiếm nội dung trong video bài giảng
 
-Cập nhật: 16/12/2026 (bản làm việc của Claude; bản gốc của nhóm ngày 12/12/2026). Nhóm: 2 thành viên.
+Cập nhật ngày 21/12/2026 · Nhóm 2 thành viên · [Hướng dẫn bàn giao](VIEC_CON_LAI.md)
 
-Mục tiêu: nhập truy vấn, tìm đoạn liên quan bằng lời nói và chữ trên slide, hiển thị bằng chứng và phát video tại thời điểm tương ứng. So sánh hai phương pháp: TF-IDF + cosine similarity và embedding Multilingual E5 + cosine similarity.
+Nhóm tìm kiếm đoạn bài giảng theo lời nói và chữ slide, so sánh TF-IDF, Multilingual E5 và phương pháp lai RRF. Demo hỗ trợ tìm tất cả bài hoặc lọc theo một bài.
+
+## Bàn giao 8 bài ngày 20/12/2026
+
+- [x] Đã tích hợp nhánh `claude/pilot8-rrf-handoff` đến tag `v2.0-pilot8-data` (150cff8) vào main cục bộ. Kho làm việc trên máy này là `D:\CS232\Do An`. Bản dự phòng ở `D:\CS232\Backup-20261220`. Mở thư mục làm việc trên D để sửa mã và dùng Git.
+- [x] Đủ 8 MP4 và 8 đường dẫn PDF theo metadata. Đã giữ cả tên cũ của PDF v01. FFprobe xác nhận 8 MP4 có hình và tiếng, thời lượng lệch dưới 0,001 giây so với metadata.
+- [x] Đã thiết lập Small và Medium, mỗi bản có 1.269 đoạn và hai chỉ mục. Bản demo Medium nằm tại `D:\CS232\CS232-asr-medium`, dùng chung môi trường Python và liên kết cứng tới video. Đây là bản sao riêng, cần đồng bộ mã khi thay đổi ứng dụng.
+- [x] Đã sửa cách tìm mô hình E5 trên máy khác. Có 21 kiểm thử qua trên Small và 5 lượt kiểm tra máy chủ Medium qua cả ba phương pháp, có lọc và không lọc bài. Xem [APP-pilot8-001](results/experiments/APP-pilot8-001/experiment.json).
+- [x] Đã xem 5 lượt demo Medium, 4/5 mốc khớp cấu hình dự kiến. Xem [APP-pilot8-002](results/experiments/APP-pilot8-002/experiment.json).
+- [x] Ngày 21/12, hai thành viên xác nhận cùng duyệt 48 câu v05–v08 trong một buổi. Đã lưu [CSV](data/pilots/queries_test.csv) và [nhật ký](data/pilots/queries_test_reviews.json) theo chế độ joint_session, giữ nguyên trạng thái chưa duyệt chéo độc lập. Có 58 khoảng đáp án, kiểm tra cấu trúc qua. Xem [QTEST-pilot8-001](results/experiments/QTEST-pilot8-001/experiment.json).
+- [x] Nhóm đã nghe chép 30 clip v03–v08. WER Small trên 40 clip là 24,83%. Đã ghi cách tạo tham chiếu ở mục 4.3. Xem [ASR-pilot8-WER-001](results/experiments/ASR-pilot8-WER-001/experiment.json).
+- [x] Đã đánh giá chính thức 4 lượt ngày 21/12. Medium + RRF dùng cả hai nguồn đạt Top 5 cho 38/48 câu trên 8 bài và 43/48 khi chọn đúng bài. Xem [báo cáo 48 câu](results/evaluation/RET-pilot8-TEST-001/BAO_CAO_DANH_GIA.md) và [RET-pilot8-TEST-001](results/experiments/RET-pilot8-TEST-001/experiment.json).
+- [x] Đã đối chiếu 7 câu, nguyên nhân còn là giả thuyết.
+- [ ] Hoàn thiện báo cáo, slide và video theo [tiến độ mới](PROJECT_PROGRESS.md).
+
+Khi cần mở lại demo Medium, chạy trong PowerShell và giữ cửa sổ đó mở.
+
+```powershell
+Set-Location -LiteralPath 'D:\CS232\CS232-asr-medium'
+& 'D:\CS232\Do An\.venv\Scripts\python.exe' -X utf8 -m streamlit run src/app.py --server.port 8501
+```
 
 ## Cách sử dụng checklist
 
@@ -14,7 +34,7 @@ Mục tiêu: nhập truy vấn, tìm đoạn liên quan bằng lời nói và ch
 - Một thư mục đã tồn tại chưa có nghĩa là bước xử lý tương ứng đã hoàn thành.
 - Mỗi lần cải tiến phải lưu baseline, cấu hình, kết quả trước/sau, quyết định và bằng chứng trong [NHAT_KY_CAI_TIEN.md](NHAT_KY_CAI_TIEN.md). Dùng ID thực nghiệm mới và giữ bản sao tại `results/experiments/`; không ghi đè hồ sơ cũ.
 
-## Trạng thái hiện tại
+## Lịch sử pilot 4 bài trước khi mở rộng
 
 | Hạng mục | Trạng thái được kiểm tra |
 | --- | --- |
@@ -302,8 +322,8 @@ Lệnh chạy tại thư mục gốc khi cần khởi động ứng dụng:
 ## 10. Sau pilot: dữ liệu chính và báo cáo
 
 - [ ] Kiểm kê kho dữ liệu lớn đã nêu; chỉ ghi sẵn sàng khi cặp PDF–video thực sự có và đọc được.
-- [x] Lập danh sách 6 bài mở rộng cùng khóa Thân Quang Khoát (v05–v10, có cả PDF và video) ở `data/expansion/candidates.json`; script `src/expand_corpus.py` thêm metadata, chạy pipeline và lập chỉ mục phiên bản mới. Chưa tải video.
-- [ ] Mở rộng lên 6–8 video trước, rồi quyết định xử lý toàn bộ 48 video dựa trên chất lượng và thời gian chạy.
+- [x] Đã chọn v05–v08 từ [danh sách nguồn](data/expansion/candidates.json) và tải đủ 4 cặp video và PDF bổ sung.
+- [x] Đã mở rộng lên 8 video. Việc xử lý cả kho 48 video sẽ được cân nhắc sau khi đánh giá.
 - [ ] Mở rộng bộ truy vấn có đáp án; mục tiêu tham khảo 80–100 câu cho 6–8 video, hoặc 120–150 câu nếu đánh giá cả kho 48 video.
 - [ ] Tách development/test theo nhóm nội dung và họ câu hỏi; các câu diễn đạt lại cùng ý nằm cùng tập. Giữ 20 câu pilot ở development.
 - [ ] Chọn tham số bằng development, chốt cấu hình trước khi chạy test cuối.
@@ -323,4 +343,4 @@ Lệnh chạy tại thư mục gốc khi cần khởi động ứng dụng:
 | 5 | Bổ sung ba video, 20 truy vấn có nhãn được kiểm tra |
 | 6 | Bảng sáu cấu hình, phân tích lỗi và lưu môi trường tái lập |
 
-Ưu tiên công việc tiếp theo: **bước 9 — chốt quy tắc đối chiếu thời gian trước khi xem kết quả, đánh giá hai phương pháp × ba nguồn trên phiên bản nhãn QDEV-pilot4-001, tách ảnh hưởng khoảng đáp án dài và nguồn bằng chứng. Bộ nhãn hợp lệ nhưng chưa có Success@5/MRR. Vẫn cần xác nhận phát/xem/nghe các video và nghe mẫu ASR bổ sung; kế hoạch cải thiện ASR v01 chưa chạy. Nếu thay ASR/OCR, tạo corpus mới và lập lại cả hai chỉ mục trên cùng phiên bản dữ liệu.**
+Nhóm đã duyệt chung 48 câu. Trước lượt đánh giá chính thức, lưu ý hai mốc lồng nhau ở test06 và khoảng rộng ở test30. Chạy từ kho Small theo bước 3 của [hướng dẫn](VIEC_CON_LAI.md), dùng cùng cặp nhãn đã chốt cho cả Small và Medium. Đã đo WER. Xem [tiến độ hiện tại](PROJECT_PROGRESS.md).

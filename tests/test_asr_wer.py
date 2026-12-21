@@ -23,8 +23,16 @@ class WerTests(unittest.TestCase):
 
     def test_repository_reference_files(self):
         result = score_files(sorted((ROOT / "results/asr").glob("v[0-9][0-9]_review.csv")))
-        self.assertEqual(result["totals"]["all"]["clips"], 10)  # v03/v04 have no listened reference yet
+        self.assertEqual(result["totals"]["all"]["clips"], 40)
+        for i in range(1, 9):
+            self.assertEqual(result["totals"][f"v{i:02}"]["clips"], 5)
+        self.assertEqual(len({r["review_id"] for r in result["per_clip"]}), 40)
         self.assertLess(result["totals"]["all"]["wer"], 0.5)
+
+    def test_original_reference_subset(self):
+        paths = [ROOT / "results/asr" / f"v{i:02}_review.csv" for i in (1, 2)]
+        total = score_files(paths)["totals"]["all"]
+        self.assertEqual((total["clips"], total["word_errors"], total["words"]), (10, 82, 614))
 
 
 if __name__ == "__main__":

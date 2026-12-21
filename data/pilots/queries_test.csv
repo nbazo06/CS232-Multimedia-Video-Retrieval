@@ -1,58 +1,59 @@
 ﻿query_id,query,video_id,start_seconds,end_seconds,query_type,evidence_source
-test01,K-means++,v05,3300,3470,keyword,both
-test02,Online K-means,v05,4367,4570,keyword,both
-test02,Online K-means,v05,4830,4900,keyword,both
-test03,Ảnh hưởng của outlier tới K-means,v05,2495,2730,keyword,both
-test04,Điều kiện hội tụ của K-means,v05,1262,1390,keyword,both
-test05,Learning rate trong online K-means,v05,4890,5050,keyword,both
-test06,Partition-based clustering và hierarchical clustering,v05,600,650,keyword,both
-test06,Partition-based clustering và hierarchical clustering,v05,825,860,keyword,both
-test07,Làm sao chọn các tâm cụm ban đầu cho tốt?,v05,3197,3470,paraphrase,both
-test08,Vì sao thuật toán này không tìm được các cụm có hình dạng cong?,v05,3660,3900,paraphrase,both
-test09,Học không giám sát giúp phát hiện xu hướng nhu cầu của người dùng trên mạng như thế nào?,v05,265,400,paraphrase,both
-test10,Cập nhật tâm cụm thế nào khi dữ liệu đến lần lượt từng điểm?,v05,4790,4900,paraphrase,both
-test11,Các bước chính để chia dữ liệu thành K nhóm,v05,923,1010,paraphrase,both
-test12,Thuật toán chia nhóm theo tâm có ưu điểm và hạn chế gì?,v05,3960,4260,paraphrase,both
-test13,K-nearest neighbors là gì,v06,1097,1180,keyword,both
-test14,KNN cho bài toán hồi quy,v06,1774,1810,keyword,both
-test15,Khoảng cách Manhattan và Euclid,v06,3178,3240,keyword,both
-test16,Hamming distance,v06,3236,3265,keyword,both
-test17,Attribute weighting trong KNN,v06,3560,3745,keyword,both
-test18,1-NN Bayes optimal,v06,1413,1460,keyword,both
-test18,1-NN Bayes optimal,v06,2375,2450,keyword,both
-test19,Tại sao phải đưa các thuộc tính về cùng thang đo trước khi tính khoảng cách?,v06,3307,3545,paraphrase,both
-test20,Điểm ở gần nên có ảnh hưởng lớn hơn điểm ở xa khi dự đoán như thế nào?,v06,3777,3990,paraphrase,both
-test21,Nên lấy bao nhiêu điểm lân cận là đủ?,v06,2470,2600,paraphrase,both
-test22,Phương pháp học không cần huấn luyện trước có điểm mạnh và điểm yếu gì?,v06,4000,4125,paraphrase,both
-test23,Điểm mới được gán vào lớp nào khi xét một hoặc ba điểm gần nhất?,v06,1557,1655,paraphrase,both
-test24,Hai yếu tố quan trọng nhất khi dự đoán dựa trên các mẫu tương tự là gì?,v06,1370,1400,paraphrase,both
-test25,Thuật toán ID3,v07,1151,1360,keyword,both
-test26,Entropy,v07,2069,2270,keyword,both
-test27,Information gain,v07,2565,2850,keyword,both
-test28,Information gain của thuộc tính Wind,v07,2899,3040,keyword,both
-test29,"Nút trong, nhánh và nút lá của cây quyết định",v07,628,750,keyword,both
-test30,Phát triển nhánh Sunny trong ví dụ ID3,v07,3406,3525,keyword,both
-test31,Cây quyết định có thể viết lại thành các luật if-then như thế nào?,v07,1010,1136,paraphrase,both
-test32,Entropy có thể lớn hơn 1 khi có nhiều hơn hai lớp không?,v07,4800,4965,paraphrase,speech
-test33,Nên chọn thuộc tính nào ở nút gốc trong ví dụ quyết định có đi chơi tennis hay không?,v07,3290,3390,paraphrase,both
-test34,Đoán xem một người có xem tiếp chương trình tivi hay không bằng kinh nghiệm quá khứ,v07,115,285,paraphrase,both
-test35,Vì sao tiêu chí chọn thuộc tính lại ưu tiên thuộc tính có nhiều giá trị khác nhau?,v07,4416,4445,paraphrase,speech
-test35,Vì sao tiêu chí chọn thuộc tính lại ưu tiên thuộc tính có nhiều giá trị khác nhau?,v07,4700,4775,paraphrase,speech
-test36,Thuật toán học cây tìm kiếm giả thuyết theo chiến lược nào và có quay lui không?,v07,3730,3835,paraphrase,both
-test37,Support Vector Machines,v08,0,100,keyword,both
-test37,Support Vector Machines,v08,255,325,keyword,both
-test38,Siêu phẳng có lề lớn nhất,v08,668,870,keyword,both
-test39,Điều kiện Karush-Kuhn-Tucker,v08,2460,2670,keyword,both
-test40,Hàm Lagrange cho bài toán tối ưu có ràng buộc,v08,2070,2150,keyword,both
-test40,Hàm Lagrange cho bài toán tối ưu có ràng buộc,v08,2280,2325,keyword,both
-test41,Siêu phẳng tách với vector trọng số w và bias b,v08,487,640,keyword,both
-test42,Support vectors,v08,2759,2785,keyword,both
-test42,Support vectors,v08,3901,3955,keyword,both
-test43,Làm sao tách hai lớp khi dữ liệu không thể chia bằng một đường thẳng?,v08,150,237,paraphrase,both
-test43,Làm sao tách hai lớp khi dữ liệu không thể chia bằng một đường thẳng?,v08,4588,4650,paraphrase,both
-test44,Khoảng cách giữa hai mặt biên được tính như thế nào?,v08,1161,1295,paraphrase,both
-test45,Bài toán đối ngẫu được suy ra từ hàm Lagrange ra sao?,v08,3509,3690,paraphrase,both
-test46,"Vì sao hai mặt lề được đặt bằng 1 và -1, thay bằng số khác có được không?",v08,1373,1532,paraphrase,speech
-test47,Vì sao huấn luyện mô hình này luôn tìm được nghiệm tối ưu toàn cục?,v08,1787,1874,paraphrase,both
-test47,Vì sao huấn luyện mô hình này luôn tìm được nghiệm tối ưu toàn cục?,v08,2847,2890,paraphrase,both
-test48,"Khi phân loại điểm mới, mô hình chỉ cần dùng những điểm dữ liệu nào?",v08,4036,4255,paraphrase,both
+test01,"K-means++",v05,3300,3657,keyword,both
+test02,"Online K-means",v05,4367,4570,keyword,both
+test02,"Online K-means",v05,4770,5100,keyword,both
+test02,"Online K-means",v05,5538,5660,keyword,both
+test03,"Ảnh hưởng của outlier tới K-means",v05,2494,2720,keyword,both
+test04,"Điều kiện hội tụ của K-means",v05,1262,1748,keyword,both
+test05,"Learning rate trong online K-means",v05,4890,5100,keyword,both
+test06,"Partition-based clustering và hierarchical clustering",v05,600,922,keyword,both
+test06,"Partition-based clustering và hierarchical clustering",v05,825,860,keyword,both
+test07,"Làm sao chọn các tâm cụm ban đầu cho tốt?",v05,3197,3656,paraphrase,both
+test08,"Vì sao thuật toán này không tìm được các cụm có hình dạng cong?",v05,3660,3960,paraphrase,both
+test09,"Học không giám sát giúp phát hiện xu hướng nhu cầu của người dùng trên mạng như thế nào?",v05,265,320,paraphrase,both
+test10,"Cập nhật tâm cụm thế nào khi dữ liệu đến lần lượt từng điểm?",v05,4830,4920,paraphrase,both
+test11,"Các bước chính để chia dữ liệu thành K nhóm",v05,923,1010,paraphrase,both
+test12,"Thuật toán chia nhóm theo tâm có ưu điểm và hạn chế gì?",v05,3960,4365,paraphrase,both
+test13,"K-nearest neighbors là gì",v06,1102,1290,keyword,both
+test14,"KNN cho bài toán hồi quy",v06,1780,1825,keyword,both
+test15,"Khoảng cách Manhattan và Euclid",v06,3210,3240,keyword,both
+test16,"Hamming distance",v06,3173,3210,keyword,both
+test17,"Attribute weighting trong KNN",v06,3560,3998,keyword,both
+test18,"1-NN Bayes optimal",v06,1413,1549,keyword,both
+test18,"1-NN Bayes optimal",v06,2375,2605,keyword,both
+test19,"Tại sao phải đưa các thuộc tính về cùng thang đo trước khi tính khoảng cách?",v06,3307,3560,paraphrase,both
+test20,"Điểm ở gần nên có ảnh hưởng lớn hơn điểm ở xa khi dự đoán như thế nào?",v06,3777,3900,paraphrase,both
+test21,"Nên lấy bao nhiêu điểm lân cận là đủ?",v06,2470,2602,paraphrase,both
+test22,"Phương pháp học không cần huấn luyện trước có điểm mạnh và điểm yếu gì?",v06,4000,4674,paraphrase,both
+test23,"Điểm mới được gán vào lớp nào khi xét một hoặc ba điểm gần nhất?",v06,1557,1660,paraphrase,both
+test24,"Hai yếu tố quan trọng nhất khi dự đoán dựa trên các mẫu tương tự là gì?",v06,1370,1550,paraphrase,both
+test25,"Thuật toán ID3",v07,1151,1805,keyword,both
+test26,"Entropy",v07,2069,2563,keyword,both
+test27,"Information gain",v07,2565,3275,keyword,both
+test28,"Information gain của thuộc tính Wind",v07,2899,3090,keyword,both
+test29,"Nút trong, nhánh và nút lá của cây quyết định",v07,628,995,keyword,both
+test30,"Phát triển nhánh Sunny trong ví dụ ID3",v07,3406,4790,keyword,both
+test31,"Cây quyết định có thể viết lại thành các luật if-then như thế nào?",v07,1010,1136,paraphrase,both
+test32,"Entropy có thể lớn hơn 1 khi có nhiều hơn hai lớp không?",v07,4800,4965,paraphrase,speech
+test33,"Nên chọn thuộc tính nào ở nút gốc trong ví dụ quyết định có đi chơi tennis hay không?",v07,3290,3645,paraphrase,both
+test34,"Đoán xem một người có xem tiếp chương trình tivi hay không bằng kinh nghiệm quá khứ",v07,115,285,paraphrase,both
+test35,"Vì sao tiêu chí chọn thuộc tính lại ưu tiên thuộc tính có nhiều giá trị khác nhau?",v07,4416,4445,paraphrase,speech
+test35,"Vì sao tiêu chí chọn thuộc tính lại ưu tiên thuộc tính có nhiều giá trị khác nhau?",v07,4700,4775,paraphrase,speech
+test36,"Thuật toán học cây tìm kiếm giả thuyết theo chiến lược nào và có quay lui không?",v07,3730,4172,paraphrase,both
+test37,"Support Vector Machines",v08,0,328,keyword,both
+test37,"Support Vector Machines",v08,328,600,keyword,both
+test38,"Siêu phẳng có lề lớn nhất",v08,668,870,keyword,both
+test39,"Điều kiện Karush-Kuhn-Tucker",v08,2460,2670,keyword,both
+test40,"Hàm Lagrange cho bài toán tối ưu có ràng buộc",v08,2070,2150,keyword,both
+test40,"Hàm Lagrange cho bài toán tối ưu có ràng buộc",v08,2280,2400,keyword,both
+test41,"Siêu phẳng tách với vector trọng số w và bias b",v08,487,730,keyword,both
+test42,"Support vectors",v08,2759,2787,keyword,both
+test42,"Support vectors",v08,3901,3980,keyword,both
+test43,"Làm sao tách hai lớp khi dữ liệu không thể chia bằng một đường thẳng?",v08,150,237,paraphrase,both
+test43,"Làm sao tách hai lớp khi dữ liệu không thể chia bằng một đường thẳng?",v08,4588,4650,paraphrase,both
+test44,"Khoảng cách giữa hai mặt biên được tính như thế nào?",v08,1161,1295,paraphrase,both
+test45,"Bài toán đối ngẫu được suy ra từ hàm Lagrange ra sao?",v08,3509,3850,paraphrase,both
+test46,"Vì sao hai mặt lề được đặt bằng 1 và -1, thay bằng số khác có được không?",v08,1373,1650,paraphrase,speech
+test47,"Vì sao huấn luyện mô hình này luôn tìm được nghiệm tối ưu toàn cục?",v08,1787,1937,paraphrase,both
+test47,"Vì sao huấn luyện mô hình này luôn tìm được nghiệm tối ưu toàn cục?",v08,2847,2910,paraphrase,both
+test48,"Khi phân loại điểm mới, mô hình chỉ cần dùng những điểm dữ liệu nào?",v08,4036,4375,paraphrase,both

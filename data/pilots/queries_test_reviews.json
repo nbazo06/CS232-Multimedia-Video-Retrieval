@@ -1,0 +1,495 @@
+{
+  "exported_by": "Poc",
+  "exported_at": "2026-12-21T11:50:18.351Z",
+  "reviews": {
+    "test01": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test02": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test03": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test04": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test05": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test06": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test07": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test08": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test09": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test10": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test11": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test12": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test13": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test14": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test15": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test16": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test17": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test18": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test19": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test20": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test21": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test22": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test23": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test24": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test25": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test26": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test27": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test28": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test29": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test30": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test31": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test32": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test33": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test34": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test35": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test36": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test37": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test38": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test39": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test40": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test41": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test42": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test43": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test44": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test45": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test46": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test47": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    },
+    "test48": {
+      "author": "Poc",
+      "reviewer": "",
+      "human_question_confirmed": true,
+      "source_video_verified": true,
+      "cross_reviewed": false,
+      "drafted_by": "Claude",
+      "note": "",
+      "dropped": false
+    }
+  },
+  "schema_version": 2,
+  "review_mode": "joint_session",
+  "joint_review": {
+    "participants": 2,
+    "confirmed_by_user": true,
+    "date": "2026-12-21",
+    "basis": "User reported reviewing together in person. No separate cross-review round.",
+    "csv_sha256": "79c9880499a8a48dbd5e6254aa781fd466e2ee82ecb5e885d3ff97e3d0a5e442"
+  }
+}

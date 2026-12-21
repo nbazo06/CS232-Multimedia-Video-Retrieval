@@ -1,0 +1,245 @@
+{
+  "scope": "lecture",
+  "rrf_config": {
+    "schema_version": 1,
+    "method": "reciprocal_rank_fusion",
+    "components": [
+      "tfidf",
+      "e5"
+    ],
+    "k": 60,
+    "locked_on": "2026-12-16",
+    "locked_before_results": true,
+    "source": "Cormack, Clarke & Buettcher (SIGIR 2009), Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods. k = 60 is the paper's value.",
+    "rule": "k is not tuned on dev or test. Test is run once, after the team has reviewed the test labels.",
+    "per_modality": "speech and slide are fused separately; 'both' fuses each method's own 0.5/0.5 'both' ranking. De-duplication and score floor follow the shared retrieval policy."
+  },
+  "rrf_config_sha256": "dcd62bbf6734b9dca7d8ad4e5bfc641c4955e09fe8caa53882f3234eeda1f2d4",
+  "comparisons": [
+    {
+      "mode": "speech",
+      "pair": "rrf-tfidf",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": 0.0418,
+        "ci": [
+          -0.0479,
+          0.1349
+        ],
+        "first_better": 18,
+        "second_better": 8,
+        "ties": 22
+      },
+      "success@5": {
+        "mean_difference": 0.0417,
+        "ci": [
+          -0.0833,
+          0.1667
+        ],
+        "first_better": 6,
+        "second_better": 4,
+        "ties": 38
+      }
+    },
+    {
+      "mode": "speech",
+      "pair": "rrf-e5",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": -0.0088,
+        "ci": [
+          -0.0878,
+          0.0672
+        ],
+        "first_better": 11,
+        "second_better": 11,
+        "ties": 26
+      },
+      "success@5": {
+        "mean_difference": 0.0208,
+        "ci": [
+          -0.0625,
+          0.125
+        ],
+        "first_better": 3,
+        "second_better": 2,
+        "ties": 43
+      }
+    },
+    {
+      "mode": "speech",
+      "pair": "e5-tfidf",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": 0.0506,
+        "ci": [
+          -0.071,
+          0.1706
+        ],
+        "first_better": 17,
+        "second_better": 13,
+        "ties": 18
+      },
+      "success@5": {
+        "mean_difference": 0.0208,
+        "ci": [
+          -0.125,
+          0.1667
+        ],
+        "first_better": 7,
+        "second_better": 6,
+        "ties": 35
+      }
+    },
+    {
+      "mode": "slide",
+      "pair": "rrf-tfidf",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": 0.1748,
+        "ci": [
+          0.0974,
+          0.262
+        ],
+        "first_better": 20,
+        "second_better": 2,
+        "ties": 26
+      },
+      "success@5": {
+        "mean_difference": 0.2292,
+        "ci": [
+          0.125,
+          0.3542
+        ],
+        "first_better": 11,
+        "second_better": 0,
+        "ties": 37
+      }
+    },
+    {
+      "mode": "slide",
+      "pair": "rrf-e5",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": -0.0247,
+        "ci": [
+          -0.1014,
+          0.0497
+        ],
+        "first_better": 5,
+        "second_better": 7,
+        "ties": 36
+      },
+      "success@5": {
+        "mean_difference": -0.0208,
+        "ci": [
+          -0.0833,
+          0.0417
+        ],
+        "first_better": 1,
+        "second_better": 2,
+        "ties": 45
+      }
+    },
+    {
+      "mode": "slide",
+      "pair": "e5-tfidf",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": 0.1995,
+        "ci": [
+          0.092,
+          0.3083
+        ],
+        "first_better": 22,
+        "second_better": 6,
+        "ties": 20
+      },
+      "success@5": {
+        "mean_difference": 0.25,
+        "ci": [
+          0.125,
+          0.3958
+        ],
+        "first_better": 13,
+        "second_better": 1,
+        "ties": 34
+      }
+    },
+    {
+      "mode": "both",
+      "pair": "rrf-tfidf",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": 0.0774,
+        "ci": [
+          -0.003,
+          0.1651
+        ],
+        "first_better": 17,
+        "second_better": 6,
+        "ties": 25
+      },
+      "success@5": {
+        "mean_difference": 0.0625,
+        "ci": [
+          -0.0208,
+          0.1667
+        ],
+        "first_better": 4,
+        "second_better": 1,
+        "ties": 43
+      }
+    },
+    {
+      "mode": "both",
+      "pair": "rrf-e5",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": 0.0259,
+        "ci": [
+          -0.0771,
+          0.1224
+        ],
+        "first_better": 18,
+        "second_better": 7,
+        "ties": 23
+      },
+      "success@5": {
+        "mean_difference": 0.0833,
+        "ci": [
+          -0.0208,
+          0.188
+        ],
+        "first_better": 6,
+        "second_better": 2,
+        "ties": 40
+      }
+    },
+    {
+      "mode": "both",
+      "pair": "e5-tfidf",
+      "queries": 48,
+      "rr@10": {
+        "mean_difference": 0.0515,
+        "ci": [
+          -0.0785,
+          0.1841
+        ],
+        "first_better": 17,
+        "second_better": 18,
+        "ties": 13
+      },
+      "success@5": {
+        "mean_difference": -0.0208,
+        "ci": [
+          -0.1667,
+          0.1042
+        ],
+        "first_better": 5,
+        "second_better": 6,
+        "ties": 37
+      }
+    }
+  ]
+}

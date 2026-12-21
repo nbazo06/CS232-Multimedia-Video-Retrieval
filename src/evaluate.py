@@ -22,7 +22,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from query_annotations import read_csv, validate  # noqa: E402
+from query_annotations import read_csv, validate_export  # noqa: E402
 
 METHODS = ("tfidf", "e5")
 MODES = ("speech", "slide", "both")
@@ -295,6 +295,8 @@ def report_markdown(summary: dict, metrics: list[dict], comparisons: list[dict],
              f"Bộ câu hỏi: `{summary['queries_csv']}` ({summary['query_count']} câu). "
              f"Quy tắc đúng: cùng video và phần giao ≥ {protocol['relevance']['threshold']:.0%} khoảng ngắn hơn "
              f"(đoạn hoặc đáp án). Lấy top {protocol['top_k_retrieve']}, có lọc trùng như demo.", ""]
+    if summary.get("review_mode") == "joint_session":
+        lines += ["Hai thành viên cùng duyệt bản nháp do Claude soạn trong một buổi. Không có vòng kiểm tra chéo độc lập.", ""]
     if summary.get("unreviewed_labels"):
         lines += ["**Cảnh báo: nhãn chưa được nhóm xác nhận đủ. Kết quả chỉ dùng để thử.**", ""]
     for subset, title in (("all", "Toàn bộ câu hỏi"), ("short_answer", f"Chỉ câu có đáp án ≤ {protocol['long_answer_seconds']} giây"),
@@ -372,11 +374,11 @@ def main(argv=None, *, retriever_factory=default_retrievers) -> Path:
     queries, answers = load_answers(args.queries)
     with args.metadata.open(encoding="utf-8-sig", newline="") as stream:
         durations = {row["video_id"]: float(row["duration_seconds"]) for row in csv.DictReader(stream)}
-    reviews = json.loads(args.reviews.read_text(encoding="utf-8")).get("reviews", {}) if args.reviews and args.reviews.exists() else {}
+    payload = json.loads(args.reviews.read_text(encoding="utf-8-sig")) if args.reviews and args.reviews.exists() else {}
     rows = read_csv(args.queries.read_text(encoding="utf-8-sig"))
     # A test set covers only some lectures: require questions just for the videos it names.
     durations = {video_id: value for video_id, value in durations.items() if video_id in {row["video_id"] for row in rows}}
-    readiness = validate(rows, reviews, durations, expected_queries=len(queries))
+    readiness = validate_export(args.queries, payload, durations, expected_queries=len(queries))
     if not readiness["ready_for_evaluation"] and not args.allow_unreviewed:
         parser.error("Labels are not ready: " + json.dumps(readiness["issues"][:5], ensure_ascii=False))
 
@@ -392,6 +394,7 @@ def main(argv=None, *, retriever_factory=default_retrievers) -> Path:
         "queries_csv": str(args.queries.relative_to(ROOT) if args.queries.is_relative_to(ROOT) else args.queries),
         "queries_sha256": sha256(args.queries), "query_count": len(queries), "project_root": str(args.root),
         "unreviewed_labels": not readiness["ready_for_evaluation"],
+        "review_mode": readiness.get("review_mode", "cross_review" if readiness["ready_for_evaluation"] else "unreviewed"),
         "protocol": protocol, "protocol_sha256": sha256(args.protocol),
         "indexes": {method: {"index_id": retriever.metadata.get("index_id"), "documents": len(retriever.records)}
                     for method, retriever in retrievers.items()},

@@ -77,7 +77,8 @@ def index_context(index_path: str, *, root: Path = ROOT) -> dict:
         corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
         paths += [project_path(item["path"], root=root) for item in corpus["sources"].values()]
     if "model_identity" in metadata:
-        model_path = Path(metadata["model_path"])
+        from hybrid_retriever import e5_model_dir
+        model_path = e5_model_dir(folder)
         paths += [model_path / name for name in metadata["model_identity"]["files_sha256"]]
     return {"folder": str(folder), "metadata": metadata,
             "signature": tuple(file_stamp(path) for path in dict.fromkeys(paths))}

@@ -1,5 +1,7 @@
 # Việc còn lại của đồ án (bàn giao, 18/12/2026)
 
+**Cập nhật 21/12/2026.** Nhóm đã hoàn thành bước 1–2 bằng một buổi duyệt chung. CSV và nhật ký đã được lưu trong kho chính. Bỏ qua phần đổi file và gộp nhãn bên dưới để tránh ghi đè. Bước 3 đã chạy xong cho cả hai bản. Xem [báo cáo 48 câu](results/evaluation/RET-pilot8-TEST-001/BAO_CAO_DANH_GIA.md) và tiếp tục bước 6. Không chạy lại các lệnh đánh giá. Trong báo cáo, ghi rõ câu do Claude soạn và hai thành viên cùng duyệt, không có vòng kiểm tra chéo độc lập.
+
 File này dành cho bạn nhận phần việc còn lại. Nhánh `claude/pilot8-rrf-handoff` có toàn bộ phần Claude đã làm sau bản `v1.0-pilot` của Poc. Đọc phần 1 để biết hiện trạng, làm phần 2 một lần để máy chạy được, rồi làm phần 3 theo thứ tự.
 
 ## 1. Hiện trạng
@@ -9,12 +11,12 @@ File này dành cho bạn nhận phần việc còn lại. Nhánh `claude/pilot8
 | Mở rộng từ 4 lên 8 bài giảng (thêm v05–v08: K-means, láng giềng, cây quyết định, SVM) | xong | `data/pilots/metadata.csv`, `src/expand_corpus.py` |
 | ASR Whisper medium chạy trên GPU cho 8 bài; large-v3 cho v05–v08, chỉ dùng để soạn nhãn | xong | `NHAT_KY_CAI_TIEN.md` (ASR-v01-003..005) |
 | Hai bộ chỉ mục 8 bài: bản small (thư mục repo) và bản medium (thư mục anh em `CS232-asr-medium`) | xong | phần 2 |
-| Tập test: 48 câu, 4 bài (v05–v08) | **nháp của Claude, chưa duyệt** | `data/pilots/queries_test.csv`, `data/pilots/queries_test_draft.json` |
+| Tập test: 48 câu, 4 bài (v05–v08) | **hai thành viên đã cùng duyệt** | `data/pilots/queries_test.csv`, `data/pilots/queries_test_reviews.json` |
 | Xếp hạng lai TF-IDF + E5 (RRF, k = 60 chốt trước) và lọc theo bài trong demo | xong, mới đo trên dev | `src/hybrid_retriever.py`, `RET-pilot8-RRF-001` trong nhật ký |
 | Đánh giá trên dev (20 câu) | xong | `results/evaluation/EVAL-pilot8-*-dev*` |
-| Đánh giá trên test | **chưa chạy chính thức** (bản `testdraft` chỉ là chạy thử trên nhãn nháp) | phần 3, bước 3 |
-| Đo WER cho v03–v08 | **chờ 30 đoạn nghe chép** | phần 3, bước 4 |
-| Kiểm tra demo trên trình duyệt (bước 7) | **chưa làm** | phần 3, bước 5 |
+| Đánh giá trên test | **hoàn thành 4 lượt**, xem [báo cáo 48 câu](results/evaluation/RET-pilot8-TEST-001/BAO_CAO_DANH_GIA.md) | phần 3, bước 3 |
+| Đo WER cho v03–v08 | **đã đo Small trên 40 đoạn, WER 24,83%** | phần 3, bước 4 |
+| Kiểm tra demo trên trình duyệt (bước 7) | **đã xem 5 lượt**, xem mục 6.1 của báo cáo | phần 3, bước 5 |
 | Báo cáo | bản nháp mới có số liệu 4 bài | `BAO_CAO_DO_AN_NHAP.md` |
 | Slide và video demo | chưa làm | |
 
@@ -80,7 +82,7 @@ Quy tắc trong `src/query_annotations.py`: mỗi câu phải có **người duy
 - Script chỉ báo "Sẵn sàng chạy test: True" khi đủ điều kiện.
 - Kết quả ghi vào `data/pilots/queries_test.csv` và `data/pilots/queries_test_reviews.json`.
 
-### Bước 3. Chạy test đúng một lần
+### Bước 3. Đã hoàn thành ngày 21/12/2026, lưu lệnh để đối chiếu
 
 Chạy từ thư mục repo, tức bản small:
 
@@ -97,7 +99,9 @@ python src/evaluate_hybrid.py --scope lecture --eval-id EVAL-pilot8-medium-test-
 - Mỗi thư mục kết quả có `BAO_CAO_DANH_GIA.md`, gồm bảng số, so sánh cặp có khoảng tin cậy và danh sách câu trượt. Riêng `pilot_errors.csv` có cột `loai_loi_nguoi_xac_nhan` để người điền loại lỗi phục vụ phần phân tích lỗi.
 - Ghi hồ sơ: viết một file JSON theo mẫu `config/experiments/RET-pilot8-RRF-001.json`, chạy `python src/record_experiment.py --spec <file>`, rồi thêm một mục vào `NHAT_KY_CAI_TIEN.md`. Đây là quy định trong `AGENTS.md`.
 
-### Bước 4. WER cho v03–v08
+### Bước 4. Đã hoàn thành, không nhập lại CSV
+
+Nhóm thực tế dùng một file chung cho 30 đoạn. Các lệnh dưới đây minh họa trường hợp xuất hai file riêng.
 
 1. Nhận `nghe_chep_*.csv` từ trang nghe chép. Hai bạn phải gõ mà không xem chữ máy, không xem phụ đề.
 2. `python src/build_listening_review.py --import nghe_chep_A.csv nghe_chep_B.csv`

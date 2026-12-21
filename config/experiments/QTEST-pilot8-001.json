@@ -1,0 +1,64 @@
+{
+  "experiment_id": "QTEST-pilot8-001",
+  "event_date": "2026-12-21",
+  "status": "completed",
+  "title": "Joint review of pilot8 test annotations",
+  "problem": "One export from two students reviewing together. Original workflow assumed an independent second pass.",
+  "change": "Keep the original flags, validate the explicit joint-session declaration and CSV checksum, report review method in evaluations.",
+  "evaluation_scope": {
+    "dataset": "test01-test48, v05-v08",
+    "references": "Claude draft, joint student review, one export by Poc",
+    "configuration": "Unchanged scoring, indexes and models. No test run."
+  },
+  "metrics": {
+    "before": "draft without team confirmations",
+    "after": {
+      "ready_for_evaluation": true,
+      "query_count": 48,
+      "answer_interval_rows": 58,
+      "query_types": {
+        "keyword": 24,
+        "paraphrase": 24
+      },
+      "answer_rows_by_video": {
+        "v05": 15,
+        "v06": 13,
+        "v07": 13,
+        "v08": 17
+      },
+      "issues": [],
+      "note": "Readiness checks schema and recorded human confirmations, not factual relevance. Independent intervals can span any number of seconds and multiple videos; they are not snapped to retrieval windows.",
+      "review_mode": "joint_session"
+    },
+    "intervals_over_300s": 18,
+    "queries_with_changed_times": 39,
+    "independent_cross_reviews": 0,
+    "tests_passed": 19,
+    "test_seconds": 3.078,
+    "negative_checks": 5
+  },
+  "decision": "Use jointly reviewed labels from the primary root for both ASR variants. Preserve broad intervals as supplied.",
+  "limitations": [
+    "Shared review, no independent second pass. No semantic verification by script. Draft labels previously used in exploratory runs.",
+    "Nested test06 intervals and broad test30 interval. Official evaluation not run."
+  ],
+  "snapshot_files": [
+    "results/query_annotation/QTEST-pilot8-001/evaluate.py",
+    "results/query_annotation/QTEST-pilot8-001/joint.json",
+    "results/query_annotation/QTEST-pilot8-001/queries_test.csv",
+    "results/query_annotation/QTEST-pilot8-001/queries_test_Poc.csv",
+    "results/query_annotation/QTEST-pilot8-001/queries_test_reviews_Poc.json",
+    "results/query_annotation/QTEST-pilot8-001/query_annotations.py",
+    "results/query_annotation/QTEST-pilot8-001/validation.json",
+    "data/pilots/queries_test.csv",
+    "data/pilots/queries_test_reviews.json",
+    "data/pilots/metadata.csv",
+    "src/query_annotations.py",
+    "src/evaluate.py",
+    "config/eval_pilot.json",
+    "config/hybrid_rrf.json",
+    "TIEN_DO_DO_AN.md",
+    "NHAT_KY_CAI_TIEN.md",
+    "VIEC_CON_LAI.md"
+  ]
+}

@@ -1,5 +1,41 @@
 # Nhật ký cải tiến đồ án tìm kiếm nội dung trong video bài giảng
 
+## APP-pilot8-002 · Kiểm tra demo Medium và 7 câu trượt ngày 21/12/2026
+
+Nhóm chấm mốc phát và phát lại đạt cả 5 lượt, nội dung đạt 3/5. Cả 5 lượt dùng hai nguồn. Mốc tính bằng phút và giây.
+
+| Lượt | Phương pháp và phạm vi | Câu hỏi | Dự kiến | Nhóm ghi | Nội dung | Ghi chú của nhóm |
+|---|---|---|---|---|---|---|
+| 1 | TF-IDF · Tất cả bài giảng | Ảnh hưởng của outlier tới K-means | v05 44:38 | v05 44:38 | Chưa đạt | sai đoạn, đúng phải là từ 41:38 |
+| 2 | Lai TF-IDF + E5 (RRF) · Tất cả bài giảng | Điểm ở gần nên có ảnh hưởng lớn hơn điểm ở xa khi dự đoán như thế nào? | v06 64:38 | v06 64:38 | Đạt | chưa rõ |
+| 3 | Multilingual E5 · Tất cả bài giảng | Information gain | v07 45:58 | v07 45:58 | Đạt | chưa rõ |
+| 4 | Multilingual E5 · v08 | Khoảng cách giữa hai mặt biên được tính như thế nào? | v08 20:58 | v08 20:58 | Đạt | chưa rõ |
+| 5 | Lai TF-IDF + E5 (RRF) · v05 | Vì sao thuật toán này không tìm được các cụm có hình dạng cong? | v05 61:38 | v05 24:38 | Chưa đạt | sai bài, đúng phải từ 61:00 |
+
+Lượt 1 nằm trong đáp án rộng nhưng thiếu phần giải thích người học cần. 4/5 mốc khớp với cấu hình ghi trên phiếu. Lượt 5 ghi v05 24:38. AppTest kiểm tra lại lượt 4 rồi lượt 5 với RRF và E5 trên v05, lần lượt trả về 20:58, 61:38 và 24:38. Không thể suy ra thao tác gốc từ kết quả tái hiện. Đối chiếu 7 câu trượt với hai nguồn và hai phạm vi ở [mục 6](BAO_CAO_DO_AN_NHAP.md). Cả 7 nguyên nhân chưa được nhóm xác nhận. Không thay đổi mã tìm kiếm, nhãn hoặc chỉ mục. Không đo thời gian. Hồ sơ [APP-pilot8-002](results/experiments/APP-pilot8-002/experiment.json).
+
+## ASR-pilot8-WER-001 · Đo WER ngày 21/12/2026
+
+Bổ sung 30 bản chép chung cho v03–v08, trước đó có 10 đoạn v01–v02. Đối chiếu văn bản Small nhận dạng toàn bài trích theo mốc với bản tham chiếu. Mỗi bài có 5 đoạn 20 giây. Tách theo khoảng trắng, giữ dấu tiếng Việt. Kết quả cũ là 82/614 (13,36%), nhóm mới là 418/1.400 (29,86%), gộp là 500/2.014 (24,83%), CER gộp 19,86%. Mẫu cũ được sửa từ chữ ASR, mẫu mới chép khi ẩn chữ. Không suy diễn thay đổi chất lượng từ hai nhóm khác nhau. Không so với thí nghiệm nhận dạng lại từng clip.
+
+Đã đưa vào mục 4.3. Giữ nguyên đầu ra mô hình và chỉ mục. Chưa đo Medium trên cùng 40 đoạn. Kiểm thử cũ kỳ vọng 10 đoạn, đã giữ kiểm tra riêng cho nhóm này và kiểm tra đủ 40 đoạn. 5 kiểm thử qua trong 0,503 giây. Không đo thời gian suy luận. Xem [ASR-pilot8-WER-001](results/experiments/ASR-pilot8-WER-001/experiment.json).
+
+## RET-pilot8-TEST-001 · Đánh giá chính thức ngày 21/12/2026
+
+Mục tiêu là kiểm tra RRF so với TF-IDF và E5 trên cùng nhãn đã duyệt. Bốn lượt độc lập theo cấu hình Small hoặc Medium, toàn bộ 8 bài hoặc chỉ bài chứa đáp án. Mỗi lượt dùng 1.269 đoạn, 48 câu QTEST-pilot8-001, ba phương pháp và ba nguồn. Không chỉnh tham số theo tập test. Giữ k = 60, trọng số lời nói và slide bằng nhau, ngưỡng giao 50% khoảng ngắn hơn. Mỗi lượt chạy một lần, đo độ trễ ba lần trên mỗi câu sau khi làm nóng.
+
+Khi tìm toàn kho với hai nguồn, Top 5 theo thứ tự TF-IDF, E5, RRF là 30, 31, 34 câu trên Small và 34, 33, 38 câu trên Medium. RRF Medium đạt 22/48 ở Top 1, MRR@10 bằng 0,5867 và độ trễ trung vị 47,9 ms. Khi biết đúng bài, Top 5 của RRF Medium đạt 43/48. Khuyến nghị dùng RRF Medium để minh họa tìm toàn kho, giữ các cấu hình đối chứng. Khoảng tin cậy 95% của chênh lệch Top 5 trên Medium toàn kho với từng đối chứng đều chứa 0. Bản nháp đã từng được chạy thử, nhãn được duyệt chung và có 18 khoảng dài hơn 5 phút. Không so trực tiếp với điểm trên nhãn nháp.
+
+Xem [báo cáo 48 câu](results/evaluation/RET-pilot8-TEST-001/BAO_CAO_DANH_GIA.md) và hồ sơ [RET-pilot8-TEST-001](results/experiments/RET-pilot8-TEST-001/experiment.json). Chưa xác nhận nguyên nhân lỗi thủ công.
+
+## QTEST-pilot8-001 · Duyệt chung tập test ngày 21/12/2026
+
+Hai thành viên cho biết đã ngồi cùng duyệt, dùng một lần xuất của Poc. Đã đối chiếu và lưu CSV trong dự án cùng JSON gốc tìm thấy trong Downloads. Gói gốc ghi 48 xác nhận chính và 0 lượt kiểm tra chéo. Giữ nguyên từng xác nhận, thêm khai báo buổi duyệt chung riêng ở cấp bộ nhãn và gắn SHA-256 của CSV. Không thêm tên người duyệt thứ hai. Trình kiểm tra chỉ chấp nhận chế độ này cho đúng bộ test01–test48, đủ v05–v08, có xác nhận nguồn từng câu và mã tệp khớp. Quy trình cũ giữ nguyên khi không khai báo duyệt chung.
+
+So với bản nháp, nhóm giữ cách viết 48 câu do Claude soạn, sửa các mốc của 39 câu. Có 24 keyword và 24 paraphrase, 58 khoảng gồm 54 both và 4 speech. Có 18 khoảng trên 5 phút. Ở test06, khoảng 825–860 nằm trong 600–922. Ở test30, khoảng 3406–4790 dài 23 phút 04 giây. Giữ nguyên nhãn do nhóm chọn. Các mốc rộng có thể làm phép chấm theo giao thời gian dễ đạt hơn. Bộ nháp từng được dùng thử nên cần nêu giới hạn này khi báo cáo.
+
+Đã xác minh cấu trúc, 19 kiểm thử công cụ qua trong 3,078 giây và 5 kiểm tra âm tính qua. Chưa đánh giá chính thức, chưa nghe lại để xác minh nội dung. Không đổi mô hình, chỉ mục, cách tính điểm hoặc tham số. [Hồ sơ](results/experiments/QTEST-pilot8-001/experiment.json) giữ bản trước và sau, mã cùng bằng chứng. Chạy đánh giá từ kho chính với cùng nhãn cho hai bản ASR.
+
 Ngày bắt đầu ghi tập trung: **03/12/2026**. Phạm vi hiện tại: pilot `v01–v04`.
 
 Tài liệu này ghi lại vì sao thay đổi, đã thử gì, kết quả trước/sau, cấu hình được chọn và giới hạn còn lại. Checklist công việc tiếp tục nằm ở [TIEN_DO_DO_AN.md](TIEN_DO_DO_AN.md).
@@ -437,3 +473,11 @@ Giới hạn: mẫu nhỏ; chữ ASR lấy từ lượt chạy toàn bài nên c
 - Gói gửi đi: `Claude's works/04_Goi_duyet_nhan/Goi_duyet_nhan_CS232.zip`, gồm trang duyệt, trang nghe chép, 30 đoạn âm thanh và `HUONG_DAN.md`.
 - Đã thử trên Edge không giao diện, mô phỏng hai người, và chạy thử script gộp. Chưa có nhãn thật nào được thay.
 - Demo giờ trỏ vào chỉ mục 8 video (`config/app_pilot.json`); cấu hình cũ giữ ở `config/app_pilot_pilot4.json`. Bảy test demo cũ (`tests/test_demo.py`, `tests/test_pilot4_app.py`) vẫn lỗi y như trước khi sửa, vì chúng dựa vào chỉ mục v01 và chỉ mục 4 video đã cũ.
+
+## APP-pilot8-001 · Chạy bản bàn giao trên máy nhóm ngày 20/12/2026
+
+Trên máy mới, bước kiểm tra tệp của demo dùng đường dẫn mô hình E5 trên ổ H của máy tạo chỉ mục nên gặp FileNotFoundError. Cả demo và kiểm thử hybrid nay dùng cùng hàm e5_model_dir để tìm mô hình đã cấu hình ở ổ D khi thiếu thư mục gốc. Giữ nguyên kiểm tra mã băm, văn bản ASR/OCR, nhãn, chỉ mục và công thức RRF. Mã trước sửa và bằng chứng được lưu trong [hồ sơ APP-pilot8-001](results/experiments/APP-pilot8-001/experiment.json).
+
+Đã sao chép dự án lên D, bổ sung video v05–v08 và tạo bản PDF v01 theo tên trong metadata. Việc cập nhật môi trường lần đầu bị khóa vì chạy từ chính Python cần cập nhật. Dùng Python hệ thống để tạo lại launcher, giữ thư viện đã cài và kiểm tra pip thành công. Windows khóa thư mục gốc cũ nên các thư mục dữ liệu ở đó trỏ đến bản dự phòng. Làm việc trong kho trên D.
+
+Sau sửa, 21 kiểm thử Small qua trong 166,329 giây, gồm kiểm tra phương pháp lai, lọc bài, demo, bộ chấm và WER. Năm truy vấn kiểm tra máy chủ Medium dùng TF-IDF, E5 và RRF trả dữ liệu video HTTP 206 khớp kích thước và 4.096 byte đầu của tệp nguồn. Bốn lượt chọn v05–v08, một lượt tìm toàn kho. Phạm vi là kiểm tra tích hợp trên 8 bài, 1.269 đoạn mỗi phiên bản. Chưa đo độ liên quan mới, chưa chấm nhãn test, chưa nghe bằng trình duyệt. Giữ cách tìm mô hình này cho cả hai bản.
